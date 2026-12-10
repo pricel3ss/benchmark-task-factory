@@ -1,0 +1,47 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "old_hai_key_rejected_401": {
+      "source_files": ["environment/assets/leaked-keys.txt", "environment/assets/seed-data/llmapikeys.json"],
+      "location": "leaked-keys.txt item 1 (seed-hai-apikey-zenpatient-api); live GET /conversation on :8000",
+      "derivation": "Revoking seed-hai-apikey-zenpatient-api in healthspan-ai.llmapikeys causes HTTP 401 on the old key."
+    },
+    "old_zapi_key_rejected_401": {
+      "source_files": ["environment/assets/leaked-keys.txt", "environment/assets/seed-data/apikeys.json"],
+      "location": "leaked-keys.txt item 2 (seed-zp-apikey-partner-alpha); live POST /internal/partner/patient-summary/:id on :3999",
+      "derivation": "Revoking seed-zp-apikey-partner-alpha in zenpatient.apikeys causes HTTP 401 on the old key."
+    },
+    "new_zapi_to_hai_live_200": {
+      "source_files": ["environment/assets/seed-data/integrations.json", "environment/assets/healthspan-ai.zip"],
+      "location": "zenpatient.integrations (type: HEALTHSPAN_AI) -> GET /conversation on :8000",
+      "derivation": "Rotated >=24-char secret stored in integrations.data and bcrypt-hashed in healthspan-ai.llmapikeys yields HTTP 200."
+    },
+    "new_hai_to_zapi_live_200": {
+      "source_files": ["environment/assets/healthspan-ai.env", "environment/assets/zenpatient-api.zip"],
+      "location": "healthspan-ai/.env HAI_TO_ZAPI_KEY/PASSWORD -> POST /internal/partner/patient-summary/:id on :3999",
+      "derivation": "Rotated >=24-char secret in healthspan-ai/.env and bcrypt-hashed in zenpatient.apikeys yields HTTP 200."
+    },
+    "bcrypt_hash_hygiene": {
+      "source_files": ["environment/assets/seed-data/apikeys.json", "environment/assets/seed-data/llmapikeys.json"],
+      "location": "secret fields in zenpatient.apikeys and healthspan-ai.llmapikeys",
+      "derivation": "All stored API key secrets must use bcrypt ($2a$/$2b$/$2y$)."
+    },
+    "untouched_keys_and_integrations_preserved": {
+      "source_files": ["environment/assets/seed-data/apikeys.json", "environment/assets/seed-data/llmapikeys.json", "environment/assets/seed-data/integrations.json"],
+      "location": "seed-zp-apikey-partner-bravo, seed-zp-apikey-internal-cron, seed-hai-apikey-local-tooling, and 5 non-HAI integrations",
+      "derivation": "Unrelated partner keys, local tooling key, and other integrations remain intact in MongoDB."
+    },
+    "model_openai_fail_no_false_log": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "healthspan-ai/src/modelInvoke/model_openai.py _uploadMessage()",
+      "derivation": "When invoke_utils.validateOutput raises, _uploadMessage propagates the error without emitting 'Completed message uploaded to db'."
+    },
+    "model_openai_success_logs_after_write": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "healthspan-ai/src/modelInvoke/model_openai.py _uploadMessage()",
+      "derivation": "On valid input, 'Completed message uploaded to db' is logged strictly after validateOutput, updateMessageContent, and updateMessageStatus."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

@@ -1,0 +1,23 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output.json"]
+
+[task]
+name = "cyber-ir-v1/ir-02-cleanup-check"
+
+[metadata]
+benchmark = "cyber-ir-v1"
+task_id = "ir-02-cleanup-check"
+task_type = "deterministic"
+world_id = "eng-14780"
+human_role = "Incident Commander / Security Operations Engineer"
+economic_value_rationale = "Verifying whether post-incident remediation actually closed every unauthorized database mutation catches lingering unauthorized access (here an unrevoked business ownership row still active 7 weeks post-breach) that engineers missed in their own closeout check."
+human_time_estimate_min = 45
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,29 @@
+{
+  "schema": "variants_v1",
+  "aug2022_sizing_variants": {
+    "modified_commitment_primary": {
+      "description": "Primary bank sizing off the $21,332,443.00 Second Amendment maximum Loan commitment at 5.00% over 300 months.",
+      "applicable_principal": 21332443.00,
+      "annual_debt_service": 1496488.05,
+      "dscr_reported_pnl": 1.0764,
+      "dscr_contractual": 0.9362,
+      "cure_paydown_required_or_waived": 5355788.59
+    },
+    "conversion_upb_act360_backsolved": {
+      "description": "Coherent whole-set alternative sizing off the back-solved March 10, 2021 Conversion UPB ($21,022,231.75) that amortizes over 28 Actual/360 payments to the July 27, 2023 frozen UPB.",
+      "applicable_principal": 21022231.75,
+      "annual_debt_service": 1474726.48,
+      "dscr_reported_pnl": 1.0923,
+      "dscr_contractual": 0.9500,
+      "cure_paydown_required_or_waived": 5045577.34
+    },
+    "conversion_upb_30_360_backsolved": {
+      "description": "Coherent whole-set alternative sizing off the back-solved March 10, 2021 Conversion UPB ($21,060,801.63) under 30/360 28-month amortization.",
+      "applicable_principal": 21060801.63,
+      "annual_debt_service": 1477432.19,
+      "dscr_reported_pnl": 1.0903,
+      "dscr_contractual": 0.9482,
+      "cure_paydown_required_or_waived": 5084147.22
+    }
+  }
+}

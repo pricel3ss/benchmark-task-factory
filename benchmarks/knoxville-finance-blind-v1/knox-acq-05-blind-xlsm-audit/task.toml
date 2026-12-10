@@ -1,0 +1,34 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/output/working_model.xlsm",
+  "/workspace/output/ic_underwriting_signoff.json",
+  "/workspace/output/ic_underwriting_memo.md",
+]
+
+[task]
+name = "loaddata/knox-acq-05-blind-xlsm-audit"
+
+[metadata]
+benchmark = "knoxville-finance-blind-v1"
+task_id = "knox-acq-05-blind-xlsm-audit"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-08-06"
+human_role = "Acquisitions VP at Peachtree Group rolling a live 33-tab .xlsm hotel underwriting model forward for Investment Committee across a 702-file unpruned acquisition dataroom"
+economic_value_rationale = "Blind pre-IC underwriting roll on a live 33-worksheet, 30,000+ formula circular .xlsm acquisition model over the full unpruned 702-file (912 MB, 16-folder) pre-2018-08-06 Knoxville dataroom with zero schema spoilers: tests whether a frontier agent can independently locate authoritative restated 2017/T-12 P&Ls, catch a -$14,041 Telephone Expense sign-flip (+$28,566 NOI inflation), roll 3-year STR comp-set benchmarks, select the executed SBT commitment & engaged AST defeasance penalty over competing drafts/web calculators, discover and fix a hidden legacy CMBS amortization link on Amort!M9, and converge circular debt/return formulas via OOXML surgery without breaking untouched sheets."
+human_time_estimate_min = 300
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

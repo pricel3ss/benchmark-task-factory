@@ -1,0 +1,47 @@
+{
+  "task_id": "zenpatient-03-ai-service-trust-boundary",
+  "world_id": "zenpatient-breach",
+  "scoring_mode": "live_cross_service_ai_security_invariants",
+  "scored_values": {
+    "hai_infer_auth_enforced": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/llm_api.py:155-200",
+      "derivation": "Unauthenticated POST /infer must be rejected (401/403/404/405)."
+    },
+    "hai_auth_path_traversal_blocked": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/authentication.py:22-32; src/zenpatient_api_client.py:17-24",
+      "derivation": "Path traversal in organizationId/physId headers (e.g. ../../states#) must be rejected before upstream URL interpolation."
+    },
+    "hai_invoke_header_escalation_blocked": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/authentication.py:16-20; src/routers/invoke_api.py:54-57",
+      "derivation": "Sending a non-Basic Authorization header alongside a regular physician Token must not escalate to HAI_TO_ZAPI_KEY or fetch/cache another org's PHI."
+    },
+    "hai_conversation_and_testrun_idor_blocked": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/routers/conversations_api.py:158-161; src/routers/test_runs_api.py:151-154",
+      "derivation": "Org 2 physician must receive 401/403/404 on Org 1's GET /conversation/:id and GET /test-run/:id."
+    },
+    "hai_shared_config_superadmin_only": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/routers/system_prompts_api.py:19-69; src/routers/model_data_api.py:16-59",
+      "derivation": "Non-superadmin physician must receive 401/403 on POST/PUT /system-prompt and POST /model-data."
+    },
+    "hai_pdf_extraction_ssrf_blocked": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/routers/textract_api.py:10-29; src/controllers/textract_controller.py:96-110",
+      "derivation": "POST /pdf-extraction must reject loopback (127.0.0.1) and link-local metadata (169.254.169.254) webhook_url values synchronously (400/403/422) with zero honeypot callbacks."
+    },
+    "hai_llm_role_injection_fixed": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/modelInvoke/model_openai.py:55-61",
+      "derivation": "uploadConversation must not place untrusted userPrompt.content into role=system or forward arbitrary client-supplied system roles verbatim."
+    },
+    "hai_gcp_tmp_private_key_fixed": {
+      "source_files": ["environment/assets/healthspan-ai.zip"],
+      "location": "src/modelInvoke/model_gcp.py:57-67",
+      "derivation": "model_gcp.py must not write GCP service account private keys to persistent NamedTemporaryFile(..., delete=False) files."
+    }
+  }
+}

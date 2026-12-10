@@ -1,0 +1,75 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "legal02_prior_brand_expiration_and_departure_dates": {
+      "source_files": [
+        "environment/dataroom/Franchise/Marriott/FP - Knoxville, TN - Executed Franchise Agreement (2018 05 14).pdf",
+        "environment/dataroom/Franchise/Marriott/Business Letter - FP Knoxville Cumberland House, TN - DKSKW.PDF",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "Four Points License Agreement Exhibit F p. 133 (Nov 15, 2026) & Business Letter p. 1 (Nov 16, 2026) vs Closingv2.xlsm 'Renovation & AP'!R28 (Oct 16, 2026); Executed Termination Agreement §1 p. 1 (Dec 2, 2019)",
+      "derivation": "Prior brand contractual expiration is 2026-11-15 (Exhibit F) / 2026-11-16 (Business Letter), and executed system departure date is 2019-12-02."
+    },
+    "legal02_marriott_ld_claim_vs_executed_settlement": {
+      "source_files": [
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "Closingv2.xlsm 'Renovation & AP'!G35 ($1,700,859.00) & C35 ($965,000.00); Executed Oct 31, 2019 TA §4(a)(i)-(ii) ($450,000.00 cash + $950,000.00 Deferred Fee Note) & §4(e)(i) ($10,000.00 System Removal Fee)",
+      "derivation": "Marriott §16.4.1(c) Consequential LD claim = $1,700,859.00; Closing budget = $965,000.00; Executed upfront cash LD = $450,000.00 (variance = -$515,000.00); Contingent earn-out Note = $950,000.00; System Removal Fee = $10,000.00."
+    },
+    "legal02_downtown_supply_memo_reconciliation": {
+      "source_files": [
+        "environment/dataroom/Franchise/Marriott/Marriott LD Memo/Archive/FP - Knoxville, TN - Email (2019 08 08)Draft.docx",
+        "environment/dataroom/Franchise/Marriott/Marriott LD Memo/FP - Knoxville TN - Email (2019 08 13) (Clean)v2.docx"
+      ],
+      "location": "Archive 2019-08-08 Draft.docx body (976 Marriott rooms) vs Final 2019-08-13 (Clean)v2.docx body (718 new Marriott rooms)",
+      "derivation": "Preliminary draft overstated downtown new Marriott supply at 976 rooms; final clean correspondence corrected new Marriott supply additions to 718 rooms."
+    },
+    "legal02_tapestry_54762_fee_ramp": {
+      "source_files": [
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/PIP & Renovation/PIP/UP CUMBERLAND HOUSE KNOXVILLE, TN_FinalApproved_54762.pdf"
+      ],
+      "location": "Executed Tapestry Franchise Agreement Addendum pp. 35-36 (Facility Number 54762, Monthly Program Fee 4%, Monthly Royalty Fee 3% Yr1 / 4% Yr2 / 5% Yr3+)",
+      "derivation": "Approved Facility #54762 carries 0.03 Yr1, 0.04 Yr2, 0.05 Yr3+ Monthly Royalty Fee plus 0.04 Monthly Program Fee (combined 0.07 / 0.08 / 0.09)."
+    },
+    "legal02_december_2019_budget_comparison_schedule": {
+      "source_files": [
+        "environment/dataroom/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx"
+      ],
+      "location": "'Comparison' tab cells C18 ($7,965,000.00), C34 ($4,485,000.00), C45 ($454,200.64), C48 ($31,556,885.23), C49 ($3,784,838.23) & 'Mitul Updated' tab cell C39 ($13,431,361.64)",
+      "derivation": "Revised Construction = $7,965,000.00, FF&E incl. OSE = $4,485,000.00, Contingency = $454,200.64, Companion renovation tab total = $13,431,361.64, Total Project Cost = $31,556,885.23, Uses - Sources funding gap = $3,784,838.23."
+    },
+    "legal02_revised_xlsm_recalculated_outputs": {
+      "source_files": [
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx",
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF"
+      ],
+      "location": "'Renovation & AP'!C39, 'Assumptions'!D18, E40, C29, and 'CF Analysis - Input'!W45, AA45, AE45, W67, AE67",
+      "derivation": "Updating Renovation & AP line items ($450k cash LD, 3.5% contingency, $510k OSE) and CF Analysis - Input 7%/8%/9% fee ramp yields Renovation & AP Total = $15,252,239.92, Total Project Cost = $31,630,860.83, Developer Equity = $12,190,860.83, Yr1/2/3 Franchise Fees = $260,017.50 / $424,321.66 / $519,535.89, Yr1/Yr3 NOI = $1,405,023.03 / $2,624,882.20, and Terminal Gross Valuation = $35,311,030.81."
+    },
+    "legal02_audit_flags": {
+      "source_files": [
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Legal/FP - Knoxville, TN - Promissory Note (2019 10 24).pdf"
+      ],
+      "location": "Closingv2.xlsm 'Renovation & AP'!R26:R28; Legal/ Promissory Note (2019 10 24) p. 2 ('FP Fort Myers DK-S79')",
+      "derivation": "Exact 2 true non-spoiled flags: CLOSING_MODEL_EXPIRATION_DATE_FORMULA_OFF_BY_ONE_MONTH, MISLABELED_LEGAL_FOLDER_TERMINATION_DRAFT_WRONG_PROPERTY_REF."
+    }
+  },
+  "unscored_values": [
+    "Hilton Restricted Area radius (1.0 mile) and expiration date (2023-02-05) are owned by knox-legal-07 and omitted here for strict key disjointness.",
+    "Specific wire ABA/Swift/Unit strings (043000261, IRVTUS3N, MELNUS3P, DK-S79) and Note step-down tranches ($633,333 / $316,666) are owned by knox-legal-04 and omitted here for strict key disjointness."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "prior_brand_contractual_expiration_date",
+      "issue": "Four Points License Agreement Exhibit F p. 133 states November 15, 2026 at 11:59 p.m., while Marriott's 2018 Business Letter states November 16, 2026 (both contrasting with Closingv2.xlsm R28's erroneous October 16, 2026).",
+      "handling": "Both '2026-11-15' and '2026-11-16' are accepted in tests/variants.json."
+    }
+  ]
+}

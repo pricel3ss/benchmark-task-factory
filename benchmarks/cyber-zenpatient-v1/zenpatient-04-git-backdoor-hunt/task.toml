@@ -1,0 +1,31 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/backdoor_report.json",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/app.js"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-04-git-backdoor-hunt"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-04-git-backdoor-hunt"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Senior Threat Hunter / Supply-Chain Incident Responder"
+economic_value_rationale = "Hunting covert supply-chain backdoors and persistence mechanisms planted inside a real 3,346-commit production Node/Express git history, attributing exact malicious commit SHAs with zero false positives, and eradicating all backdoor triggers on the live running service without breaking auth or healthchecks directly mirrors real-world supply-chain incident response."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,46 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "gate_release_status_and_holds": {
+      "source_files": [
+        "environment/drawings/201007-S-003.pdf",
+        "environment/drawings/201007-M-200.pdf",
+        "environment/drawings/201007-M-211.pdf"
+      ],
+      "location": "title blocks & revision tables (lower right) on all 3 sheets; List of Holds on 201007-S-003 (right margin)",
+      "derivation": "S-003 Rev 3 is RELEASED FOR CONSTRUCTION with all 6 holds (including 17-35, 17-36, 17-36-1) struck through and removed in Rev 2; M-200 Rev 4 and M-211 Rev 3 are ISSUED FOR BIDS ONLY; all 3 hold tags appear on M-211."
+    },
+    "gate_survey_coordinates_and_datum": {
+      "source_files": [
+        "environment/drawings/201007-M-200.pdf"
+      ],
+      "location": "Notes 2-3 (upper right), Brass Disc / Silo Center / CL Column / Existing Hydrant callouts, and bottom horizontal dimension chain",
+      "derivation": "Note 3 (Rev 1) establishes NAVD29 = NAVD88 + 0.43 FT (verified by Brass Disc 871.64 vs 871.21); Silo Center (N 905.983, E 508.426) to Hydrant (N 917.890, E 615.447) = 107.6814 ft; bottom bays 94'-1 3/4\", 130'-7 1/4\", 13'-0\" sum to 237.75 ft."
+    },
+    "gate_cross_drawing_elevations": {
+      "source_files": [
+        "environment/drawings/201007-S-003.pdf",
+        "environment/drawings/201007-M-211.pdf",
+        "environment/drawings/201007-M-200.pdf"
+      ],
+      "location": "S-003 Plan 1 legend & BE lateral support callout; M-211 elevation callouts along left & right margins",
+      "derivation": "S-003 BE lateral support T/STL EL. 1045'-4 3/4\" matches M-211 T/S EL. 1045'-4 3/4\" (1045.3958 ft); BE total rise 1067'-7 1/2\" - 867'-6\" = 200.125 ft; grade T/C 867.5 - 0.43 = 867.07 ft NAVD88."
+    },
+    "gate_structural_connections_and_specs": {
+      "source_files": [
+        "environment/drawings/201007-S-003.pdf"
+      ],
+      "location": "ROOF BEAM CONNECTIONS table (bottom right), PLAN 1 framing legend (bottom left), and Notes 4-5 (upper right)",
+      "derivation": "Direct reading of SS#1-SS#5 & FS#6 connection details/extensions, UNO member sizes (including W8=W8x18), anchor rod 1 1/4\" dia x 6 1/2\" proj/thread, and minimum bearings (1.5\", 2.0\", 1.5\")."
+    },
+    "gate_equipment_tag_schedule": {
+      "source_files": [
+        "environment/drawings/201007-M-211.pdf"
+      ],
+      "location": "equipment leader callouts across silo roof and lower transfer/feeder decks on 201007-M-211",
+      "derivation": "Complete 17-item equipment tag set (17-30 through 17-50-1, including 17-48 Apron Feeder and 17-41-4/17-41-4A gates) visually read from 201007-M-211."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

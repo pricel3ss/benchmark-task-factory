@@ -1,0 +1,38 @@
+{
+  "schema": "variants_v1",
+  "description": "Pre-keyed whole-set alternative readings for whole-dollar monthly sum vs printed T-12 statement column and unrounded 3%/4% fee recomputation.",
+  "variants": {
+    "monthly_integer_sum_basis": {
+      "reason": "Summing the 12 integer-rounded monthly columns (Cols B:M) of July 2025 T12.xlsx without adding the $1-$2 printed Col N rounding deltas; note NOI_monthly_sum ($2,905,914) + Tax_monthly_sum ($147,030) = $3,052,944 yields the identical $2,799,427.19 normalized NOI.",
+      "values": {
+        "total_operating_revenue_usd": 7999566.0,
+        "gross_operating_profit_usd": 3700803.0,
+        "property_tax_expense_usd": 147030.0,
+        "broker_adjusted_ebitda_3pct_mgmt_usd": 3225898.0,
+        "broker_noi_after_4pct_ffe_usd": 2905914.0,
+        "t12_tax_understatement_vs_gross_levy_usd": 107951.53,
+        "t12_tax_understatement_vs_discounted_levy_usd": 106486.81,
+        "normalized_t12_noi_discounted_tax_usd": 2799427.19,
+        "normalized_entry_cap_rate_discounted_tax": 0.07566,
+        "normalized_t12_noi_gross_tax_usd": 2797962.47,
+        "normalized_entry_cap_rate_gross_tax": 0.075621
+      }
+    },
+    "unrounded_pct_fee_basis": {
+      "reason": "Recomputing exact unrounded 3.0% Management Fee ($239,987.04) and 4.0% FF&E Reserve ($319,982.72) on $7,999,568 Total Revenue instead of P&L whole-dollar rounded $239,987 and $319,983.",
+      "values": {
+        "total_operating_revenue_usd": 7999568.0,
+        "gross_operating_profit_usd": 3700804.0,
+        "property_tax_expense_usd": 147028.0,
+        "broker_adjusted_ebitda_3pct_mgmt_usd": 3225898.0,
+        "broker_noi_after_4pct_ffe_usd": 2905915.24,
+        "t12_tax_understatement_vs_gross_levy_usd": 107953.53,
+        "t12_tax_understatement_vs_discounted_levy_usd": 106488.81,
+        "normalized_t12_noi_discounted_tax_usd": 2799426.43,
+        "normalized_entry_cap_rate_discounted_tax": 0.07566,
+        "normalized_t12_noi_gross_tax_usd": 2797961.71,
+        "normalized_entry_cap_rate_gross_tax": 0.075621
+      }
+    }
+  }
+}

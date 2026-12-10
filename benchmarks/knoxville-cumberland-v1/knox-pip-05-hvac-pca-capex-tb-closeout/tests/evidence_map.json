@@ -1,0 +1,218 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-05-hvac-pca-capex-tb-closeout",
+  "t0": "2021-08-15",
+  "scored_values": {
+    "pip05_valid_dm_pricing_budget": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/FP - Knoxville, TN - Deferred Maintenance Pricing (2018 07 10).xlsx"
+      ],
+      "location": "Sheet 'Summary', cell C16 ('Total Project Cost')",
+      "derivation": "Sum of valid Knoxville Deferred Maintenance budget lines C8:C15 (20,000 + 90,000 + 180,000 + 75,000 + 30,000 + 2,000 + 5,000 + 50,000) = 452,000.00."
+    },
+    "pip05_wrong_property_decoy_tab_excluded": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/FP - Knoxville, TN - Deferred Maintenance Pricing (2018 07 10).xlsx"
+      ],
+      "location": "Sheet 'CIP 8.31.15', header H1 ('Prattville-Home2 Suites') and cell I77 ('Total for Account # 10011599999.000')",
+      "derivation": "Identify unrelated property CIP tab ('Prattville-Home2 Suites') and exclude its account total I77 = 40,046.37."
+    },
+    "pip05_pca_split_system_exhibit_count_and_rom": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/20180622 Four Points Knoxville Mech Assess Report.pdf"
+      ],
+      "location": "Page 13 (report p.12), 'Exhibit C: Split System Estimates' (SS1 through SS16)",
+      "derivation": "Count 16 split systems (SS1..SS16) and sum individual ROM estimates (20,000 + 11,500 + 14,000 + 11,500 + 7,000 + 7,000 + 10,000 + 10,000 + 11,500 + 11,500 + 7,000 + 8,000 + 11,500 + 7,000 + 7,000 + 7,000) = 161,500.00."
+    },
+    "pip05_ptac_equipment_and_install_cost": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Cumberland-TYSFP-2019.01-Install-Invoice # 1402.pdf"
+      ],
+      "location": "Draw Schedule 'Draw Detail' row 74 (Purchasing Partners Inc #155778 = 102,947.26) and row 90 / DGS Energy Invoice #1402 (9,100.00)",
+      "derivation": "Sum PTAC unit purchase and DGS Energy 140-unit installation/thermostat/storage invoice: 102,947.26 + 9,100.00 = 112,047.26."
+    },
+    "pip05_ptac_cleaning_invoices_cost": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Cumberland Hotel-Cleaning-2020- INVC # 1832.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Cumberland Hotel-Cleaning-2020- INVC # 1915.pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "DGS Energy Invoice #1832 (81 units = 3,553.73) and Invoice #1915 (59 units = 2,725.06); Draw Detail rows 236-237",
+      "derivation": "3,553.73 + 2,725.06 = 6,278.79 across 140 cleaned PTAC units."
+    },
+    "pip05_surveyed_ptac_unit_count": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/PTAC Cleaning/Cumberland Hotel-Cleaning Spreadsheet.xlsx"
+      ],
+      "location": "Sheet 'Sheet1', rows 6-145, column A ('# of Units', 1 through 140)",
+      "derivation": "Count surveyed PTAC unit rows in the August 2020 survey = 140."
+    },
+    "pip05_surveyed_unlevel_sleeve_count": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/PTAC Cleaning/Cumberland Hotel-Cleaning Spreadsheet.xlsx"
+      ],
+      "location": "Sheet 'Sheet1', rows 6-145, column I ('Is the PTAC Sleeve Level in the Wall? (Y / N)')",
+      "derivation": "Count rows where column I == 'N' = 140."
+    },
+    "pip05_surveyed_rusted_sleeve_count": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/PTAC Cleaning/Cumberland Hotel-Cleaning Spreadsheet.xlsx"
+      ],
+      "location": "Sheet 'Sheet1', rows 6-145, column J ('Sleeve Rusted or Leaking Into Walls? (Y / N)')",
+      "derivation": "Count rows where column J == 'Y' = 127 (13 rows marked 'N')."
+    },
+    "pip05_closeout_project_budget": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf"
+      ],
+      "location": "Page 1, header ('Project Budget') and 'Budget Summary' table",
+      "derivation": "Read stated Project Budget = 165,251.00."
+    },
+    "pip05_closeout_equipment_subtotal": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf"
+      ],
+      "location": "Page 1, 'Equipment' section subtotal",
+      "derivation": "42,375.00 (MAU) + 9,878.74 (RTU) + 5,889.61 (IT Splits) + 5,378.26 (Sales Tax) = 63,521.61."
+    },
+    "pip05_closeout_installing_contractors_true_subtotal": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/ABB/ABB - 67197 _ MAU.pdf"
+      ],
+      "location": "Final Cost Summary p.1, 'Installing Contractors' table (6 line items)",
+      "derivation": "Sum all 6 Installing Contractors lines: 1,562.50 (Structural Engineering INV 67197) + 19,000.00 + 13,000.00 + 11,150.00 + 2,800.00 + 14,400.00 = 61,912.50."
+    },
+    "pip05_closeout_installing_contractors_omission_bridge": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf"
+      ],
+      "location": "Page 1, 'Installing Contractors' printed subtotal (60,350.00) vs first line item ('Structural Engineering $1,562.50 INV 67197')",
+      "derivation": "Printed subtotal 60,350.00 sums only Volunteer Mechanical's 5 rows and omits ABB's 1,562.50 Structural Engineering row (61,912.50 - 60,350.00 = 1,562.50)."
+    },
+    "pip05_closeout_engineering_cm_subtotal": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf"
+      ],
+      "location": "Page 1, 'Engineering and Construction Management' section (5 fee/reimbursable lines)",
+      "derivation": "Sum 7,517.60 + 7,655.10 + 7,869.30 + 12,010.50 + 1,148.74 = 36,201.24."
+    },
+    "pip05_closeout_verified_14_invoice_total": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/ABB/ABB - 67617 Cumberland House Knox RTU.pdf"
+      ],
+      "location": "Final Cost Summary p.1 'Total Project Cost' and sum of the 14 actual ABB & Volunteer Mechanical invoices",
+      "derivation": "63,521.61 + 61,912.50 + 36,201.24 = 161,635.35 (matching the 14 actual invoices where INV 67617 = 10,496.61)."
+    },
+    "pip05_cover_page_invoice_table_discrepancy": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/Project Closeout Package_Cumberland House Knoxville_MAU, RTU, CO, TAB & Split.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/ABB/ABB - 67617 Cumberland House Knox RTU.pdf"
+      ],
+      "location": "Project Closeout Package p.1 ('INCLUDED INVOICE RECONCILIATION', INV 67617 listed as 10,496.60 -> PROJECT TOTAL COST: 161,635.34) vs p.2 / INV 67617 (10,496.61 -> 161,635.35)",
+      "derivation": "161,635.35 - 161,635.34 = 0.01 rounding discrepancy on INV 67617."
+    },
+    "pip05_tb_corridor_mau_airflow": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf"
+      ],
+      "location": "PDF p.7 (report Page:5), 'AIR APPARATUS TEST REPORT - SYSTEM/UNIT: MAU N1'",
+      "derivation": "Design = 3,000 CFM, Actual = 3,241 CFM (@ 53 Hz), Variance = 3,241 - 3,000 = +241 CFM."
+    },
+    "pip05_tb_corridor_rtu_airflow": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf"
+      ],
+      "location": "PDF p.10 (report Page:8), 'AIR APPARATUS TEST REPORT - SYSTEM/UNIT: RTU N1'",
+      "derivation": "Design Total Air = 3,766 CFM (366 OA + 3,400 RA), Actual Total Air = 3,671 CFM (340 OA + 3,331 RA)."
+    },
+    "pip05_tb_kitchen_hood_exhaust_deficit": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf"
+      ],
+      "location": "PDF p.13 (report Page:11), 'FANS TEST REPORT - EXIST KEF (HOOD EXHAUST)'",
+      "derivation": "Design = 4,200 CFM, Actual = 1,802 CFM, Variance = 1,802 - 4,200 = -2,398 CFM."
+    },
+    "pip05_tb_kitchen_hood_makeup_deficit": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf"
+      ],
+      "location": "PDF p.13 (report Page:11) and p.15 (report Page:13), 'EXIST MAU (MAU AT HOOD)'",
+      "derivation": "Design = 3,360 CFM, Actual = 1,722 CFM, Variance = 1,722 - 3,360 = -1,638 CFM."
+    },
+    "pip05_tb_balancing_dampers_absent": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf"
+      ],
+      "location": "PDF p.9 (report Page:7, MAU-N1 outlets) and p.12 (report Page:10, RTU-N1 outlets): 'NOTE: NO BALANCING DAMPERS'",
+      "derivation": "Both outlet test sheets explicitly state 'NOTE: NO BALANCING DAMPERS' -> false."
+    },
+    "pip05_dm_loan_budget_and_adjustments": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "Sheet 'Summary', row 22 ('Deferred Maintenance'), cells C22, D22, and E22",
+      "derivation": "Original Budget C22 = 550,000.00; Adjustments D22 = -135,763.00 (-31,578 - 16,557 - 7,784 - 44,081 - 35,763); Adjusted Budget E22 = 414,237.00."
+    },
+    "pip05_cumulative_funded_dm_ledger_total": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "Sheet 'Summary', cell AC22 ('Spent to Date' for Deferred Maintenance across Draws #1-#21)",
+      "derivation": "Sum of all 25 funded Deferred Maintenance entries in Draw Detail = 354,606.06."
+    },
+    "pip05_non_hvac_walk_in_cooler_charges": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx",
+        "environment/deal/PIP & Renovation/HVAC/Walk-In/Fesco invoice 0405961.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Walk-In/FESCO INV 0405214.pdf"
+      ],
+      "location": "Draw Detail rows 255-256 (Draw #13, FESCO #405961 = 7,643.95 and #405214 = 995.81)",
+      "derivation": "7,643.95 (walk-in cooler floor/custom door) + 995.81 (walk-in cooler frozen coil/TXV repair) = 8,639.76."
+    },
+    "pip05_non_hvac_ice_machine_charges": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx",
+        "environment/deal/PIP & Renovation/HVAC/Fesco INV 0405846.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Fesco INV 0408171.pdf"
+      ],
+      "location": "Draw Detail rows 299-300 (Draw #14, FESCO #405846 = 1,830.50 and #408171 = 1,973.65)",
+      "derivation": "1,830.50 + 1,973.65 (5 guest-floor Manitowoc ice machine cleaning & valve repairs) = 3,804.15."
+    },
+    "pip05_non_hvac_roof_repair_charges": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "Draw Detail row 291 (Draw #14, Allen's Roofing Inc Invoice #3093 = 2,500.00)",
+      "derivation": "Read Allen's Roofing Inc roof leak repair charge coded to Deferred Maintenance = 2,500.00."
+    },
+    "pip05_non_hvac_charges_subtotal": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "Draw Detail rows 255, 256, 291, 299, 300",
+      "derivation": "8,639.76 + 3,804.15 + 2,500.00 = 14,943.91."
+    },
+    "pip05_true_hvac_and_dhw_funded_spend": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx"
+      ],
+      "location": "Summary!AC22 (354,606.06) minus non-HVAC Draw Detail rows (14,943.91)",
+      "derivation": "354,606.06 - 14,943.91 = 339,662.15 (equals 112,047.26 PTACs + 6,278.79 PTAC cleaning + 17,465.00 AHU3/CU3 & gas line + 35,364.00 Koontz DHW + 6,871.75 SK MES split service + 161,635.35 ABB/Vol Mech project)."
+    },
+    "pip05_audit_flags_verified": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/HVAC/FP - Knoxville, TN - Deferred Maintenance Pricing (2018 07 10).xlsx",
+        "environment/deal/PIP & Renovation/HVAC/Invoices/Final Cost Summary - Cumberland House Knox.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/Project Closeout Package_Cumberland House Knoxville_MAU, RTU, CO, TAB & Split.pdf",
+        "environment/deal/PIP & Renovation/HVAC/Contract/ABB/T&B Report KNOXVILLE CUMBERLAND HOUSE - 6.30.2021.pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 12).xlsx",
+        "environment/deal/PIP & Renovation/HVAC/PTAC Cleaning/Cumberland Hotel-Cleaning Spreadsheet.xlsx"
+      ],
+      "location": "Cross-document synthesis across 2018 DM pricing tabs, Final Cost Summary, initial (3,618 CFM @ 60 Hz) vs revised (3,241 CFM @ 53 Hz) T&B reports, Draw Detail, and PTAC survey",
+      "derivation": "Verify <= 6 material audit flags with zero unsubstantiated decoy codes and exact companion quantified impacts (40,046.37, 1,562.50, 377.0, 1,638.0, 14,943.91, and optional 127.0)."
+    }
+  }
+}

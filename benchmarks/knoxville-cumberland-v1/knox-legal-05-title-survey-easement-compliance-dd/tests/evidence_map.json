@@ -1,0 +1,124 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-legal-05-title-survey-easement-compliance-dd",
+  "world_id": "knoxville-cumberland-house",
+  "unscored_values": {
+    "owners_title_policy_insurance_amount_usd": {
+      "value": 23200000.0,
+      "reason": "Purchase price / title insurance face amount ($23,200,000.00) is scored in Shard 1 knox-acq-01; kept unscored here for strict cross-task value disjointness."
+    },
+    "hilton_facility_number": {
+      "value": "54762",
+      "reason": "Hilton Tapestry Facility Number (54762) is scored in knox-legal-02-rebrand-underwriting-revision-2019; kept unscored here for strict cross-task value disjointness."
+    },
+    "zoning_district_code": {
+      "value": "O-1",
+      "reason": "Zoning district code (O-1) is scored in knox-acq-04-mep-pca-zoning-capex-reconciliation; kept unscored here for strict cross-task value disjointness."
+    },
+    "minimum_required_parking_spaces": {
+      "value": 132,
+      "reason": "Minimum required parking spaces (132) is scored in knox-acq-04-mep-pca-zoning-capex-reconciliation; kept unscored here for strict cross-task value disjointness."
+    },
+    "final_alta_survey_onsite_parking_spaces": {
+      "value": 82,
+      "reason": "On-site parking count (82 striped spaces in ALTA Note N2: 78 regular + 4 handicap, internally contradicting the survey Zoning Table's 52-space deficit against 132 required) collides with knox-acq-04; kept unscored here while scoring the survey Zoning Table's unique 52-space stated deficit."
+    },
+    "operating_2023_available_room_nights": {
+      "value": 47450,
+      "reason": "47,450 annual room-nights collides with knox-exit-02-seller-underwriting-normalization; kept unscored here while scoring the unique +1 room delta against Hilton's 129 approved rooms."
+    },
+    "operating_2023_active_guest_rooms": {
+      "value": 130,
+      "reason": "130 active guest rooms collides with knox-exit-02-seller-underwriting-normalization; kept unscored here while scoring the unique +1 room delta against Hilton's 129 approved rooms."
+    }
+  },
+  "scored_values": {
+    "leg05_title_policy_and_parcel2_parking_easement": {
+      "value": {
+        "owners_title_policy_number": "909593",
+        "owners_title_policy_date": "2018-08-28",
+        "title_schedule_a_deed_acres": 0.6600,
+        "appurtenant_parking_easement_amended_instrument": "200401300073723"
+      },
+      "source_files": [
+        "environment/dataroom/Title/Knoxville Policy.pdf",
+        "environment/dataroom/Title/Exceptions/SP-Exceptions 12a_200401300073723.PDF"
+      ],
+      "location": "Title Policy Schedule A pages 5-6 (Policy No. 909593, Date of Policy August 28, 2018, Parcel 1 containing 0.6600 acres more or less, Parcel 2 Amended and Restated Parking Easement Instrument No. 200401300073723)",
+      "derivation": "Extracted directly from Schedule A of the issued First American Owner's Policy of Title Insurance and recorded Parcel 2 easement instrument."
+    },
+    "leg05_alta_survey_zoning_bza_and_ssb_area_reconciliation": {
+      "value": {
+        "alta_survey_and_ssb_measured_acres": 0.637,
+        "alta_survey_measured_sqft": 27739,
+        "partner_zoning_2018_reported_building_sf": 51100,
+        "ssb_2023_reported_building_gross_sf": 80328,
+        "bza_variance_approval_date": "2003-07-17",
+        "final_alta_survey_deficient_parking_spaces": 52
+      },
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - ALTA Survey (2018 08 09)FINAL.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf",
+        "environment/dataroom/Lender/SSB Environmental Questionnaire 1.23 FILLABLE FORM - Knoxville - Executed (2023 06 19).pdf"
+      ],
+      "location": "Final ALTA Survey page 1 parcel interior ('0.637 ACRE / 27,739 SQ. FT.') & Zoning Information Table ('Total Minimum Required Parking = 132 spaces; Deficient Parking = 52 spaces; Parking Status: LEGAL NONCONFORMING', contradicting Note N2's 78 regular + 4 handicap = 82 striped spaces); Partner Zoning Report §2.0 page 2 (51,100 SF), §5.4 page 3 & Appendix D page 32 BZA Decision 4-M-03-VA ('July 17, 2003'); SSB Questionnaire page 1 ('0.637' acres, '80,328' Building Size SF)",
+      "derivation": "Reconcile Final ALTA Survey net measured area (0.637 acres / 27,739 sq ft) and stated Zoning Information Table parking deficit (52 spaces) against Partner Zoning Report and 2023 SSB Questionnaire."
+    },
+    "leg05_mcmurry_2025_recorded_easement_defects": {
+      "value": {
+        "recorded_instrument_number": "202504240055628",
+        "recorded_date": "2025-04-24",
+        "recording_fee_paid_usd": 27.00,
+        "easement_expiration_date": "2025-06-01",
+        "expired_as_of_t0_2025_06_15": true,
+        "covenants_declared_running_with_land": true,
+        "indemnity_clause_grantor_token": "PHFIV"
+      },
+      "source_files": [
+        "environment/dataroom/Legal/Easement Agreement/Recorded Easement Agreement PHVIF McMurry.pdf"
+      ],
+      "location": "Page 1 Knox County Recording Receipt & Page 2 Stamp (4/24/2025, Record Fee $27.00, Inst. 202504240055628), Page 2 Section 2 ('continue until June 1, 2025'), Page 3 Section 3 ('constitute covenants running with the land'), and Page 3 Section 4 ('incurred by PHFIV')",
+      "derivation": "June 1, 2025 expiration predates T0 = 2025-06-15 by 14 days while Section 3 asserts perpetual covenants running with the land and Section 4 misspells PHVIF as PHFIV."
+    },
+    "leg05_hilton_room_expansion_and_jackson_subpoena_audit": {
+      "value": {
+        "hilton_approved_guest_rooms": 129,
+        "operating_vs_approved_guest_rooms_delta": 1,
+        "federal_lawsuit_case_number": "3:18-cv-00319",
+        "lawsuit_incident_date": "2017-09-11",
+        "draft_subpoena_stated_acquisition_date": "2018-08-10",
+        "executed_subpoena_stated_acquisition_date": "2019-08-10"
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2023.xlsx",
+        "environment/dataroom/Legal/FP - Knoxville, TN - Lawsuit (2018 08 08).pdf",
+        "environment/dataroom/Legal/Jackson lawsuit subpoena response (draft) 07122019.docx",
+        "environment/dataroom/Legal/Letter Response to Jackson Subpoena (Executed) (07162019).pdf"
+      ],
+      "location": "Hilton FA §6.6.3 page 16 & Addendum page 35 (129 Initial Approved Guest Rooms); 2023.xlsx Row 6 Col N (47,450 Available Rooms / 365 = 130 rooms -> +1 delta); Jackson Complaint page 1-2 (Case 3:18-cv-00319, Sept 11, 2017 incident); Subpoena Draft 07122019 ('August 10, 2018') vs Executed 07162019 ('August 10, 2019')",
+      "derivation": "47,450 / 365 = 130 active rooms minus 129 approved Hilton rooms = +1 unapproved added guest room; Executed July 16, 2019 GC response erroneously cites future date 2019-08-10 instead of 2018-08-10."
+    },
+    "leg05_health_violation_permits_liquor_and_decoy_classifications": {
+      "value": {
+        "restaurant_health_notice_date": "2023-03-09",
+        "restaurant_repeat_risk_factor_number": 21,
+        "restaurant_revocation_statute": "T.C.A. § 68-14-709(a)",
+        "open_electric_sign_permit_number": "EL07-2572",
+        "open_electric_sign_permit_issue_date": "2007-09-11",
+        "pre_closing_liquor_license_holder_entity": "C-Twelve Partners, LLC",
+        "interim_beverage_agreement_days": 90,
+        "liquor_counsel_fee_request_usd": 2127.65
+      },
+      "source_files": [
+        "environment/dataroom/Cumberland House Tussie Mussie Repeat Violation.pdf",
+        "environment/dataroom/Licenses and Permits/FP - Knoxville, TN - Open Electric Sign Permit (2018 06 29).pdf",
+        "environment/dataroom/Licenses and Permits/FP - Knoxville, TN - Interim Beverage Management Agt (2018 08 10).PDF",
+        "environment/dataroom/Licenses and Permits/3. Follow-Up to First Turn/FP - Knoxville, TN - License Fee Request Memo - Peachtree (2).docx",
+        "environment/dataroom/Short Term Rental Application/STRU-Application-Form.pdf"
+      ],
+      "location": "Tussie Mussie Notice page 1 (March 9, 2023, T.C.A. § 68-14-709(a), Risk Factor #21); Open Sign Permit page 1 (EL07-2572, 09/11/2007); Interim Beverage Agt page 1 (C-Twelve Partners, LLC, 90 days); Waller Memo page 1 ($2,127.65); STRU Application Form pages 1-2 (Ordinances O-245-2017 / O-284-2017 residential dwellings)",
+      "derivation": "Extract regulatory dates/identifiers/fees directly and classify blank residential STRU application form as an inapplicable municipal decoy."
+    }
+  }
+}

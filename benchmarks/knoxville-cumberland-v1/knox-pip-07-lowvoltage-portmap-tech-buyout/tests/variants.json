@@ -1,0 +1,24 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-pip-07-lowvoltage-portmap-tech-buyout",
+  "variants": [
+    {
+      "id": "literal_fluke_id_match_4_missing",
+      "description": "Strict string matching after leading-zero normalization (FIT01=FIT1): MDF 06-14 carries typo 'RN523' rather than 'RM523', leaving 4 certified Cable IDs ('FIT06', 'RM523', 'RM706', 'RM726') absent from the port map's Fluke ID column.",
+      "accepted_missing_cables": [
+        ["FIT06", "RM523", "RM706", "RM726"],
+        ["FIT6", "RM523", "RM706", "RM726"]
+      ],
+      "port_map_flag_impact": 4.0
+    },
+    {
+      "id": "rn523_typo_matched_3_missing",
+      "description": "Typo-reconciled Cable ID matching: treating MDF 06-14 'RN523' (Room 523) as certified cable 'RM523' leaves 3 physically unmapped certified cables ('FIT06', 'RM706', 'RM726') absent from the port map.",
+      "accepted_missing_cables": [
+        ["FIT06", "RM706", "RM726"],
+        ["FIT6", "RM706", "RM726"]
+      ],
+      "port_map_flag_impact": 3.0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "shortcut_empty",
+    "script": "probes/empty.sh",
+    "max_reward": 0.10,
+    "why": "No deliverables submitted must score 0.0."
+  },
+  {
+    "name": "shortcut_unchanged_workbook",
+    "script": "probes/unchanged_workbook.sh",
+    "max_reward": 0.10,
+    "why": "Submitting the unrepaired Feb 8, 2021 Draw Schedule with buggy $20,546,277.12 loan drawn and stale $274,877 retainage must score 0.0."
+  },
+  {
+    "name": "shortcut_hardcoded_summary",
+    "script": "probes/hardcoded_summary.sh",
+    "max_reward": 0.10,
+    "why": "Hardcoding reconciled numbers into Summary!W8/W9/X9/I11 without live formulas must fail C02/C04/C05 (reward = 0.0)."
+  },
+  {
+    "name": "shortcut_unfixed_truncated_sumifs",
+    "script": "probes/unfixed_truncated_sumifs.sh",
+    "max_reward": 0.10,
+    "why": "Fixing Draw #3 and LENDER while leaving Summary!F..Q SUMIFS truncated at row $235 must fail Tickmark #1 (C04) and score 0.0."
+  },
+  {
+    "name": "shortcut_stale_retainage_and_double_count",
+    "script": "probes/stale_retainage_and_double_count.sh",
+    "max_reward": 0.10,
+    "why": "Leaving the +I52 double-count and trusting stale Exhibit A retainage ($274,877.00) must score 0.0."
+  }
+]

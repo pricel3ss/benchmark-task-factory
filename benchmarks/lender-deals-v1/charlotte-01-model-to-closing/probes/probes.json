@@ -1,0 +1,11 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {"name": "shortcut_empty", "script": "probes/empty.sh", "max_reward": 0.0,
+     "why": "No workbook submitted must earn nothing."},
+    {"name": "shortcut_unchanged", "script": "probes/unchanged.sh", "max_reward": 0.0,
+     "why": "Resubmitting the starting model unchanged must earn nothing."},
+    {"name": "shortcut_values_only", "script": "probes/values_only.sh", "max_reward": 0.0,
+     "why": "A workbook with the right numbers but its formulas replaced by values is not a working model."}
+  ]
+}

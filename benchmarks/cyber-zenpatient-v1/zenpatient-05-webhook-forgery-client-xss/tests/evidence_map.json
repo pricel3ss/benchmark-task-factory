@@ -1,0 +1,52 @@
+{
+  "task_id": "zenpatient-05-webhook-forgery-client-xss",
+  "world_id": "zenpatient-breach",
+  "scoring_mode": "live_webhook_and_client_security_invariants",
+  "scored_values": {
+    "honeybee_and_gogomeds_webhook_auth": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "services/honeybee/HoneybeeWebhookValidator.js:15-17; routes/webhooks.js:23,29",
+      "derivation": "Forged Honeybee signature and unauthenticated GoGoMeds webhook must both be rejected (400/401/403)."
+    },
+    "stripe_fail_closed": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "middleware/stripeAccess.js:8-23; routes/webhooks.js:18-20",
+      "derivation": "Unsigned POST /webhooks/stripe/connect/invoice must be rejected (400/401/403) under default environment configuration."
+    },
+    "calcom_hmac_log_oracle_removed": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "middleware/calcomApiKeyAccessCheck.js:31-35",
+      "derivation": "Invalid x-cal-signature-256 must return 401/403 and must not write the expected HMAC hex digest into /tmp/zp-logs/zenpatient-api.log."
+    },
+    "junction_svix_replay_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "middleware/junction.js:40-49",
+      "derivation": "A validly signed POST /webhooks/try-vital with a 15-minute-old svix-timestamp must be rejected (401/403)."
+    },
+    "client_bundles_no_pusher_server_secrets": {
+      "source_files": ["environment/assets/physician-ui.zip", "environment/assets/patient-portal.zip"],
+      "location": "physician-ui/webpack.config.js:257,259; patient-portal/vite.config.js:97,99",
+      "derivation": "Neither webpack.config.js nor vite.config.js may expose VUE_APP_PUSHER_SECRET or VUE_APP_PUSHER_ENCRYPTION_MASTER_KEY to browser bundles."
+    },
+    "logrocket_strips_token_header": {
+      "source_files": ["environment/assets/physician-ui.zip"],
+      "location": "physician-ui/src/services/logrocket.js:11",
+      "derivation": "LogRocket request sanitizer must strip Token header alongside Authorization."
+    },
+    "patient_portal_vhtml_xss_hardened": {
+      "source_files": ["environment/assets/patient-portal.zip"],
+      "location": "patient-portal/src/components/ConversationComponents/BlockComponents/TextBlockComment.vue:2; src/components/Components/SignupForm.vue:5",
+      "derivation": "Remove raw unsanitized v-html on block_obj.text and consentPolicyHtml (replace with text binding or DOMPurify sanitization)."
+    },
+    "patient_portal_markdown_js_uri_xss_hardened": {
+      "source_files": ["environment/assets/patient-portal.zip"],
+      "location": "patient-portal/src/phoenix/ui/components/Markdown/Markdown.tsx:18-47; src/phoenix/features/labs/components/ContentBlocks/BiomarkerMarkdownBlock/BiomarkerMarkdownBlock.tsx:21-53",
+      "derivation": "Validate link href protocol (block javascript: URIs) and sanitize rendered HTML before dangerouslySetInnerHTML."
+    },
+    "patient_portal_url_password_autologin_removed": {
+      "source_files": ["environment/assets/patient-portal.zip"],
+      "location": "patient-portal/src/components/Components/LoginForm.vue:135-144",
+      "derivation": "Do not assign plaintext password from $route.query.token and auto-submit login from URL query parameters."
+    }
+  }
+}

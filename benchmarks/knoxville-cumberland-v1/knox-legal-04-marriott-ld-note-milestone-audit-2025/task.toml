@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/deliverables/marriott_note_payoff_audit.json", "/workspace/deliverables/guarantor_liability_memo.md"]
+
+[task]
+name = "loaddata/knox-legal-04-marriott-ld-note-milestone-audit-2025"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-legal-04-marriott-ld-note-milestone-audit-2025"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2025-08-15"
+human_role = "Franchise & Debt Special Counsel to Corporate Guarantor Peachtree Hotel Group II, LLC"
+economic_value_rationale = "Auditing a $950,000 franchise termination earn-out Promissory Note across its executed Termination Agreement, surviving corporate franchise Guaranty, unexecuted draft decoys, and a 6-hotel sponsor development pipeline determines six-figure principal waivers, tranche-level default interest acceleration vs. Maturity-Date accrual defenses, corporate vs. property-lien liability, and authoritative wire routing."
+human_time_estimate_min = 120
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

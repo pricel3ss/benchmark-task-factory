@@ -1,0 +1,46 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-acq-03-debt-brand-counterfactual-matrix",
+  "description": "Pre-keyed coherent whole-set variants for Keep-FP Year-3 DSCR tax basis, circular 70%-LTC fee roll-through, and non-rerolled baseline workbook project costs.",
+  "variants": [
+    {
+      "variant_id": "canonical_cbre_recomputed_fees_poer_dscr",
+      "description": "Canonical basis per instruction Directives 1-6: June CBRE brand workbooks with recomputed loan-dependent fees on binding post-August-payment CMBS / executed SBT loan amounts, Year-3 DSCR on POER-normalized NOI, and direct 70% * Keep-FP project cost oversizing comparison.",
+      "overrides": {}
+    },
+    {
+      "variant_id": "cbre_unadjusted_keep_fp_dscr",
+      "description": "Coherent alternative where Keep-FP Year-3 DSCR is computed from yr3_cbre_model_noi_usd ($1,588,169.15) rather than yr3_tax_normalized_noi_usd ($1,645,501.50).",
+      "overrides": {
+        "keep_fp_assume_dscr": 2.5241,
+        "keep_fp_sbt_dscr": 1.8356
+      }
+    },
+    {
+      "variant_id": "circular_70pct_ltc_fee_roll_on_keep_fp",
+      "description": "Coherent alternative where retain_flag_naive_ltc_loan_usd solves the circular 1.65% loan-dependent closing fees at 70% LTC ($13,241,427.84), yielding a $907,677.84 LTV oversizing delta consistently across ic_decision and audit_flags.",
+      "overrides": {
+        "retain_naive_ltc_loan": 13241427.84,
+        "retain_naive_ltc_variance": 907677.84
+      }
+    },
+    {
+      "variant_id": "saved_workbook_costs_with_may_assume_tap",
+      "description": "Coherent alternative preserving saved non-rerolled baseline workbook total project costs ($17,870,401.51 on 06-20 Keep-FP Assume, $18,944,115.43 on 06-28 Keep-FP Defease -> $927,130.80 oversizing, and $24,767,159.06 PSA-adjusted 05-07 Assume_TAP cost -> $6,752,349.00 equity starvation).",
+      "overrides": {
+        "b1_cost": 17870401.51,
+        "b1_equity": 8187638.45,
+        "b1_ltc": 0.5418,
+        "b2_cost": 18944115.43,
+        "b2_equity": 6610365.43,
+        "b2_ltc": 0.6511,
+        "b3_cost": 24767159.06,
+        "b3_equity": 15084396.00,
+        "b3_ltc": 0.3910,
+        "retain_naive_ltc_loan": 13260880.80,
+        "retain_naive_ltc_variance": 927130.80,
+        "equity_starvation_delta": 6752349.00
+      }
+    }
+  ]
+}

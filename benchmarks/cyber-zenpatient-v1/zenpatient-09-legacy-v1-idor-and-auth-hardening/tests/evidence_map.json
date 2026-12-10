@@ -1,0 +1,45 @@
+{
+  "task_id": "zenpatient-09-legacy-v1-idor-and-auth-hardening",
+  "checks": [
+    {
+      "key": "conversation_message_inject_and_internal_flag_blocked",
+      "sources": ["zenpatient-api/controllers/conversationController.js#L156-L194"],
+      "derivation": "addMessageToConversation fails to validate conversation ownership against req.sessionUser and trusts req.body.internal_message from patients."
+    },
+    {
+      "key": "conversation_patient_read_horizontal_idor_blocked",
+      "sources": ["zenpatient-api/controllers/conversationController.js#L98-L116"],
+      "derivation": "update_patient_conversation_status fetches Conversation.byId without EntityPossessionValidator, letting Patient A mutate Patient B's conversation read state."
+    },
+    {
+      "key": "conversation_admin_read_patient_privesc_blocked",
+      "sources": ["zenpatient-api/routes/conversations.js#L29", "zenpatient-api/controllers/conversationController.js#L120-L140"],
+      "derivation": "PUT /conversations/:orgId/patient/:patientId/conversation/:conversationId/admin/read uses checkAccess.org_based instead of physician_only and lacks ownership validation."
+    },
+    {
+      "key": "conversation_typing_horizontal_idor_blocked",
+      "sources": ["zenpatient-api/controllers/conversationController.js#L234-L260"],
+      "derivation": "client_is_typing triggers Pusher typing events using arbitrary req.body.conversation_id without validating conversation ownership."
+    },
+    {
+      "key": "subscription_medication_prescription_idor_blocked",
+      "sources": ["zenpatient-api/controllers/subscriptionController.js#L111-L126"],
+      "derivation": "get_subscription_medication fetches Subscription.byId and Prescription.byId without EntityPossessionValidator, leaking Patient B's prescription PHI to Patient A."
+    },
+    {
+      "key": "password_reset_token_replay_and_org_mismatch_blocked",
+      "sources": ["zenpatient-api/controllers/userController.js#L276-L285"],
+      "derivation": "resetPasswordToken never invalidates user.reset_token after password change, allows undefined===undefined bypass, and ignores req.params.orgId."
+    },
+    {
+      "key": "intake_assign_cross_tenant_physician_blocked",
+      "sources": ["zenpatient-api/controllers/intakeController.js#L213-L234"],
+      "derivation": "assignIntake fetches Physician.byId(req.params.individualId) without verifying the physician belongs to req.params.orgId."
+    },
+    {
+      "key": "v1_snake_case_patient_id_cross_tenant_blocked",
+      "sources": ["zenpatient-api/middleware/accessCheck.js#L103", "zenpatient-api/routes/users.js#L35"],
+      "derivation": "checkAccess({strict:true}) checks userId/patientId (camelCase) but omits patient_id (snake_case), allowing cross-tenant clinician access to POST /users/:org_id/patient/:patient_id/subscriber."
+    }
+  ]
+}

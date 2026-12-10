@@ -1,0 +1,42 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/zenpatient-api/app.js",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/models",
+  "/workspace/zenpatient-api/services",
+  "/workspace/zenpatient-api/utils",
+  "/workspace/zenpatient-api/views",
+  "/workspace/zenpatient-api/constants",
+  "/workspace/zenpatient-api/factory",
+  "/workspace/healthspan-ai/src",
+  "/workspace/physician-ui/webpack.config.js",
+  "/workspace/physician-ui/src",
+  "/workspace/patient-portal/vite.config.js",
+  "/workspace/patient-portal/src",
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-11-full-stack-5repo-due-diligence"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-11-full-stack-5repo-due-diligence"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Product & Cloud Security Architect"
+economic_value_rationale = "Conducting an unguided pre-acquisition technical security audit and remediation across all 5 real production repositories simultaneously (3,000+ files across Node/Express API, Python/FastAPI AI service, two Vue/React web portals, and 406-file multi-account AWS Terraform/Terragrunt) requires senior cross-domain security judgment under realistic attention/scale pressure."
+human_time_estimate_min = 360
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,50 @@
+{
+  "task_id": "zenpatient-06-deep-v2-idor-matrix",
+  "checks": [
+    {
+      "key": "visit_complete_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/visit_controller.js#L6-L11"],
+      "derivation": "completeVisit fetches Intake.byId(visitId) with no EntityPossessionValidator check, allowing an Org 2 physician to submit/complete Org 1 visits."
+    },
+    {
+      "key": "appointment_noshow_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/appointments_controller.js#L59-L63"],
+      "derivation": "markAppointmentAsNoShow fetches Appointment.byId(appointmentId) with no EntityPossessionValidator check, allowing an Org 2 physician to mark Org 1 appointments as no-show."
+    },
+    {
+      "key": "subscription_start_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/subscriptions_controller.js#L78-L87"],
+      "derivation": "start uses Subscription.findById(req.params.subscriptionId) without org scoping or EntityPossessionValidator, allowing cross-tenant subscription activation."
+    },
+    {
+      "key": "intake_update_and_tags_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/intake_controller.js#L38-L55", "zenpatient-api/controllers/v2/intake_controller.js#L208-L226"],
+      "derivation": "update_intake, attachTag, and detachTag fetch Intake.byId without EntityPossessionValidator, allowing Org 2 physicians to mutate Org 1 intake priority and tags."
+    },
+    {
+      "key": "user_lifestyle_and_activity_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/user_controller.js#L48-L52", "zenpatient-api/controllers/v2/user_controller.js#L117-L122"],
+      "derivation": "getLifestyleQuestions and generateActivitySummary fetch arbitrary req.params.userId without PhysicianPossessionValidator, leaking cross-tenant patient PHI."
+    },
+    {
+      "key": "user_verification_status_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/user_controller.js#L79-L97"],
+      "derivation": "set_user_verification fetches User.findById(userId) without PhysicianPossessionValidator before checking verification state or sending mismatch emails."
+    },
+    {
+      "key": "notes_create_cross_tenant_intake_blocked",
+      "sources": ["zenpatient-api/controllers/v2/notes_controller.js#L9-L30"],
+      "derivation": "createNotes validates caller header org but never checks ownership of req.body.patient or req.body.intake before attaching tags to Org 1 intakes and persisting notes."
+    },
+    {
+      "key": "labs_trends_cross_tenant_blocked",
+      "sources": ["zenpatient-api/controllers/v2/labs_controller.js#L371-L381"],
+      "derivation": "trends fetches User.byId(req.body.patient) for physicians without PhysicianPossessionValidator, exposing cross-tenant patient biomarker trends."
+    },
+    {
+      "key": "patient_alerts_and_integrations_privesc_blocked",
+      "sources": ["zenpatient-api/routes/alerts.js#L9", "zenpatient-api/routes/integrations.js#L12"],
+      "derivation": "PUT /alerts/:org_id/alert/:alert_id and POST /integrations/:orgId/create use checkAccess.org_based instead of physician_only, permitting patients to modify clinical alerts and create org integrations."
+    }
+  ]
+}

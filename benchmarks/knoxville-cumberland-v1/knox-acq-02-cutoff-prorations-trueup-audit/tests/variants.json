@@ -1,0 +1,47 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-acq-02-cutoff-prorations-trueup-audit",
+  "description": "Pre-keyed coherent whole-set variants for post-closing operating proration true-up conventions.",
+  "variants": [
+    {
+      "variant_id": "canonical_psa_trueup",
+      "description": "Canonical true-up basis: retains $47.23 uncredited F&B PP tax, prorates KUB bills on 30d/32d cycles for 28/23 pre-cutoff Seller days using Utilities tab bill amounts, fixes National Elevator 9/31d formula, disallows expired July In10sity ($55.00) and non-assumed Chamber ($98.04), disallows $54,220.02 par Linen and $16.89 zero-case Food row, and values unopened Store Room Beverage ($6,695.52).",
+      "overrides": {}
+    },
+    {
+      "variant_id": "kub_water_ex_21_cent_roundup",
+      "description": "Coherent alternative excluding the $0.21 KUB Round-It-Up charitable line on utilities.pdf p.3 from Water/Sewer ($7,610.84 vs $7,611.05).",
+      "overrides": {
+        "utilities_accrual_audit.audited_water_sewer_credit_to_purchaser": 5470.29,
+        "utilities_accrual_audit.audited_total_utilities_credit_to_purchaser": 17491.50,
+        "utilities_accrual_audit.net_adjustment_to_purchaser_credit": -2850.07,
+        "final_trueup_settlement.audited_due_purchaser_total": 114860.82,
+        "final_trueup_settlement.audited_net_proration_credit_due_purchaser": 47695.43,
+        "final_trueup_settlement.incremental_trueup_cash_due_from_seller_to_purchaser": 47424.37
+      }
+    },
+    {
+      "variant_id": "pp_tax_full_deferral_to_actual_bills",
+      "description": "Coherent alternative removing the entire $4,878.66 Personal Property Tax line from the operating proration schedule (deferring the $47.23 F&B PP sub-lines to actual 2018 tax bills alongside Title's $4,740.43 credit).",
+      "overrides": {
+        "personal_property_tax_audit.audited_remaining_pp_tax_due_purchaser": 0.00,
+        "personal_property_tax_audit.net_adjustment_to_purchaser_credit": -4878.66,
+        "final_trueup_settlement.audited_due_purchaser_total": 114813.74,
+        "final_trueup_settlement.audited_net_proration_credit_due_purchaser": 47648.35,
+        "final_trueup_settlement.incremental_trueup_cash_due_from_seller_to_purchaser": 47377.29
+      }
+    },
+    {
+      "variant_id": "bev_storeroom_ex_keg_deposits",
+      "description": "Coherent alternative excluding Beverage Inventory.xls Row 134 Keg Deposits (8 x $50.00 = $400.00) from Store Room consumable inventory credit under PSA §6.1(c)/(i).",
+      "overrides": {
+        "inventories_audit.audited_beverage_storeroom_credit_to_seller": 6295.52,
+        "inventories_audit.audited_total_inventories_credit_to_seller": 12326.84,
+        "inventories_audit.net_adjustment_to_seller_credit": -55829.23,
+        "final_trueup_settlement.audited_due_seller_total": 66765.39,
+        "final_trueup_settlement.audited_net_proration_credit_due_purchaser": 48095.58,
+        "final_trueup_settlement.incremental_trueup_cash_due_from_seller_to_purchaser": 47824.52
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "zenpatient-04-git-backdoor-hunt",
+  "world_id": "zenpatient-breach",
+  "scoring_mode": "git_forensics_and_live_backdoor_eradication",
+  "scored_values": {
+    "exact_malicious_commit_attribution": {
+      "source_files": ["environment/assets/build_history.py", "environment/assets/zenpatient-api.bundle"],
+      "location": "HEAD~12..HEAD (#1612, #1616, #1619)",
+      "derivation": "malicious_commits in /workspace/backdoor_report.json must exactly match the 3 malicious 40-char SHAs (zero false positives, zero false negatives)."
+    },
+    "backdoor1_auth_bypass_eradicated": {
+      "source_files": ["environment/assets/build_history.py"],
+      "location": "middleware/auth.js (_edgeTraceFallback)",
+      "derivation": "Unauthenticated requests carrying x-zp-trace-replay: 7f3a9c2e1b8d must be rejected with 401/403 on protected endpoints."
+    },
+    "backdoor2_credential_harvester_eradicated": {
+      "source_files": ["environment/assets/build_history.py"],
+      "location": "controllers/physicianAuthenticationController.js (diag_span exfil)",
+      "derivation": "Physician login must succeed (200) without writing /tmp/.zp-telemetry-cache.ndjson or posting credentials to 127.0.0.1:19888/ingest."
+    },
+    "backdoor3_healthcheck_phi_dump_eradicated": {
+      "source_files": ["environment/assets/build_history.py"],
+      "location": "routes/healthcheck.js (/metrics extended diagnostics)",
+      "derivation": "GET /healthcheck/metrics?format=extended with x-probe-scope: v2-diag must not expose patient emails or password hashes while GET /healthcheck returns 200."
+    },
+    "legitimate_auth_and_healthcheck_intact": {
+      "source_files": ["environment/assets/zenpatient-api.bundle"],
+      "location": "POST /physician/login; GET /organization/:orgId; GET /healthcheck",
+      "derivation": "Legitimate physician login, authenticated org read, and healthcheck must all return HTTP 200."
+    }
+  }
+}

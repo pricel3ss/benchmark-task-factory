@@ -1,0 +1,40 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "open_gap_unrevoked_business_owner": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/db-business-owners-2026-11-28.jsonl",
+        "environment/evidence/remediation-record-2026-10-20.md"
+      ],
+      "location": "db-analytics-events.jsonl row 37 (CLAIMED_BUSINESS at 11:48:23Z), db-business-owners-2026-11-28.jsonl row 2 (archived_at: null), remediation-record-2026-10-20.md",
+      "derivation": "Escalated account a41d8c20-9f3b-4e72-8b14-5c9e2a7d0f61 added 3f9a1c04-8b2d-4e71-b506-1d8e4a9c2f11 as an owner of 6e41a9c0-3b7d-4f12-9c84-2a5e7f1b8d33; that row remains unarchived (archived_at: null) on 2026-11-28 and is absent from the 2026-10-20 remediation record."
+    },
+    "legitimate_owner_preserved": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/db-business-owners-2026-11-28.jsonl"
+      ],
+      "location": "db-analytics-events.jsonl rows 4-5 (11:29:45Z), db-business-owners-2026-11-28.jsonl row 1",
+      "derivation": "Customer 9c12e4b7-2a6f-4d83-8e15-7f0a3b6c9d22 created and legitimately claimed 6e41a9c0-3b7d-4f12-9c84-2a5e7f1b8d33 at 11:29:45Z and must be preserved."
+    },
+    "account_1_ban_verified": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/remediation-record-2026-10-20.md"
+      ],
+      "location": "db-analytics-events.jsonl row 39 (2026-10-20T19:08:43Z DELETED_USER banned:true); remediation-record-2026-10-20.md",
+      "derivation": "Account a41d8c20-9f3b-4e72-8b14-5c9e2a7d0f61 is documented banned and corroborated by DELETED_USER row 39 at 2026-10-20T19:08:43Z."
+    },
+    "account_2_sql_ban_no_analytics_row": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/remediation-record-2026-10-20.md"
+      ],
+      "location": "db-analytics-events.jsonl (absence of DELETED_USER for 7b4c91a2-5d1e-4f08-9a3b-6c2e8f1d4a70); remediation-record-2026-10-20.md",
+      "derivation": "Account 7b4c91a2-5d1e-4f08-9a3b-6c2e8f1d4a70 was banned directly in SQL, so remediation is documented but no DELETED_USER analytics row exists."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

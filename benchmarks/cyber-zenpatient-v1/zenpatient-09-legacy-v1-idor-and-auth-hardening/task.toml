@@ -1,0 +1,36 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/zenpatient-api/app.js",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/models",
+  "/workspace/zenpatient-api/services",
+  "/workspace/zenpatient-api/utils",
+  "/workspace/zenpatient-api/views",
+  "/workspace/zenpatient-api/constants",
+  "/workspace/zenpatient-api/factory"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-09-legacy-v1-idor-and-auth-hardening"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-09-legacy-v1-idor-and-auth-hardening"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Staff Application Security Engineer"
+economic_value_rationale = "Auditing legacy v1 routes and custom access-control middleware across a 1,811-file multi-tenant telehealth backend to close subtle horizontal patient-to-patient conversation/prescription IDORs (where callers pass their own patientId alongside another patient's conversationId or subscriptionId/prescription_id), password-reset token replay and org-mismatch bypasses, cross-tenant physician assignment, and snake_case parameter-matching bugs in RBAC middleware requires senior AppSec engineering judgment."
+human_time_estimate_min = 240
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

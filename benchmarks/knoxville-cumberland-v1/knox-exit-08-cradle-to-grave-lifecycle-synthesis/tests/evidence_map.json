@@ -1,0 +1,160 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-exit-08-cradle-to-grave-lifecycle-synthesis",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "exit08_lifecycle_hold_timing_and_debt_trajectory": {
+      "value": {
+        "exact_acquisition_to_exit_hold_days": 2610,
+        "exact_acquisition_to_exit_hold_years_act365": 7.1507,
+        "sales_analysis_vs_closing_hold_days_delta": 23,
+        "hold_extension_beyond_5yr_base_days": 784,
+        "days_acquisition_to_marriott_note_execution": 447,
+        "days_acquisition_to_mod5_extension": 1812,
+        "days_mod5_extension_to_exit": 798,
+        "days_marriott_note_maturity_to_exit": 61,
+        "debt_net_funded_expansion_close_to_mod1_usd": 12453626.40,
+        "debt_deleveraging_mod1_peak_to_mod5_usd": 1319655.97,
+        "debt_net_paydown_mod5_to_exit_wire_usd": 884800.15,
+        "debt_total_paydown_mod1_peak_to_exit_wire_usd": 2204456.12,
+        "senior_rate_change_acq_to_mod5_bps": 150.0,
+        "acq_closing_funded_ltv_decimal": 0.588001,
+        "exit_wire_payoff_to_gross_sale_ltv_decimal": 0.516973,
+        "lifecycle_closing_ltv_change_bps": -710.28
+      },
+      "source_files": [
+        "environment/dataroom/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "2018 Closing Statement p.1 (08/10/2018, $15,100,000, $8,878,816.60); Closingv2.xlsm Summary!D18 (5.00%), Assumptions!E42 ($19,440,000); Marriott Prom Note p.1 (Oct 31, 2019; maturity Aug 2, 2025); Mod #1 p.1-2 ($19,440,000 -> $21,332,443); 5th Amendment p.1-2 (July 27, 2023; $20,012,787.03; 6.50%); Exit Closing Statement_251123.pdf (10/02/2025, $37,000,000, $19,127,986.88); Final Sales Analysis.xlsx SALES ANALYSIS!D12:D14 (2018-07-19 -> 2025-10-02 = 2633 days)",
+      "derivation": "Cross-era date differences: 2025-10-02 minus 2018-08-10 = 2610 days (7.1507 yrs Act/365; 2633 - 2610 = +23 day overstatement in FSA; 784 days past 2023-08-10 5-yr mark; 447d to Marriott Note; 1812d to Mod #5; 798d Mod #5 to exit; 61d Marriott maturity to exit). Debt deltas: $21,332,443 - $8,878,816.60 = $12,453,626.40; $21,332,443 - $20,012,787.03 = $1,319,655.97; $20,012,787.03 - $19,127,986.88 = $884,800.15; $21,332,443 - $19,127,986.88 = $2,204,456.12; rate 6.50% - 5.00% = +150 bps; LTV 0.516973 - 0.588001 = -710.28 bps."
+    },
+    "exit08_equity_basis_evolution_and_underwriting_attribution": {
+      "value": {
+        "uw_2018_to_2019_renovation_cost_change_usd": 2037935.55,
+        "uw_2018_to_2019_equity_requirement_change_usd": 2037935.55,
+        "uw_2018_to_2019_levered_irr_change_bps": -654.31,
+        "uw_2018_to_2019_moic_change_x": -0.5343,
+        "peak_cumulative_net_equity_outlay_usd": 10685331.21,
+        "peak_cumulative_net_equity_outlay_date": "2020-03-31",
+        "equity_capital_call_entries_count": 14,
+        "pre_exit_distribution_entries_count": 11,
+        "gross_equity_variance_vs_2018_uw_usd": 4242284.21,
+        "gross_equity_variance_vs_2018_uw_pct": 50.9153,
+        "peak_net_equity_variance_vs_2018_uw_usd": 2353284.21,
+        "peak_net_equity_variance_vs_2019_uw_usd": 315348.67,
+        "pre_exit_distribution_recovery_ratio_decimal": 0.245817,
+        "gross_sale_price_appreciation_acq_to_exit_usd": 21900000.00,
+        "gross_sale_price_appreciation_per_operating_key_usd": 168461.54,
+        "exit_price_variance_vs_2018_5yr_uw_usd": 2438174.64,
+        "exit_price_variance_vs_2018_7yr_uw_usd": 1901987.59,
+        "july2025_t12_rev_vs_2018_yr7_uw_usd": 373221.05,
+        "reported_vs_2018_uw_xirr_spread_bps": -1553.36,
+        "reported_vs_2019_uw_xirr_spread_bps": -899.04,
+        "reported_vs_2018_uw_moic_spread_x": -0.9032,
+        "reported_vs_2019_uw_moic_spread_x": -0.3689
+      },
+      "source_files": [
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm",
+        "environment/dataroom/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "Closingv2.xlsm Summary!D12,J12:J13,D30, Assumptions!D29,E39, Inv Analysis!J10 ($7,626,346.95); Mitul Updated.xlsm Summary!D12,J12:J13, Assumptions!E39 ($10,369,982.55); Final Sales Analysis.xlsx SALES ANALYSIS!D11 (130), K11:N36 (26 dated cash flows, peak -$10,685,331.21 at R21 2020-03-31), N41:N42 (10.0065%, 1.7436x); July 2025 T12.xlsx Sheet1!N16 ($7,999,568)",
+      "derivation": "2018->2019 UW deltas: Reno +$2,037,935.55, Equity +$2,037,935.55, IRR -654.31 bps, MOIC -0.5343x. Cumulative running net cash flow in SALES ANALYSIS!K11:N36 hits deepest trough -$10,685,331.21 on 2020-03-31 across 14 contribution rows and 11 pre-exit distribution rows; gross equity overrun vs 2018 UW = $12,574,331.21 - $8,332,047 = $4,242,284.21 (+50.9153%); peak net equity exceeds 2018 UW by $2,353,284.21 and 2019 UW by $315,348.67; pre-exit dist recovery = $3,090,987.65 / $12,574,331.21 = 0.245817; gross price gain = $37M - $15.1M = $21.9M ($168,461.54/key); exit beats 2018 5yr UW by $2,438,174.64 & 7yr UW by $1,901,987.59; T12 Rev beats 2018 Yr7 UW by $373,221.05; realized XIRR/MOIC spreads vs 2018 (-1553.36 bps / -0.9032x) & 2019 (-899.04 bps / -0.3689x)."
+    },
+    "exit08_operating_transformation_and_exit_path_comparison": {
+      "value": {
+        "str_adr_lift_2019_to_jul2025_usd": 70.57,
+        "str_adr_lift_2019_to_jul2025_pct": 54.9679,
+        "str_revpar_lift_2019_to_jul2025_usd": 55.89,
+        "str_revpar_lift_2019_to_jul2025_pct": 65.6934,
+        "str_rgi_change_2019_to_jul2025_pts": -22.42,
+        "pnl_revenue_growth_2021_to_jul2025_usd": 4240853.00,
+        "pnl_revenue_growth_2021_to_jul2025_pct": 112.8272,
+        "pnl_noi_growth_2021_to_jul2025_usd": 1694825.00,
+        "pnl_2021_to_2024_revenue_cagr_pct": 29.2485,
+        "exit_price_recovery_vs_2022_abort_usd": 8000000.00,
+        "exit_price_premium_vs_2024_dst_fund2_usd": 3150000.00,
+        "net_equity_profit_swing_2022_abort_to_2025_exit_usd": 13027559.34,
+        "xirr_swing_2022_abort_to_2025_exit_bps": 1991.49,
+        "moic_swing_2022_abort_to_2025_exit_x": 1.0492
+      },
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20191200-USD-E.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2024.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 09 16).xlsm",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "TYSCH-20191200 & TYSCH-20250700 Glance!R17 (Running 12 Month: ADR 128.3862->198.9574, RevPAR 85.0753->140.9642, RGI 116.8683->94.4484); 2021.xlsx R16/R52 ($3,758,715 / $1,211,091); 2024.xlsx R16 ($8,115,490); July 2025 T12.xlsx R16/R51 ($7,999,568 / $2,905,916); Sale Analysis v2 Analysis!F8 ($29M), C24 (-$3,677,827.52), J7:J8 (-9.9084%, 0.6944x); DST Model 09-16 Assumptions!D9 ($33,850,000); Final Sales Analysis SALES ANALYSIS!D24 ($9,349,731.82), H11 ($37M), N41:N42",
+      "derivation": "STR R12M lift: ADR +$70.57 (+54.9679%), RevPAR +$55.89 (+65.6934%), RGI -22.42 pts. P&L growth: 2021->Jul 2025 T12 Rev +$4,240,853 (+112.8272%), NOI +$1,694,825; 2021->2024 3-yr Rev CAGR = (8,115,490/3,758,715)^(1/3)-1 = 29.2485%. Exit path swings: $37M - $29M = +$8.0M; $37M - $33.85M = +$3.15M; net profit $9,349,731.82 - (-$3,677,827.52) = +$13,027,559.34; XIRR +1991.49 bps; MOIC +1.0492x."
+    },
+    "exit08_verified_cross_era_audit_flags": {
+      "value": [
+        {
+          "code": "ABORTED_2022_SALE_SUB_1X_RECOVERY_SWING",
+          "metric_value": 13027559.34
+        },
+        {
+          "code": "EXIT_BEAT_UNDERWRITTEN_PRICE_BUT_MISSED_IRR",
+          "metric_value": 2438174.64
+        },
+        {
+          "code": "HOLD_PERIOD_STATED_FROM_FORMATION_NOT_CLOSING",
+          "metric_value": 23.0
+        },
+        {
+          "code": "KEY_COUNT_DRIFT_LEGACY_VS_OPERATING",
+          "metric_value": 1.0
+        },
+        {
+          "code": "PEAK_NET_EQUITY_EXCEEDED_BOTH_2018_AND_2019_UW",
+          "metric_value": 315348.67
+        },
+        {
+          "code": "STR_ADR_EXPANSION_WITH_RGI_CONTRACTION",
+          "metric_value": 70.57
+        }
+      ],
+      "source_files": [
+        "environment/dataroom/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "environment/dataroom/Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20191200-USD-E.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "Cross-era verification across all 5 eras",
+      "derivation": "Exactly 6 of 10 catalog conditions hold; the 4 decoys fail ($19,127,986.88 < $19,440,000; Marriott maturity 2025-08-02 < 2025-10-02; 2019 reno increased +$2.04M; T12 rev $7,999,568 > $7,626,346.95 Yr7 UW)."
+    }
+  },
+  "unscored_values": {
+    "raw_single_era_acquisition_anchors": {
+      "value": [15100000.0, 976902.69, 8878816.6, 8332047.0, 19440000.0],
+      "reason": "Raw 2018 acquisition closing anchors already scored by knox-acq-01 / knox-acq-03 / knox-acq-05; used only as inputs to cross-era derived attribution metrics."
+    },
+    "raw_single_era_franchise_and_loan_mod_anchors": {
+      "value": [950000.0, 21332443.0, 1892443.0, 20012787.03, 100063.94, 0.065, "2025-08-02"],
+      "reason": "Raw Marriott note and Cadence loan amendment anchors (incl. $1,892,443.00 Mod #1 loan upsize) already scored by knox-legal-02, knox-legal-03, and knox-legal-04."
+    },
+    "raw_single_era_exit_and_waterfall_anchors": {
+      "value": [37000000.0, 19127986.88, 17500085.38, 12574331.21, 3090987.65, 9349731.82, 0.100065, 1.743557, 29000000.0, 33850000.0, 7999568.0, 2905916.0],
+      "reason": "Raw 2022/2024/2025 exit, P&L, DST, and waterfall anchors already scored by knox-exit-01..07; knox-exit-08 scores strictly cross-era derived quantities."
+    }
+  }
+}

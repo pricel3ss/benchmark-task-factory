@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/working_model.xlsm", "/workspace/output/t12_model_audit.json"]
+
+[task]
+name = "loaddata/knox-acq-05-xlsm-t12-roll-and-signflip-audit"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-acq-05-xlsm-t12-roll-and-signflip-audit"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-08-06"
+human_role = "Hospitality Private Equity Acquisitions Senior Associate"
+economic_value_rationale = "Rolling a live 33-worksheet hospitality private equity acquisition .xlsm model forward ahead of Investment Committee lock across dual-entity non-USALI hotel P&Ls, multi-tab STR STAR benchmarking workbooks, third-party CMBS defeasance quotes, and an executed senior construction/bridge loan commitment while diagnosing historical restatements, departmental profit-vs-expense mapping traps, and broken amortization links."
+human_time_estimate_min = 150
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

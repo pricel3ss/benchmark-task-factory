@@ -1,0 +1,270 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-02-seller-underwriting-normalization",
+  "t0": "2025-08-20",
+  "scored_values": {
+    "exit02_physical_guestroom_keys": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/Cumberland House Tapestry Knoxville 2025 Business Plan.pdf"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!N6 (47,450 room-nights / 365 days) & 2025 Business Plan.pdf p.4 & p.12 (130 rooms)",
+      "derivation": "47,450 physical available room-nights / 365 days = 130 physical keys."
+    },
+    "exit02_total_operating_revenue_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B16:N16 ('TOTAL HOTEL REVENUE')",
+      "derivation": "Printed T-12 column Sheet1!N16 = $7,999,568.00 (monthly rounded integer sum B16:M16 = $7,999,566.00 keyed in variants.json)."
+    },
+    "exit02_gross_operating_profit_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B35:N35 ('GROSS OPERATING PROFIT')",
+      "derivation": "Printed T-12 column Sheet1!N35 = $3,700,804.00 (monthly sum B35:M35 = $3,700,803.00 keyed in variants.json)."
+    },
+    "exit02_property_tax_expense_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B43:N43 ('Total Taxes')",
+      "derivation": "Printed T-12 column Sheet1!N43 = $147,028.00 (monthly sum B43:M43 = $147,030.00 keyed in variants.json)."
+    },
+    "exit02_broker_adjusted_ebitda_3pct_mgmt_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B47:N47 ('EBITDA', footnote R576 3.0% Management Fee)",
+      "derivation": "Printed T-12 column Sheet1!N47 = $3,225,898.00."
+    },
+    "exit02_broker_noi_after_4pct_ffe_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B51:N51 ('NOI', footnote R577 4.0% Replacement Reserve)",
+      "derivation": "Printed T-12 column Sheet1!N51 = $2,905,916.00 (monthly sum $2,905,914.00 and unrounded-fee $2,905,915.24 keyed in variants.json)."
+    },
+    "exit02_negative_monthly_total_taxes_entries_sum_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!E43 (Nov 2024 = -50,509) & Sheet1!F43 (Dec 2024 = -101,107)",
+      "derivation": "-$50,509.00 + -$101,107.00 = -$151,616.00 sum of negative monthly Total Taxes entries."
+    },
+    "exit02_knox_county_real_property_annual_tax_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf"
+      ],
+      "location": "Knoxville 2022.pdf p.1 (Account #094MG-021 Taxes Due $105,594.00 on $6,794,960 assessed @ 1.5540) & Appeal Summary.pdf p.1 (2022-25 flat $16.9MM assessment, no appeal)",
+      "derivation": "Knoxville 2024.pdf omits Knox County RE; 2022-2025 4-year assessment cycle remained flat at $16,987,400 ($6,794,960 assessed @ $1.5540/$100) = $105,594.00."
+    },
+    "exit02_city_of_knoxville_real_property_gross_tax_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf"
+      ],
+      "location": "Knoxville 2024.pdf p.1 ('2024 Base Tax' / '2024 Tax Balance' on $6,794,960 assessed @ 2.1556)",
+      "derivation": "$6,794,960 * 0.021556 = $146,472.16 gross City of Knoxville Real Estate tax."
+    },
+    "exit02_city_of_knoxville_real_property_discounted_tax_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf"
+      ],
+      "location": "Knoxville 2024.pdf p.1 ('If paid between October 1, 2024 & October 31, 2024': $146,472.16 - $1,464.72 1% Discount)",
+      "derivation": "$146,472.16 - $1,464.72 = $145,007.44 net 1%-discounted City Real Estate tax."
+    },
+    "exit02_statutory_2024_total_property_tax_gross_levy_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Knoxville 2022.pdf p.1, Appeal Summary.pdf p.1, Knoxville 2024.pdf p.1, & buyer_t12_bridge_template.xlsx Property_Tax_Schedule!E7:E8",
+      "derivation": "$105,594.00 (County RE) + $146,472.16 (City RE gross) + $1,221.00 (County PP roll confirmation) + $1,694.37 (City PP roll confirmation) = $254,981.53."
+    },
+    "exit02_statutory_2024_total_property_tax_discounted_levy_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Knoxville 2022.pdf p.1, Appeal Summary.pdf p.1, Knoxville 2024.pdf p.1, & buyer_t12_bridge_template.xlsx Property_Tax_Schedule!E7:E8",
+      "derivation": "$105,594.00 (County RE) + $145,007.44 (City RE 1% discounted) + $1,221.00 (County PP) + $1,694.37 (City PP) = $253,516.81."
+    },
+    "exit02_t12_tax_understatement_vs_gross_levy_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C21 (= C19 - C13)",
+      "derivation": "$254,981.53 statutory gross levy - $147,028.00 reported T-12 property tax = $107,953.53."
+    },
+    "exit02_t12_tax_understatement_vs_discounted_levy_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C22 (= C20 - C13)",
+      "derivation": "$253,516.81 statutory discounted levy - $147,028.00 reported T-12 property tax = $106,488.81."
+    },
+    "exit02_normalized_t12_noi_discounted_tax_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C23 & July 2025 T12.xlsx Sheet1!N51, N43",
+      "derivation": "$2,905,916.00 reported Broker NOI - $106,488.81 discounted tax understatement = $2,799,427.19."
+    },
+    "exit02_normalized_entry_cap_rate_discounted_tax": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C24 (= C23 / C5 on $37,000,000 offer basis)",
+      "derivation": "$2,799,427.19 / $37,000,000.00 = 0.075660 (7.566019%)."
+    },
+    "exit02_normalized_t12_noi_gross_tax_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C25 & July 2025 T12.xlsx Sheet1!N51, N43",
+      "derivation": "$2,905,916.00 reported Broker NOI - $107,953.53 gross tax understatement = $2,797,962.47."
+    },
+    "exit02_normalized_entry_cap_rate_gross_tax": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C26 (= C25 / C5 on $37,000,000 offer basis)",
+      "derivation": "$2,797,962.47 / $37,000,000.00 = 0.075621 (7.562061%)."
+    },
+    "exit02_t12_physical_room_nights": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B6:N6 ('AVAILABLE ROOMS')",
+      "derivation": "Sum of monthly physical room-nights Aug 2024 - Jul 2025 = 47,450 (130 * 365)."
+    },
+    "exit02_t12_rooms_sold": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B7:N7 ('ROOMS SOLD')",
+      "derivation": "Sum of monthly rooms sold Aug 2024 - Jul 2025 = 33,619."
+    },
+    "exit02_pnl_t12_occupancy_pct": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!N8 ('OCCUPANCY')",
+      "derivation": "Reported P&L T-12 Occupancy = 71.2% (dividing rooms sold by net sellable rooms excluding out-of-order rooms)."
+    },
+    "exit02_str_t12_occupancy_pct": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "TYSCH-20250700-USD-E-live.xlsx Glance!G17 & Summary!K8 ('Running 12 Month Occupancy (%)')",
+      "derivation": "33,619 / 47,450 = 70.851423% (70.8514 on 0-100 scale)."
+    },
+    "exit02_pnl_minus_str_occupancy_gap_pct_pts": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!N8 minus TYSCH-20250700-USD-E-live.xlsx Glance!G17",
+      "derivation": "71.2 - 70.851423 = 0.3486 percentage points."
+    },
+    "exit02_str_t12_mpi_index": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "TYSCH-20250700-USD-E-live.xlsx Glance!I17 ('Running 12 Month Index (MPI)')",
+      "derivation": "70.851423 / 71.182654 * 100 = 99.5347 -> 99.53."
+    },
+    "exit02_str_t12_ari_index": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "TYSCH-20250700-USD-E-live.xlsx Glance!N17 ('Running 12 Month Index (ARI)')",
+      "derivation": "$198.9574 / $209.6719 * 100 = 94.8899 -> 94.89."
+    },
+    "exit02_str_t12_rgi_index": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx"
+      ],
+      "location": "TYSCH-20250700-USD-E-live.xlsx Glance!S17 ('Running 12 Month Index (RGI)')",
+      "derivation": "$140.9642 / $149.2500 * 100 = 94.4484 -> 94.45."
+    },
+    "exit02_other_operated_expense_post_shift_monthly_avg_change_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B21:M21 ('OTHER OPERATED EXPENSE')",
+      "derivation": "mean(F21:M21 Dec 2024..Jul 2025 = $28,679 / 8 = $3,584.875) - mean(B21:E21 Aug..Nov 2024 = $122,209 / 4 = $30,552.25) = -$26,967.38/month."
+    },
+    "exit02_pre_shift_parking_cost_of_sales_total_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!B353:E353 ('COST OF SALES - PARKING')",
+      "derivation": "$31,601 + $27,456 + $26,836 + $24,306 = $110,199.00."
+    },
+    "exit02_post_shift_parking_cost_of_sales_total_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx"
+      ],
+      "location": "July 2025 T12.xlsx Sheet1!F353:M353 ('COST OF SALES - PARKING')",
+      "derivation": "Sum of F353:M353 (all 8 months = $0.00 after Dec 2024 net-parking revenue shift) = $0.00."
+    },
+    "exit02_companion_gated_ic_valuation_recommendation": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/templates/buyer_t12_bridge_template.xlsx"
+      ],
+      "location": "Executive_Summary!C22:C24 & decision thresholds in instruction.md",
+      "derivation": "Tax understatement ($106,488.81) exceeds $50,000 while normalized T-12 NOI ($2,799,427.19) > $0 -> REPRICE_FOR_TAX_NORMALIZATION (companion-gated)."
+    }
+  },
+  "unscored_values": [
+    "as_of_date",
+    "authoritative_t12_period_label"
+  ],
+  "known_ambiguities": [
+    {
+      "issue": "City of Knoxville 1% early-payment discount ($145,007.44) vs gross levy ($146,472.16)",
+      "treatment": "Removed ambiguity by explicitly requesting and scoring BOTH the discounted statutory tax basis and gross statutory tax basis in separate named fields and bridge rows."
+    },
+    {
+      "issue": "Seller T-12 statement $1-$2 integer-rounding difference between printed Col N totals and sum of rounded monthly columns B:M, plus whole-dollar vs unrounded 3%/4% fee lines",
+      "treatment": "Keyed both alternative consistent sets in tests/variants.json and allowed $2.50 tolerance on P&L totals while enforcing $0.05-$0.10 tolerance on tax bill reconstructions."
+    }
+  ]
+}

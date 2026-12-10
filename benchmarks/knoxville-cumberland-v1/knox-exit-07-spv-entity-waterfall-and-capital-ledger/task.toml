@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/feeder_waterfall_schedule.xlsx", "/workspace/output/fund_waterfall_audit.json"]
+
+[task]
+name = "loaddata/knox-exit-07-spv-entity-waterfall-and-capital-ledger"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-exit-07-spv-entity-waterfall-and-capital-ledger"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2025-10-23"
+human_role = "Partnership Accounting Director for Fund II reconciling full-cycle 2018-2025 capital ledgers, entity promote governance, and multi-feeder waterfall distributions"
+economic_value_rationale = "Reconciling seven years of granular daily capital calls, renovation loan reimbursements, and intercompany Fund advances across archived and final exit models while verifying SPV-level vs. feeder-partnership governance and computing a live 26-period Actual/365 compounded European waterfall across three Delaware feeder partnerships prevents applying phantom SPV-level promotes, misallocating $21.92M of distributions across asymmetrical feeder shares, or overlooking $611.6k of historical intercompany Fund advances."
+human_time_estimate_min = 210
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

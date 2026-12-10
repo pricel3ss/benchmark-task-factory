@@ -1,0 +1,396 @@
+{
+  "schema": "evidence_map_v1",
+  "unscored_values": {
+    "acq02.preliminary_closing_net_credit_to_buyer": {
+      "value": 271.06,
+      "reason": "Already scored in knox-acq-01-closing-settlement-defeasance-audit; kept unscored here for strict cross-task key disjointness while used only as the baseline offset to derive incremental_trueup_cash_due_from_seller_to_purchaser."
+    }
+  },
+  "scored_values": {
+    "acq02.preliminary_due_purchaser_total": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Prorations', cell D41 ('Total Due Purchaser')",
+      "derivation": "Read SUM(D10:D39) = $123,018.72."
+    },
+    "acq02.preliminary_due_seller_total": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Prorations', cell F41 ('Total Due Seller')",
+      "derivation": "Read SUM(F10:F39) = $122,747.66."
+    },
+    "acq02.pp_tax_schedule_entered_amount": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Prorations', cell D23 ('Real Estate/Persoinal Property Tax Pro-Ration')",
+      "derivation": "Read hardcoded amount entered on summary tab = $4,878.66."
+    },
+    "acq02.pp_tax_supporting_tab_sum_amount": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Real Estate Tax', cell H30 ('Total Accrued Taxes')",
+      "derivation": "SUM(H22:H28) = $2,547.99 + $2,192.44 + $25.43 + $21.80 = $4,787.66."
+    },
+    "acq02.pp_tax_already_credited_on_closing_statement": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "Executed Closing Statement Page 1, Prorations ('Personal Property Taxes - City $2,547.99' and 'Personal Property Taxes - County $2,192.44')",
+      "derivation": "$2,547.99 + $2,192.44 = $4,740.43 already credited to Purchaser on the Closing Statement."
+    },
+    "acq02.pp_tax_audited_remaining_due_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "Sheet 'Real Estate Tax' cells H24:H25 ('PP Tax/F&B' City $25.43 + County $21.80) vs Closing Statement Page 1",
+      "derivation": "$4,787.66 - $4,740.43 = $47.23."
+    },
+    "acq02.pp_tax_net_adjustment_to_purchaser_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "'Prorations'!D23 ($4,878.66) vs audited remaining $47.23",
+      "derivation": "$47.23 - $4,878.66 = -$4,831.43."
+    },
+    "acq02.electric_billing_cycle_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf"
+      ],
+      "location": "KUB bill dated 07/18/18, Page 1, Electric GSA2 ('Billing Period: 06/13/18 - 07/12/18')",
+      "derivation": "Inclusive days from 2018-06-13 through 2018-07-12 = 30 days."
+    },
+    "acq02.electric_seller_accrual_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "KUB bill Page 1 (end date 07/12/18) & PSA §1.1 Cut Off Time (12:01 A.M. Aug 10, 2018) / §6.1",
+      "derivation": "Elapsed Seller days from 2018-07-13 through 2018-08-09 inclusive = 19 + 9 = 28 days."
+    },
+    "acq02.audited_electric_credit_to_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "KUB bill Page 1 ($11,030.67 / 30 days) & 'Utilities'!H11",
+      "derivation": "$11,030.67 / 30 x 28 = $10,295.29."
+    },
+    "acq02.water_sewer_billing_cycle_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf"
+      ],
+      "location": "KUB bill Page 3, Water / Wastewater ('Billing Period: 06/16/18 - 07/17/18', 'Number of Days 32')",
+      "derivation": "Inclusive days from 2018-06-16 through 2018-07-17 = 32 days."
+    },
+    "acq02.water_sewer_seller_accrual_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "KUB bill Page 3 (end date 07/17/18) & PSA §1.1 Cut Off Time (12:01 A.M. Aug 10, 2018)",
+      "derivation": "Elapsed Seller days from 2018-07-18 through 2018-08-09 inclusive = 14 + 9 = 23 days."
+    },
+    "acq02.audited_water_sewer_credit_to_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "KUB bill Page 3 ($2,846.05 + $4,765.00 = $7,611.05 / 32 days) & 'Utilities'!H17",
+      "derivation": "$7,611.05 / 32 x 23 = $5,470.44."
+    },
+    "acq02.gas_billing_cycle_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf"
+      ],
+      "location": "KUB bill Page 1, Gas - Comm/Ind G4 ('Billing Period: 06/16/18 - 07/17/18')",
+      "derivation": "Inclusive days from 2018-06-16 through 2018-07-17 = 32 days."
+    },
+    "acq02.gas_seller_accrual_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "KUB bill Page 1 (end date 07/17/18) & PSA §1.1 Cut Off Time (12:01 A.M. Aug 10, 2018)",
+      "derivation": "Elapsed Seller days from 2018-07-18 through 2018-08-09 inclusive = 23 days."
+    },
+    "acq02.audited_gas_credit_to_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "KUB bill Page 1 ($2,401.28 Total Gas Charges / 32 days) & 'Utilities'!H24",
+      "derivation": "$2,401.28 / 32 x 23 = $1,725.92."
+    },
+    "acq02.audited_total_utilities_credit_to_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sum of audited Electric, Water/Sewer, and Gas accruals",
+      "derivation": "$10,295.2920 + $5,470.4422 + $1,725.9200 = $17,491.65."
+    },
+    "acq02.utilities_net_adjustment_to_purchaser_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Prorations/utilities.pdf"
+      ],
+      "location": "'Utilities'!H31 ($20,341.57) vs audited $17,491.65",
+      "derivation": "$17,491.6542 - $20,341.5667 = -$2,849.91 (or -$2,849.92 rounded)."
+    },
+    "acq02.preliminary_accrued_expenses_due_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', cell I34 ('Total Accrued Expense due to Purchaser')",
+      "derivation": "Read preliminary sum = $739.10."
+    },
+    "acq02.accrued_misprorated_row_count": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', rows 10..32 (row 11 'National Elevator Inc.' formula '+B11')",
+      "derivation": "Exactly 1 accrued vendor row fails pro-rata Cut-Off Time proration."
+    },
+    "acq02.accrued_misprorated_rows_preliminary_sum": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', cell I11 ('National Elevator Inc.', formula '+B11')",
+      "derivation": "Read overwritten full-month charge = $671.30."
+    },
+    "acq02.accrued_misprorated_rows_audited_sum": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', row 11 (B11=$671.30, F11=31 days, H11=9 Seller days)",
+      "derivation": "ROUND(9 * 671.30 / 31, 2) = $194.89."
+    },
+    "acq02.audited_total_accrued_expenses_due_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', cells I10 ($67.80 Waste Management) + corrected I11 ($194.89)",
+      "derivation": "$67.80 + $194.89 = $262.69."
+    },
+    "acq02.accrued_net_adjustment_to_purchaser_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', corrected $262.69 vs preliminary I34 $739.10",
+      "derivation": "$262.69 - $739.10 = -$476.41."
+    },
+    "acq02.preliminary_prepaids_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Prepaids', cell I48 ('Total Prepaids')",
+      "derivation": "Read preliminary total = $14,603.76."
+    },
+    "acq02.disallowed_prepaid_row_count": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Prepaids.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Prepaids.pdf Pages 14 & 15 vs 'Prepaids'!I21:I22 & Contracts Assumption Final",
+      "derivation": "Exactly 2 prepaid rows (I21 In10sity July invoice & I22 Knoxville Chamber membership) are disallowed."
+    },
+    "acq02.disallowed_prepaid_smallest_schedule_amount": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Prepaids.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Prepaids.pdf Page 14 (In10sity Invoice #18846 dated 7/1/2018, 'Billed monthly in advance') vs 'Prepaids'!I21 (misentered as 9/1/18-9/30/18)",
+      "derivation": "July 2018 monthly service expired 7/31/2018 prior to Closing -> smallest disallowed credit = $55.00."
+    },
+    "acq02.disallowed_prepaid_largest_schedule_amount": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Prepaids.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Prepaids.pdf Page 15 (Knoxville Chamber Membership Invoice) & 'Prepaids'!I22 ($98.04) vs Contracts Assumption Final",
+      "derivation": "Knoxville Chamber voluntary membership is not an Assumed Contract -> largest disallowed credit = $98.04."
+    },
+    "acq02.largest_disallowed_invoice_actual_post_closing_days": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Prepaids.pdf"
+      ],
+      "location": "Prepaids.pdf Page 15 ('Minimum Annual Membership Dues covering 2/1/2018 through 1/31/2019')",
+      "derivation": "Inclusive days from 2018-08-10 through 2019-01-31 = 22 + 30 + 31 + 30 + 31 + 31 = 175 days."
+    },
+    "acq02.audited_total_prepaids_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Prorations/Prepaids.pdf"
+      ],
+      "location": "Sheet 'Prepaids'!I48 ($14,603.76) less disallowed I21 ($55.00) and I22 ($98.04)",
+      "derivation": "$14,603.76 - $55.00 - $98.04 = $14,450.72."
+    },
+    "acq02.prepaids_net_adjustment_to_seller_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Prorations/Prepaids.pdf"
+      ],
+      "location": "Audited Prepaids ($14,450.72) vs preliminary I48 ($14,603.76)",
+      "derivation": "$14,450.72 - $14,603.76 = -$153.04."
+    },
+    "acq02.preliminary_inventories_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Prorations', cell F30 ('Inventories')",
+      "derivation": "$54,220.02 + $419.73 + $5,628.48 + $7,887.84 = $68,156.07."
+    },
+    "acq02.audited_linen_credit_to_seller": {
+      "source_files": [
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf",
+        "environment/deal/Closing/Prorations/Linen Storage Inventory.xlsx"
+      ],
+      "location": "PSA §1.1 ('Operating Equipment: minimum 2-1/2 turns') & §6.1(i) ('unopened') vs Linen Storage Inventory.xlsx Sheet1",
+      "derivation": "Circulating in-room/storage/laundry/cart par linen is Operating Equipment conveyed in Purchase Price -> $0.00 credit."
+    },
+    "acq02.linen_schedule_extension_discrepancy": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Linen Storage Inventory.xlsx"
+      ],
+      "location": "Linen Storage Inventory.xlsx Sheet1 row 20 ('Queen Pillow Cases': I20=1524, L20=$1.67, M20=2550.09 hardcoded)",
+      "derivation": "$2,550.09 - (1,524 x $1.67 = $2,545.08) = $5.01."
+    },
+    "acq02.audited_gift_shop_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Gift Shop Inventory.xls"
+      ],
+      "location": "Gift Shop Inventory.xls sheet 'Gift Shop', cell H169",
+      "derivation": "Read unopened retail gift shop inventory = $419.725 -> $419.73."
+    },
+    "acq02.audited_food_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Food Inventory.xlsx"
+      ],
+      "location": "Food Inventory.xlsx Sheet1 J317 ($5,628.48) less row 309 zero-case hardcoded J309 ($16.89)",
+      "derivation": "$5,628.48 - $16.89 = $5,611.59."
+    },
+    "acq02.food_schedule_extension_discrepancy": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Food Inventory.xlsx"
+      ],
+      "location": "Food Inventory.xlsx Sheet1 row 309 ('Grain Mustard Djjion', F309=0, G309=blank, J309=16.89 hardcoded)",
+      "derivation": "Row 309 has 0 cases and 0 units -> $16.89 overstatement."
+    },
+    "acq02.beverage_storeroom_formula_omission_amount": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Beverage Inventory.xls"
+      ],
+      "location": "Beverage Inventory.xls Sheet1 row 125 ('Amberbock': D125=18, E125=20, F125='=D1239', H125=$1.20)",
+      "derivation": "18 Store Room bottles x $1.20 = $21.60 omitted due to broken '=D1239' reference."
+    },
+    "acq02.audited_beverage_storeroom_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Beverage Inventory.xls",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "Beverage Inventory.xls Sheet1 Columns D ('Store Room') x H ('Cost') across all item rows 4..188 & PSA §6.1(i)",
+      "derivation": "Sum(D_r x H_r) across liquor, beer, kegs, wine, and mixers = $6,695.521 -> $6,695.52."
+    },
+    "acq02.audited_total_inventories_credit_to_seller": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Linen Storage Inventory.xlsx",
+        "environment/deal/Closing/Prorations/Gift Shop Inventory.xls",
+        "environment/deal/Closing/Prorations/Food Inventory.xlsx",
+        "environment/deal/Closing/Prorations/Beverage Inventory.xls"
+      ],
+      "location": "Sum of audited Linen ($0.00), Gift Shop ($419.73), Food ($5,611.59), and Beverage ($6,695.52)",
+      "derivation": "$0.00 + $419.73 + $5,611.59 + $6,695.52 = $12,726.84."
+    },
+    "acq02.inventories_net_adjustment_to_seller_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Audited inventories ($12,726.84) vs 'Prorations'!F30 ($68,156.07)",
+      "derivation": "$12,726.84 - $68,156.07 = -$55,429.23."
+    },
+    "acq02.audited_due_purchaser_total": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "Reconciled 'Prorations' Column D ('Due Purchaser')",
+      "derivation": "$90,519.66 + $5,607.17 + $932.5643 + $262.69 + $47.23 + $17,491.6542 = $114,860.97."
+    },
+    "acq02.audited_due_seller_total": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Prorations/Prepaids.pdf",
+        "environment/deal/Closing/Prorations/Linen Storage Inventory.xlsx",
+        "environment/deal/Closing/Prorations/Food Inventory.xlsx",
+        "environment/deal/Closing/Prorations/Beverage Inventory.xls"
+      ],
+      "location": "Reconciled 'Prorations' Column F ('Due Seller')",
+      "derivation": "$35,643.96 + $39.05 + $1,754.94 + $14,450.72 + $2,549.88 + $12,726.84 = $67,165.39."
+    },
+    "acq02.audited_net_proration_credit_due_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Audited Due Purchaser less Audited Due Seller",
+      "derivation": "$114,860.97 - $67,165.39 = $47,695.58."
+    },
+    "acq02.incremental_trueup_cash_due_from_seller_to_purchaser": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "PSA §6.1(m) post-closing cash true-up net of Executed Closing Statement Page 1 preliminary credit",
+      "derivation": "$47,695.58 audited credit due Purchaser less preliminary closing credit = $47,424.52 owed by Seller to Purchaser."
+    },
+    "acq02.flag_pp_tax_double_credit": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "'Prorations'!D23 ($4,878.66) vs 'Real Estate Tax'!H30 ($4,787.66) & Closing Statement Page 1 ($4,740.43)",
+      "derivation": "Flag $91.00 transposition and $4,740.43 Closing Statement double-credit ($4,831.43 total reduction)."
+    },
+    "acq02.flag_kub_utility_cycles": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/utilities.pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "utilities.pdf Pages 1 & 3 (32-day 06/16-07/17 Water/Gas, 30-day 06/13-07/12 Electric) vs 'Utilities' tab",
+      "derivation": "Flag $2,849.91/$2,849.92 over-accrual from wrong 30-day cycle and including Aug 10 as Seller day."
+    },
+    "acq02.flag_accrued_elevator_overwrite": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Sheet 'Accrued Inv', cell I11 ('=B11' = $671.30 vs 9/31 days = $194.89)",
+      "derivation": "Flag $476.41 over-credit on National Elevator monthly accrual."
+    },
+    "acq02.flag_prepaids_expired_and_chamber": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Prepaids.pdf",
+        "environment/deal/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Prepaids.pdf Pages 14 & 15 vs 'Prepaids'!I21:I22",
+      "derivation": "Flag expired July In10sity #18846 ($55.00) and non-assumed Chamber membership ($98.04; $153.04 total)."
+    },
+    "acq02.flag_linen_and_fb_inventories": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Linen Storage Inventory.xlsx",
+        "environment/deal/Closing/Prorations/Beverage Inventory.xls",
+        "environment/deal/Closing/Prorations/Food Inventory.xlsx",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "PSA §§1.1, 6.1(i), Linen Storage Inventory.xlsx, Beverage Inventory.xls F125, Food Inventory.xlsx J309",
+      "derivation": "Flag $54,220.02 circulating par linen ($5.01 plug), open Bar stock & Amberbock F125=D1239, and Food J309=$16.89 ($55,429.23 net)."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-pip-06-ffe-carver-tax-bankruptcy-sofa-audit",
+  "sofa_error_coherent_sets": [
+    {
+      "name": "canonical_aug2020_carver_quote_and_budget_tracker_note",
+      "sofa_error_ffe_replacement_cost_usd": 44767.00,
+      "sofa_error_interior_gc_swap_co_usd": 825.00,
+      "sofa_error_gross_cost_usd": 45592.00,
+      "sofa_error_architect_refund_credit_usd": 36473.84,
+      "sofa_error_net_unrecovered_owner_loss_usd": 9118.16
+    },
+    {
+      "name": "sep2021_xls_uph103add_and_fabrics_ex_pillows",
+      "sofa_error_ffe_replacement_cost_usd": 44759.00,
+      "sofa_error_interior_gc_swap_co_usd": 825.00,
+      "sofa_error_gross_cost_usd": 45584.00,
+      "sofa_error_architect_refund_credit_usd": 36473.84,
+      "sofa_error_net_unrecovered_owner_loss_usd": 9110.16
+    },
+    {
+      "name": "sep2021_xls_uph103add_and_fabrics_incl_pillows",
+      "sofa_error_ffe_replacement_cost_usd": 44871.00,
+      "sofa_error_interior_gc_swap_co_usd": 825.00,
+      "sofa_error_gross_cost_usd": 45696.00,
+      "sofa_error_architect_refund_credit_usd": 36473.84,
+      "sofa_error_net_unrecovered_owner_loss_usd": 9222.16
+    },
+    {
+      "name": "aug2020_quote_plus_abi_co50_dumpster_and_co51_swap",
+      "sofa_error_ffe_replacement_cost_usd": 44767.00,
+      "sofa_error_interior_gc_swap_co_usd": 1224.00,
+      "sofa_error_gross_cost_usd": 45991.00,
+      "sofa_error_architect_refund_credit_usd": 36473.84,
+      "sofa_error_net_unrecovered_owner_loss_usd": 9517.16
+    },
+    {
+      "name": "aug2020_quote_incl_dumpster_in_ffe_cost",
+      "sofa_error_ffe_replacement_cost_usd": 45166.00,
+      "sofa_error_interior_gc_swap_co_usd": 825.00,
+      "sofa_error_gross_cost_usd": 45991.00,
+      "sofa_error_architect_refund_credit_usd": 36473.84,
+      "sofa_error_net_unrecovered_owner_loss_usd": 9517.16
+    }
+  ]
+}

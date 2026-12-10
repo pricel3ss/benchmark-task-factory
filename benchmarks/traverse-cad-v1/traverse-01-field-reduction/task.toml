@@ -1,0 +1,21 @@
+schema_version = "1.3"
+artifacts = ["/workspace/coordinates.json", "/workspace/report.json"]
+
+[task]
+name = "loaddata/traverse-01-field-reduction"
+
+[metadata]
+benchmark = "traverse-cad-v1"
+task_id = "traverse-01-field-reduction"
+task_type = "deterministic"
+world_id = "project-traverse-j008"
+human_time_estimate_min = 45
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+
+[verifier]
+environment_mode = "separate"

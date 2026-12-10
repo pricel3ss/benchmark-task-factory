@@ -1,0 +1,21 @@
+{
+  "schema": "variants_v1",
+  "fee_ramp_variants": {
+    "contractual_royalty_plus_program_primary": {
+      "description": "Tapestry Franchise Agreement Addendum Monthly Royalty Fee (3%/4%/5%) + Monthly Program Fee (4%) = 7%/8%/9% across Years 1/2/3+.",
+      "cf_fee_rates_yr1_to_yr5": [0.07, 0.08, 0.09, 0.09, 0.09],
+      "model_year1_franchise_fee_usd": 260017.50,
+      "model_year2_franchise_fee_usd": 424321.66,
+      "model_year3_franchise_fee_usd": 519535.89,
+      "model_year1_noi_usd": 1405023.03,
+      "model_year2_noi_usd": 2381977.54,
+      "model_year3_noi_usd": 2624882.20,
+      "model_terminal_gross_valuation_usd": 35311030.81,
+      "model_terminal_net_sale_price_usd": 34251699.88
+    }
+  },
+  "accepted_prior_brand_expiration_dates": [
+    "2026-11-15",
+    "2026-11-16"
+  ]
+}

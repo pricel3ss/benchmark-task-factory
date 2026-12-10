@@ -1,0 +1,20 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-exit-08-cradle-to-grave-lifecycle-synthesis",
+  "str_precision_variants": [
+    {
+      "name": "full_float_precision_from_str_cells",
+      "str_adr_lift_2019_to_jul2025_usd": 70.57,
+      "str_adr_lift_2019_to_jul2025_pct": 54.9679,
+      "str_revpar_lift_2019_to_jul2025_usd": 55.89,
+      "str_revpar_lift_2019_to_jul2025_pct": 65.6934
+    },
+    {
+      "name": "display_two_decimal_rounded_str_values",
+      "str_adr_lift_2019_to_jul2025_usd": 70.57,
+      "str_adr_lift_2019_to_jul2025_pct": 54.9653,
+      "str_revpar_lift_2019_to_jul2025_usd": 55.88,
+      "str_revpar_lift_2019_to_jul2025_pct": 65.6794
+    }
+  ]
+}

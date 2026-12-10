@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No deliverables written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros_and_unchanged_xlsx",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "Copying the broken starting workbook unchanged with all-zero JSON must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing the instruction.md placeholder schema alongside the unchanged workbook must score 0.0."
+    },
+    {
+      "name": "shortcut_values_only_no_formulas",
+      "script": "probes/values_only.sh",
+      "max_reward": 0.10,
+      "why": "Hardcoding static numbers over LENDER and Summary without live formulas must fail XML <f> integrity and Tickmark perturbations (<= 0.10)."
+    },
+    {
+      "name": "shortcut_unfixed_ad9_naive_baseline",
+      "script": "probes/naive_unfixed_ad9.sh",
+      "max_reward": 0.10,
+      "why": "Reporting unrepaired $20,859,282.50 AD9 debt drawn and leaving Summary F..Q truncated at row 235 must score <= 0.10."
+    }
+  ]
+}

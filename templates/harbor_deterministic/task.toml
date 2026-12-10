@@ -1,0 +1,21 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output.json", "/workspace/report.json"]
+
+[task]
+name = "{{BENCHMARK}}/{{TASK_ID}}"
+
+[metadata]
+benchmark = "{{BENCHMARK}}"
+task_id = "{{TASK_ID}}"
+task_type = "deterministic"
+world_id = "{{WORLD_ID}}"
+human_time_estimate_min = 60
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+
+[verifier]
+environment_mode = "separate"

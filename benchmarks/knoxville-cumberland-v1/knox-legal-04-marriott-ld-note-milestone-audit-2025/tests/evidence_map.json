@@ -1,0 +1,105 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-legal-04-marriott-ld-note-milestone-audit-2025",
+  "world_id": "knoxville-cumberland-house",
+  "unscored_values": {
+    "marriott_note_face_principal_usd": {
+      "value": 950000.0,
+      "reason": "Owned and scored in knox-legal-02-rebrand-underwriting-revision-2019; kept unscored here to guarantee strict world key disjointness."
+    },
+    "marriott_system_departure_date": {
+      "value": "2019-12-02",
+      "reason": "Owned and scored in knox-legal-02-rebrand-underwriting-revision-2019; kept unscored here for strict key disjointness."
+    }
+  },
+  "scored_values": {
+    "leg04_contract_milestone_dates_and_exclusions": {
+      "value": {
+        "milestone_1_deadline": "2021-12-02",
+        "outside_due_date": "2025-08-02",
+        "milestone_2_max_months_from_submission": 44,
+        "excluded_named_pipeline_hotels_count": 10
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "Section 4(a)(ii) page 2 (August 2, 2025 Outside Due Date), Section 4(b)(1) page 2 (December 2, 2021 Milestone 1 Date), and Section 4(b)(5) page 4 (44-month Milestone 2 definition and 10 named excluded pipeline hotels)",
+      "derivation": "Directly specified in Section 4(a)-(b) of the executed October 31, 2019 Termination Agreement and Release."
+    },
+    "leg04_explicit_truncation_stepdowns_and_per_diems": {
+      "value": {
+        "stepdown_balances_after_1_2_3_openings_usd": [633333.0, 316666.0, 0.0],
+        "default_interest_rate_pct": 18.0,
+        "day_count_basis": "Actual/360",
+        "per_diem_default_interest_0_1_2_openings_usd": [475.0, 316.6665, 158.333]
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "Termination Agreement Section 4(b)(1)(B)-(C) & Section 4(b)(2)(A)-(D) pages 2-3 ($633,333 / $316,666 / $0) and Executed Promissory Note pages 1 & 3 (18% Default Rate on a 360-day year for actual days elapsed)",
+      "derivation": "Per-diems equal balance * 0.18 / 360: $950,000 * 0.18 / 360 = $475.0000/day; $633,333 * 0.18 / 360 = $316.6665/day; $316,666 * 0.18 / 360 = $158.3330/day."
+    },
+    "leg04_six_hotel_pipeline_qualification_matrix": {
+      "value": {
+        "PHG-M01": ["2023-11-10", false, false, "EXCLUDED_NAMED_PIPELINE_PROJECT"],
+        "PHG-M02": ["2024-04-14", false, false, "CONVERSION_OF_EXISTING_HOTEL"],
+        "PHG-M03": ["2024-02-15", true, true, "NONE"],
+        "PHG-M04": ["2024-09-15", true, false, "LATE_MILESTONE_2_OPENING"],
+        "PHG-M05": ["2025-01-03", false, false, "HDC_APPROVAL_EXECUTION_LAPSED"],
+        "PHG-M06": ["2025-08-02", false, false, "LATE_MILESTONE_1_SUBMISSION"]
+      },
+      "source_files": [
+        "environment/dataroom/Sponsor_Pipeline/PHG_Marriott_Pipeline_Schedule_2025_08.xlsx",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "PHG_Marriott_Pipeline_Schedule_2025_08.xlsx Pipeline_Projects Rows 2-7 and Termination Agreement Section 4(b)(1)-(5) pages 2-4",
+      "derivation": "Apply MIN(submission_date + 44 months, 2025-08-02) to each project and test §4(b)(5)(i) excluded named hotels (Aloft Chattanooga Downtown), §4(b)(5)(ii) conversion ban (Savannah), §4(b)(1) Dec 2, 2021 submission deadline (Greenville Dec 20, 2021), §4(b)(2) 150-day HDC FA execution condition (Asheville 228 days > 150 days), and 44-month Milestone 2 opening cap (Nashville opened 2024-10-01 > 2024-09-15; Huntsville opened 2023-05-10 <= 2024-02-15)."
+    },
+    "leg04_tranche_acceleration_and_dual_basis_payoffs_2025_08_15": {
+      "value": {
+        "total_principal_waived_usd": 316667.0,
+        "remaining_unpaid_principal_usd": 633333.0,
+        "milestone_1_shortfall_due_date": "2022-03-18",
+        "milestone_1_shortfall_elapsed_days": 1246,
+        "milestone_2_failed_due_date": "2024-09-15",
+        "milestone_2_failed_elapsed_days": 334,
+        "maturity_date_elapsed_days": 13,
+        "holder_acceleration_accrued_default_interest_usd": 250166.15,
+        "holder_acceleration_total_payoff_usd": 883499.15,
+        "maker_maturity_defense_accrued_default_interest_usd": 4116.66,
+        "maker_maturity_defense_total_payoff_usd": 637449.66,
+        "disputed_default_interest_spread_usd": 246049.48
+      },
+      "source_files": [
+        "environment/dataroom/Sponsor_Pipeline/PHG_Marriott_Pipeline_Schedule_2025_08.xlsx",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf"
+      ],
+      "location": "Marriott_Notice_Log Row 2 (2021-12-18 90-day notice -> 2022-03-18 due date), Pipeline_Projects Row 5 (2021-01-15 + 44m -> 2024-09-15 due date), TA §4(b)(1)(C) & §4(b)(2)(D), and Executed Promissory Note Paragraphs 2, 5 & 6",
+      "derivation": "One qualifying opening (PHG-M03) reduces principal to $633,333.00 (-$316,667.00 waived). Holder acceleration interest thru 2025-08-15 = (1,246 * $158.3330) + (334 * $158.3330) + (13 * $0.0005) = $250,166.15 ($883,499.15 total); Maker Paragraph 2 Maturity-Date interest (13 days from 2025-08-02 on $633,333.00) = 13 * $316.6665 = $4,116.66 ($637,449.66 total); spread = $246,049.48."
+    },
+    "leg04_wire_decoy_rejection_and_guarantor_recourse": {
+      "value": {
+        "authoritative_wire_aba": "043000261",
+        "authoritative_wire_swift": "IRVTUS3N",
+        "authoritative_wire_account_number": "1998036",
+        "authoritative_wire_unit_code": "DK-SKW",
+        "superseded_draft_wire_swift": "MELNUS3P",
+        "superseded_draft_wire_unit_code": "DK-S79",
+        "corporate_guarantor_entity": "Peachtree Hotel Group II, LLC",
+        "guaranty_survives_termination": true,
+        "note_secured_by_knoxville_real_property_lien": false
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Legal/FP - Knoxville, TN - Promissory Note (2019 10 24).pdf",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Franchise/Marriott/FP - Knoxville, TN - Four Points - Assignment and Assumption (2018 08 16)Executed.pdf",
+        "environment/dataroom/Lender/Loan Documents/State Bank & Trust _ PHVIF Knoxville - Deed of Trust, Assignment of Rents and Leases and Security Agreement (18789808_3).pdf"
+      ],
+      "location": "Executed Promissory Note page 2 (ABA 0430 0026 1, Swift IRVTUS3N, Acct 1998036, Unit DK-SKW) vs Legal/ draft Promissory Note page 2 (Swift MELNUS3P, Ref FP Fort Myers DK-S79), Executed TA Section 8 page 7, and 2018-08-16 A&A Exhibit I Guarantee Sections 1(a) & 6(a)",
+      "derivation": "Executed Oct 31, 2019 Note supersedes unexecuted Oct 24, 2019 Fort Myers draft decoy; TA Section 8 and Exhibit I §6(a) ratify Peachtree Hotel Group II, LLC's surviving corporate Guaranty with no real-property deed of trust securing Marriott."
+    }
+  }
+}

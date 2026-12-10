@@ -1,0 +1,145 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-08-ose-nested-invoices-preopening-audit",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "pip08_preopening_tracker_eligibility_and_reclassification": {
+      "value": {
+        "tracker_total_row_count": 189,
+        "tracker_gross_total_usd": 249802.23,
+        "ose_coded_row_count": 161,
+        "ose_coded_gross_total_usd": 224690.18,
+        "non_capex_ops_uppercase_row_count": 9,
+        "non_capex_ops_uppercase_total_usd": 1448.59,
+        "non_capex_ops_mixedcase_row_count": 6,
+        "non_capex_ops_mixedcase_total_usd": 376.04,
+        "non_capex_ops_combined_total_usd": 1824.63,
+        "other_pip_categories_row_count": 13,
+        "other_pip_categories_total_usd": 23287.42,
+        "misc_construction_consolidated_total_usd": 1647.81,
+        "unapproved_row_count": 1,
+        "unapproved_total_usd": 30.00,
+        "statement_only_no_invoice_total_usd": 64.51
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20 REV 01.12.21.xlsx"
+      ],
+      "location": "Sheet1!A2:I190 (189 invoice rows; Col E Total, Col G Approval, Col H Project Code; Row 5 eCycle LLC Approval='NO' $30.00; Row 62 Guest Supply 11730946 '*from statement, no invoice' $64.51; Rows 24, 25 'Misc. Construction' $775.45 + Row 134 'Project - Misc. Construction' $872.36 = $1,647.81)",
+      "derivation": "Partition all 189 rows ($249,802.23) by Col H Project Code: 161 'OS&E' ($224,690.18) + 9 uppercase 'OPS' ($1,448.59) + 6 mixed-case 'Ops' ($376.04) [= 15 non-capex ops $1,824.63] + 13 other PIP categories ($23,287.42, incl. consolidated Misc. Construction $1,647.81); unapproved Col G='NO' is Row 5 ($30.00); statement-only no-invoice is Row 62 ($64.51)."
+    },
+    "pip08_payment_channel_and_prior_draw_reconciliation": {
+      "value": {
+        "needs_to_be_paid_gross_total_usd": 38817.32,
+        "partner_amex_tracker_total_usd": 166679.15,
+        "draw10_partner_amex_prepayment_total_usd": 167522.67,
+        "partner_amex_prepayment_vs_tracker_residual_usd": 843.52,
+        "prior_submittal_and_draw11_total_usd": 9757.81,
+        "dp_visa_gross_charges_usd": 7586.22,
+        "dp_visa_credit_refund_usd": -87.16,
+        "dp_visa_net_reimbursement_usd": 7499.06,
+        "cnb_visa_tedra_total_usd": 4970.70,
+        "cnb_visa_tedra_ose_eligible_usd": 4205.20,
+        "hotel_check_tracker_total_usd": 693.44,
+        "hotel_check_already_funded_prior_draw_usd": 680.22,
+        "prior_scheduled_draws_dec_and_jan_total_usd": 21008.71
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20 REV 01.12.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Cumberland House Knoxville - OS&E Invoice Tracking.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Guest Supply Order Acknowledgement_L0012.PDF",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Guest Supply Order Acknowledgement_L0012 (1).PDF",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Tracker Sheet1 Col F Payment Status groups; 9.29.20 Submittal!E4:E18 ($9,757.81); Draw Schedule Draw Detail Rows 172 (HD Supply 9183697654 $680.22 Draw 10), 179:181 (3x $55,840.89 = $167,522.67 Draw 10), 207:221 (Draw 11 OSE $9,757.81); Order Acknowledgement_L0012 ($104,697.74) + (1) ($62,824.92) = $167,522.66",
+      "derivation": "Group 189 tracker rows by Col F: Needs to be paid=$38,817.32; Paid-Partner AMEX=$166,679.15 vs Draw 10 prepayment $167,522.67 (residual $843.52, or $843.51 vs $167,522.66 L0012 PDFs); Already Paid ($1,655.69)+Paid Via Check ($8,102.12)=$9,757.81 matching 9.29.20 Submittal & Draw 11; DP Visa $7,586.22 - $87.16 Heritage credit = $7,499.06; CNB Visa-TeDra $4,970.70 (OS&E subset $4,205.20); Paid via hotel check $693.44 ($680.22 HD Supply 9183697654 already funded in Draw 10 Misc. Construction); In Dec. Draw ($19,178.21)+In Jan. Draw ($1,830.50)=$21,008.71."
+    },
+    "pip08_draw14_draft_to_final_and_zip_reconciliation": {
+      "value": {
+        "draft_draw14_ose_total_usd": 208353.09,
+        "draft_vs_submitted_ose_breakdown_delta_usd": 167595.39,
+        "draw14_ose_breakdown_row_count": 78,
+        "draw14_ose_breakdown_submitted_total_usd": 40757.70,
+        "draw14_ose_breakdown_need_to_pay_usd": 32986.52,
+        "draw14_ose_breakdown_reimb_ops_usd": 272.12,
+        "prior_draw_funded_vendor_left_open_usd": 2075.67,
+        "omitted_unfunded_vendor_invoice_usd": 916.24,
+        "tracker_vs_draw14_invoice_amount_delta_usd": 381.81,
+        "reclassified_to_reimb_ops_invoice_usd": 258.90,
+        "inline_revised_invoice_booked_usd": 2337.58,
+        "inline_revised_invoice_corrected_usd": 2204.73,
+        "inline_revised_invoice_overstatement_usd": 132.85,
+        "duplicate_invoice_number_secondary_row_usd": 59.05,
+        "draw14_ose_breakdown_corrected_net_of_revision_usd": 40624.85,
+        "draw14_standalone_ose_zip_invoices_count": 5,
+        "draw14_standalone_ose_zip_invoices_total_usd": 10388.10,
+        "draw14_total_ose_submitted_usd": 51145.80,
+        "draw14_reclassified_non_ose_tracker_zip_invoices_total_usd": 3826.14,
+        "cumulative_ose_funded_through_draw14_usd": 266914.82,
+        "ose_adjusted_budget_usd": 300000.00,
+        "ose_remaining_budget_after_draw14_usd": 33085.18
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Four Points - Knoxville TN - Draw Schedule - RD  REV 01.13.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20 REV 01.12.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #14/Draw #14 Invoices.zip"
+      ],
+      "location": "RD REV 01.13.21 Summary!T38 ($208,353.09) & Draw Detail!A278:H382 (105 rows); Draw Schedule (2021 02 08) OS&E BreakDown (D14)!A3:G81 (78 rows = $40,757.70; R35 Guest Supply 11731121 $2,337.58; R39 ICO SI-806315 $1,125.01; R79 HD Supply 9183531564 $258.90), Draw Detail R225 (Hunter Amenities $2,075.67 Draw 12), R278:R306 (Draw 14 OSE + reclassified tracker lines), Summary!E38,O38:T38 ($300,000.00 budget, $266,914.82 through Draw 14, $33,085.18 remaining); Tracker R60/I60 ($2,337.58 vs $2,204.73), R61 ($59.05), R84 ($2,075.67), R85 ($743.20), R108 ($916.24); Draw #14 Invoices.zip (5 standalone OS&E PDFs + 5 reclassified non-OS&E PDFs)",
+      "derivation": "Jan 13 draft ($208,353.09) minus submitted OS&E BreakDown ($40,757.70) = $167,595.39 ($166,679.15 Partner AMEX double-count + $916.24 Piedmont Springs omission). Tracker Needs-to-be-paid OS&E ($35,855.52) - $2,075.67 (Hunter Draw 12) - $916.24 (Piedmont omitted) - $258.90 (HD Supply shifted to Reimb Ops) + $381.81 (ICO $1,125.01 - $743.20) = $32,986.52 Need-to-pay + $7,499.06 CC + $272.12 Reimb Ops = $40,757.70. Unapplied Guest Supply 11731121 revision ($2,337.58 - $2,204.73 = $132.85) reduces net breakdown to $40,624.85. Adding 5 standalone Draw 14 OS&E PDFs in Draw #14 Invoices.zip ($10,388.10) gives $51,145.80 Draw 14 OSE; cumulative Draws 9-14 = $266,914.82 against $300,000.00 budget ($33,085.18 remaining). Five reclassified tracker non-OS&E PDFs inside Draw #14 Invoices.zip total $3,826.14."
+    },
+    "pip08_verified_audit_flags": {
+      "value": [
+        {
+          "code": "CASE_SENSITIVE_OPS_FILTER_OMISSION",
+          "dollar_impact_usd": 376.04
+        },
+        {
+          "code": "DRAFT_DRAW14_PARTNER_CARD_DOUBLE_COUNT",
+          "dollar_impact_usd": 166679.15
+        },
+        {
+          "code": "DUPLICATE_INVOICE_NUMBER_ACROSS_CHANNELS",
+          "dollar_impact_usd": 59.05
+        },
+        {
+          "code": "HOTEL_CHECK_ALREADY_FUNDED_PRIOR_DRAW",
+          "dollar_impact_usd": 680.22
+        },
+        {
+          "code": "INLINE_REVISION_NOTE_UNAPPLIED_IN_DRAW14",
+          "dollar_impact_usd": 132.85
+        },
+        {
+          "code": "PRIOR_DRAW_PAID_VENDOR_LEFT_OPEN_IN_TRACKER",
+          "dollar_impact_usd": 2075.67
+        }
+      ],
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20 REV 01.12.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Four Points - Knoxville TN - Draw Schedule - RD  REV 01.13.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Cumberland House Knoxville - OS&E Invoice Tracking.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Fortesa INV A030000277813.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Fortesa INV A030000277814.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/INVOICE_Priority_Bicycles_CUMBERLAND_HOUSE_06402020.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #14/Draw #14 Invoices.zip"
+      ],
+      "location": "Tracker R60/I60, R61, R71, R84, R185:R190; RD REV 01.13.21 Draw Detail R292:R317; Draw Schedule (2021 02 08) Draw Detail R157, R172, R179:R181, R207:R221, R225, R233:R234, R302:R306; Fortesa PDFs ($18,674.76 + $8,802.59); Priority Bicycles PDF ($4,809.00); Draw #14 Invoices.zip standalone OS&E PDFs ($10,388.10)",
+      "derivation": "Exactly 6 of the 10 catalog codes hold with verified non-zero dollar impacts; the 4 decoy codes (Draw 11 submittal $9,757.81, Draw 12 Fortessa $27,477.35, Draw 9 Priority Bicycles $4,809.00, and Draw 14 standalone zip OS&E PDFs $10,388.10) reconcile to $0.00 variance."
+    }
+  },
+  "unscored_values": {
+    "pattison_sign_stub_usd": {
+      "value": 50.97,
+      "reason": "Included inside aggregate other_pip_categories_total_usd ($23,287.42) only; not scored standalone to avoid overlap with knox-pip-04 signage audit."
+    },
+    "fesco_walkin_cooler_individual_invoices": {
+      "value": [995.81, 7643.95, 1830.50],
+      "reason": "Included only in aggregate other_pip_categories_total_usd / prior_scheduled_draws / draw14_reclassified_non_ose_tracker_zip_invoices_total_usd; not scored individually to preserve disjointness with knox-pip-05 HVAC/Deferred Maintenance audit."
+    },
+    "draw15_concur_ose_and_total": {
+      "value": [9198.44, 630399.86],
+      "reason": "Not scored in knox-pip-08 (which audits through Draw #14) to preserve strict disjointness with knox-pip-01 Draw #15 retainage gate."
+    }
+  }
+}

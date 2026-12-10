@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No deliverable written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "Empty/zero JSON sections must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing the instruction.md placeholder schema verbatim must score 0.0."
+    },
+    {
+      "name": "shortcut_single_era_fsa_only",
+      "script": "probes/single_era_fsa_only.sh",
+      "max_reward": 0.10,
+      "why": "Reading only Final Sales Analysis.xlsx (2633 formation-date hold days, ignoring 2018/2019 UW models, Mod #1/#5 debt trajectory, and STR/P&L history) must score <= 0.10."
+    },
+    {
+      "name": "shortcut_flag_spam_and_wrong_sign",
+      "script": "probes/flag_spam_and_wrong_sign.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 10 audit flags (including decoys) and skipping STR/2022 exit-path attribution must score <= 0.10."
+    }
+  ]
+}

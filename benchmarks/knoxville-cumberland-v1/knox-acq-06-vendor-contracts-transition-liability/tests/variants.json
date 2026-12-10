@@ -1,0 +1,24 @@
+{
+  "schema": "variants_v1",
+  "description": "Pre-keyed whole-entry variants for Waste Management recurring monthly/annual fee readings on Page 1 of Waste Management.pdf.",
+  "waste_management_fee_variants": [
+    {
+      "name": "monthly_grand_total_incl_admin_and_rcr",
+      "monthly_fee_usd": 283.83,
+      "annual_fee_usd": 3405.96,
+      "reason": "Printed Monthly Grand Total ($200.00 Base + $78.33 Fuel/Env/RCR + $5.50 Administrative Charge)."
+    },
+    {
+      "name": "monthly_subtotal_excl_paperless_admin_fee",
+      "monthly_fee_usd": 278.33,
+      "annual_fee_usd": 3339.96,
+      "reason": "Printed Monthly Total ($200.00 Base + $78.33 Fuel/Env/RCR) excluding the $5.50 Administrative Charge removable via paperless billing."
+    },
+    {
+      "name": "base_rate_only",
+      "monthly_fee_usd": 200.00,
+      "annual_fee_usd": 2400.00,
+      "reason": "Contracted Base Rate ($200.00/mo) excluding variable estimated Fuel/Environmental/RCR surcharge."
+    }
+  ]
+}

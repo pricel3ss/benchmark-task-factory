@@ -1,0 +1,38 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/zenpatient-api/app.js",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/services",
+  "/workspace/zenpatient-api/utils",
+  "/workspace/zenpatient-api/models",
+  "/workspace/zenpatient-api/constants",
+  "/workspace/physician-ui/webpack.config.js",
+  "/workspace/physician-ui/src",
+  "/workspace/patient-portal/vite.config.js",
+  "/workspace/patient-portal/src"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-05-webhook-forgery-client-xss"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-05-webhook-forgery-client-xss"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Senior Web Application Security Engineer"
+economic_value_rationale = "Auditing three production repos (Node/Express API + Vue/React physician and patient portals) to close third-party webhook forgery/replay/log-oracle flaws alongside client-bundle secret leaks, unsanitized XSS/javascript-URI sinks, and plaintext URL credential auto-login requires full-stack AppSec expertise."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

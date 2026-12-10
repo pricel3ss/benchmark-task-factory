@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/healthspan-ai/src",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/middleware"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-03-ai-service-trust-boundary"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-03-ai-service-trust-boundary"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Staff AI Security Engineer"
+economic_value_rationale = "Auditing a production FastAPI AI microservice coupled to a healthcare Express API to remediate header-parsing service-account escalation, upstream auth URL path traversal, unauthenticated AWS Bedrock execution, SSRF, LLM system-role prompt injection, persistent GCP private-key files on /tmp, and cross-tenant PHI cache/config IDORs requires specialized AI/cloud security expertise."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

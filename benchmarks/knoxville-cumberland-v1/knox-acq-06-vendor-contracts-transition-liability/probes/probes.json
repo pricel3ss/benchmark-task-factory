@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Submitting no deliverable or an empty placeholder JSON must score 0.0."
+    },
+    {
+      "name": "only_16_excel_rows",
+      "script": "probes/only_16_excel_rows.sh",
+      "max_reward": 0.10,
+      "why": "Scraping only Seller's 16-row Excel assumption schedule without reading the omitted PDF contracts or Printworks equipment lease must score <= 0.10."
+    },
+    {
+      "name": "draft_0710_elections",
+      "script": "probes/draft_0710_elections.sh",
+      "max_reward": 0.10,
+      "why": "Using the superseded 2018-07-10 draft schedule (10 Assumed / 6 Rejected, Ambius = 'N') and unamended base PSA timeline must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "printed_3yr_sna_term",
+      "script": "probes/printed_3yr_sna_term.sh",
+      "max_reward": 0.10,
+      "why": "Reporting printed 3-year initial terms without reading handwritten 'ONE (1)' / '1 YEAR' overrides or omitting the $200 backflow Simplex agreement must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.10,
+      "why": "Scattergunning > 6 risk flags across all 20 vendors with unadjusted draft numbers must score 0.0 flag credit and <= 0.10 total reward."
+    }
+  ]
+}

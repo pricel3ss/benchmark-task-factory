@@ -1,0 +1,143 @@
+# Forensic Excavation Dossier — Shard 2: Franchise Exit/Rebrand, Legal/Title/Easements/Permits & 2020–2023 COVID Loan Mods (`excavator-legal`)
+
+- **World ID**: `knoxville-cumberland-house`
+- **Archive**: `raw_data/private_investing_deals/KNOXVILLE, TN - CUMBERLAND HOUSE.zip` (`3,033` total entries)
+- **Shard 2 Scope**: Era 2 (`2018–2019` Four Points Exit & Hilton Tapestry `#54762` Rebrand), Cross-Era Legal / Title / ALTA Survey / Easements / Litigation / Municipal Permits / QA (`2003–2025`), and Era 4 (`2020–2023` COVID-19 Loan Modifications `#1–#5`, PPP/TN Relief, Reforecasts & Operating Covenant Surveillance).
+- **Files Inspected**: `469` Shard 2 zip entries cataloged; `279` safe commercial documents (`129.6 MB`, `.pdf`, `.doc`, `.docx`, `.xlsx`, `.xlsm`, `.msg`, `.png`) extracted and forensically parsed locally with **zero PII/Tax/HR/CIP access**, **zero Modal calls**, and **zero OpenRouter calls**.
+
+---
+
+## 1. PII / KYC / Bloat Firewall Audit (Shard 2)
+
+All mandatory global exclusions (`Human Resources/*`, `1065` / `Personal Tax/*`, `CMBS Assumption` personal borrower/005/006/REO/contact forms, `W-9*`, `CIP's & Beneficial Interest Forms/*`, `PHVIF II Knoxville, LLC - EIN.pdf`) were strictly respected and never opened or extracted. In addition, Shard 2 inspection surfaced **individual KYC/SSN/DL hazards inside `Licenses and Permits/`** (verified covered in `knoxville_pii_blocklist.json`, plus one additional filename to keep blocked in any `Licenses and Permits/` staging):
+
+| Path Pattern in `Licenses and Permits/` | Hazard | Disposition |
+|---|---|---|
+| `Licenses and Permits/3. Follow-Up to First Turn/J Gauntt DL.pdf` | Scanned individual driver's license | **HARD BLOCK** (never stage) |
+| `Licenses and Permits/3. Follow-Up to First Turn/General Manager Individual Info Form.pdf` | Individual GM personal info form | **HARD BLOCK** (never stage — ensure task staging excludes `*Individual Info Form*`) |
+| `Licenses and Permits/**/ABC RLPS Questionnaire - Officers*.pdf`, `RLPS ABC Questionnaire*.pdf`, `RLPS LBD Application*.pdf` | TABC officer/manager personal questionnaires & LBD applications | **HARD BLOCK** (never stage; keep only issued licenses, certificates of registration, receipts, Interim Beverage Mgmt Agt, and Waller fee memos) |
+| `Licenses and Permits/**/Business Tax License Application*.pdf`, `Beer Permit Application*.pdf`, `TTB Form 5630*.pdf`, `Revenue POA*.pdf` | Municipal/tax/beer applications containing officer home addresses/SSNs | **HARD BLOCK** |
+
+### Post-`T0` Metadata & Timestamp Contamination Traps in Shard 2
+1. **`Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm`**:
+   - Internal `docProps/core.xml` shows `cp:lastPrinted = 2019-10-30T14:53:06Z`, **`cp:lastModifiedBy = Alexander Leblanc`**, and **`dcterms:modified = 2025-07-24T21:06:41Z`** (opened and re-saved during 2025 disposition DD, though cell values match late-2019 underwriting).
+   - **Clean `<= 2019-12-03` alternatives**:
+     - `Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm` (`dcterms:modified = 2018-09-27T14:37:56Z`)
+     - `Model/Four Points - Knoxville, TN Budget (2019 07 31) Mitul updated.xlsm` (`dcterms:modified = 2019-07-31T15:13:42Z`)
+     - `Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx` (`dcterms:modified = 2019-12-03`)
+2. **`Franchise/Termination Agreement and Release.pdf`**:
+   - Top-level duplicate of `Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf` carrying a `2025-05-24` zip mtime. Always stage the canonical `Franchise/Marriott/Termination/` files (`2019-10-31`) for pre-2025 tasks.
+3. **`Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx`, `2022.xlsx`, `2023.xlsx`**:
+   - Exported/packaged for Asset Sale DD with `Row 53` (`2021`/`2022`) / `Row 52` (`2023`) restatement note (*"adjusted to reflect a 3.0% Management Fee, 4.0% Replacement Reserve, and removal of Non-Operating Owners Expenses"*). Safe for `T0 >= 2023-09` (`2021`–`2022` + `Jan–Aug 2023` slice) or `T0 >= 2024-01` full-year tasks when mtimes/coreProps are normalized or when `T0` is in 2024–2025.
+
+---
+
+## 2. Headline Discovery A — The 6-State Syndicated Senior Debt Machine (`2018–2023`)
+
+### Complete State-Transition Ledger (`PHVIF II Knoxville, LLC`)
+
+| State & True Legal Title | Dataroom Folder / Filename Trap | Effective / Recorded Date | Commitment / UPB | Syndicate Lender Split (`Agent` vs `Co-Lender`) | Rate, Amort & Maturity | Key Covenant / Collateral / Cash Mutations |
+|---|---|---|---|---|---|---|
+| **State 0: Base Loan Agreement** | `Lender/Loan Documents/` & `Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF` | `2018-08-10` (Recorded `2018-08-28`, Inst. `201808280013490` DOT & `...13491` ALR) | **`$19,440,000.00`** Commitment (`$9,033,476.60` disbursed at close; `$10,406,523.40` remaining for PIP) | **State Bank & Trust ("SBT")**: `$14,440,000.00` (`74.27983539%`)<br>**Atlantic Capital Bank ("ACB")**: `$5,000,000.00` (`25.72016461%`) | **`5.00%`** fixed, `Actual/360`; IO until Conversion Date **`2020-09-10`** (`25-yr / 300m` amort); Maturity **`2023-08-10`** | Equity Req = `$8,332,000` (`30%`); Orig Fee = `$126,360` (`0.65%`: SBT `$93,860`, ACB `$32,500`); Make-whole `3%/2%/1%` thru `Aug 31, 2019/2020/2021` (`0%` on 3rd-party sale); **§9.23 DSCR >= `1.25x`** annual test starting **`2021-08-31`** (`30-day` penalty-free paydown cure); **§9.24 Property Reserve = `4%` of Gross Room Rev** post-PIP; Guaranty: `100%` PHG II + `$2.5M` each Friedman/Desai/Patel. |
+| **State 1: First Amendment** | `Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) Executed.pdf` | `2020-04-04` | `$19,440,000.00` (pre-upsize) | **Cadence Bank, N.A.** (successor by merger to SBT) + **ACB** | Defers `Apr 10`, `May 10`, `Jun 10, 2020` payments; resumes `Jul 10, 2020` | Deferred Interest capitalized into principal at end of Deferment Period and bears `5.0%` interest thereafter; **strict prohibition on any Distributions** while any Deferred Interest remains unpaid. |
+| **State 2: Second Amendment** | **OFF-BY-ONE TRAP**: Filed in `Lender/Loan Mod/Amendment 1/` as `FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf` & `Closing Statement (2020 04 14) - Executed.pdf`! | `2020-04-14` (DOT Mod recorded `2020-04-16`, Inst. `202004160068611`) | Upsized **`+$1,892,443.00`** to **`$21,332,443.00`** | **Executed A&R Notes (`$7.55` rounding shift!)**:<br>**Cadence**: **`$15,845,696.00`** (`74.279800%`, vs exact pro-rata `$15,845,703.55`)<br>**ACB**: **`$5,486,747.00`** (`25.720200%`, vs exact pro-rata `$5,486,739.45`) | **`5.00%`** fixed, `Actual/360`; **Conversion Date extended `6 mos` from `2020-09-10` to `2021-03-10`** (1st P&I due `2021-04-10`)! | Equity Req hiked `+$1,892,443` to **`$10,224,443.00`**, yet simultaneously advances **`$1,000,000.00`** *"Reimbursement by Lender from Loan of Equity Over Funding"* (`$968,874.95` net wire to Borrower; `$31,125.05` closing fees incl. `$12,300` loan fee = `$9,136.42` Cadence / `$3,163.58` ACB, `$5,750` SGR, `$7,670` appraisal, `$4,745.50` title, `$500` env, `$148.55` tax cert, `$11` flood). **Recorded DOT Mod defects**: cites *"Knox County, **Georgia** Records"*, writes *"$1,892,443.00.00"*, and pays `$2,176.31` TN mortgage tax (`$45` rec fee). |
+| **State 3: Third Amendment** | `Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf` | `2020-07-09` | `$21,332,443.00` (**Recital Bug**: copy-pastes stale `$19,440,000.00`!) | **Cadence Bank, N.A.** + **ACB** | Defers `Jul 10`, `Aug 10`, `Sep 10, 2020` payments; resumes `Oct 10, 2020` | Second 3-month COVID deferral; Deferred Interest capitalized into principal at end of Deferment Period; Distribution prohibition continues until all Deferred Interest is paid in full. |
+| **State 4: Fourth Amendment** | `Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf` | **`2023-01-09`** (filename says `2023 01 06`) | `$21,332,443.00` (**Recital Bug**: repeats stale `$19,440,000.00`!) | **Cadence Bank** (successor to Cadence Bank, N.A.) + **SouthState Bank, N.A.** (successor to ACB) | Unchanged (`5.00%`, `Actual/360`, Maturity `2023-08-10`) | **1. Waives the `August 31, 2022` §9.23 DSCR test** (saving Borrower a `~$5.05M–$5.36M` cure paydown!).<br>**2. Releases & disclaims all personal property / FF&E collateral** to the extent not covered by NFIP flood insurance (FEMA flood compliance carve-out). |
+| **State 5: Fifth Amendment** | `Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville - 5th Amendment (Fully Executed) 07.27.2023.pdf` + `Modification Closing Statement` + `.msg` | `2023-07-27` | Frozen UPB = **`$20,012,787.03`** (zero future advances; fixes recital to `$21,332,443`) | **Cadence Bank**: `$14,865,465.26` (`74.279835%`)<br>**SouthState Bank, N.A.**: `$5,147,321.77` (`25.720165%`) | Hiked to **`6.50%` fixed**, `Actual/360`; **Maturity extended 3 yrs to `2026-08-10`**; **`272 months remaining`** (`22.7 yrs`) on original 300m schedule (`28` P&I pmts `Apr 2021–Jul 2023` elapsed!) | **`$100,063.94`** extension fee (`0.50%` of UPB: Cadence `$74,327.33` / SouthState `$25,736.61`) + `$9.00` flood + `$6,072.50` appraisal = **`$106,145.44`** paid from Borrower equity (`SGR legal = POC`). Resets **`1.00%` Prepayment Make-whole** thru `2025-08-31` (`0%` from `2025-09-01`; waived on bona-fide 3rd-party sale). Full recourse guaranties unchanged (`No burn-off`). |
+
+### Back-Solved Conversion UPB & Amortization Continuity Proof
+- Under the Second Amendment (`Conversion Date = March 10, 2021`), the first amortizing P&I payment (covering `Mar 10 – Apr 9, 2021`) fell on **`April 10, 2021`**.
+- Between `April 10, 2021` and `July 10, 2023` (the last payment prior to the `July 27, 2023` Fifth Amendment), exactly **`28` monthly P&I payments** (`9` in 2021 + `12` in 2022 + `7` in 2023) were made, leaving **`300 - 28 = 272` remaining months (`22.67 ≈ 22.7 years`)** — matching **to the single integer month** the figure in Debt Capital Markets Director Zach Bollinger's `July 28, 2023` email (`Cadence Bank - Loan Extension Summary.msg`: *"Amortization: 22.7 Years (272 Months Remaining)"*)!
+- Back-solving from the Fifth Amendment's exact `July 27, 2023` UPB of **`$20,012,787.03`** across those 28 `Actual/360` payments at `5.00%` (300-month P&I constant) yields a `March 10, 2021` Conversion UPB of **`$21,022,231.75`** (`$122,893.87/mo` P&I; `$1,474,726.48/yr` annualized debt service; `~$310,211.25` unadvanced commitment below the `$21,332,443` cap).
+- **The Nov 2020 Reforecast Amortization Bug**: In `Lender/Corona/Cumberland FYFCST 11-6-20 (002).xlsx` (`Row 51`), property accounting budgeted **`$28,513/mo` principal amortization in Nov 2020, Dec 2020, and Jan 2021** (based on the **superseded `Sep 10, 2020` Conversion Date**!) AND wrote a truncated formula in `E51` (`=B51+C51 = $57,026` instead of `SUM(B51:D51) = $85,539`), when true contractual principal amortization for all three months under the Second Amendment was **`$0.00`**!
+
+---
+
+## 3. Headline Discovery B — Hidden PPP Forgiveness Credits, Restated `3%` Management Fees & Section 9.23 DSCR Covenant Math
+
+### Four Stacked Traps Between `2021–2023.xlsx` Operating P&Ls and Loan/Management Contracts
+1. **Hidden `$382,704.00` First- & Second-Draw PPP Debt Forgiveness Inside `2021.xlsx` Non-Operating Expenses**:
+   - Under `Management Agreement §3.3`, all hotel employees are employed by **`Peachtree Hospitality Management, LLC` ("PHM")**, not Borrower. On **`April 27, 2020`**, Borrower (`PHVIF II Knoxville, LLC`) executed a **`$191,352.00`** `1.00%` (`Actual/365`, due `Apr 27, 2022`) Demand Promissory Note (`PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf`) to PHM for First-Draw PPP payroll funds, with principal/interest automatically reduced upon SBA forgiveness.
+   - In `Cumberland House Knoxville 2021.xlsx` **Row 45 (`Non Operating Income`, inside the `NON-OPERATING EXPENSES` block!)**, two identical negative-expense credits of **`-$191,352.00`** appear in **August 2021 (`I45`)** and **November 2021 (`L45`)**, totaling **`-$382,704.00`** (`First Draw + Second Draw` PPP forgiveness!).
+   - Critically, **November 2021 (`L45 = -$191,352.00`) falls inside the `T-12 August 31, 2022` DSCR test window (`Sep 2021 – Aug 2022`)**! Under `Loan Agreement §1.1`, *"Annualized Net Operating Income"* includes only *"gross operating revenues derived from the operation of the Premises"* — non-operating debt forgiveness must be stripped!
+2. **`3.0%` Restated DD Management Fee vs. `4.0%` Contractual Management Fee (`Management Agreement §10.1`)**:
+   - `2021.xlsx` (`Row 53`), `2022.xlsx` (`Row 53`), and `2023.xlsx` (`Row 52`) carry a footnote: *"NOTE: The P&L is adjusted to reflect a 3.0% Management Fee, 4.0% Replacement Reserve, and removal of Non-Operating Owners Expenses."*
+   - However, `Management Agreement §10.1` sets the Base Management Fee at **`4.0%` of Gross Revenues** (empirically confirmed by 2019 actuals `$175,778 / $4,394,470 = 4.0000%` and 2020 forecast `$48,775 / $1,219,378 = 4.0000%` in `CH Knoxville 6-24-2020ii.xlsx`!), and `Loan Agreement §1.1` requires deducting *"management fees under the Management Agreement"* (`4.0%`, NOT a hypothetical buyer `3.0%`!).
+3. **`4.0%` Total-Revenue FF&E Reserve vs. `4.0%` Room-Revenue Property Reserve (`Loan Agreement §9.24`)**:
+   - The 2021–2023 DD P&Ls deduct `4.0%` of **Total Hotel Revenue** (`Rooms + F&B + Other`), whereas `Loan Agreement §9.24` (`Property Reserve`) requires reserving **`4.0%` of monthly gross hotel ROOM revenues** (`§1.1` deducts *"reserve contributions required under this Agreement"*).
+4. **Silent Row-Index Shift (`2021/2022.xlsx` vs. `2023.xlsx`)**:
+   - `2021.xlsx` and `2022.xlsx` include `Row 45 = Non Operating Income`, placing `TOTAL NON-OPERATING EXPENSES` at `Row 46`, `EBITDA` at `Row 48`, `FF&E RESERVE` at `Row 50`, and `NOI` at `Row 52`. In `2023.xlsx`, `Non Operating Income` was deleted, shifting those four lines up to **`Rows 45, 47, 49, and 51`**! Any script hardcoding `Row 52` for `2023.xlsx` reads the text string `"NOTE: The P&L is adjusted..."` instead of `NOI`!
+
+### Verified Multi-Period NOI, DSCR & Cure-Paydown Matrix
+
+| Metric | CY 2021 (`Jan–Dec 2021`) | **T-12 Aug 31, 2022 Test (`Sep 2021–Aug 2022`)** | CY 2022 (`Jan–Dec 2022`) | **T-12 Aug 31, 2023 Test (`Sep 2022–Aug 2023`)** | CY 2023 (`Jan–Dec 2023`) |
+|---|---:|---:|---:|---:|---:|
+| **Available Rooms** (`130` keys × days) | `47,450` | `47,450` | `47,450` | `47,450` | `47,450` |
+| **Rooms Revenue** | `$3,138,598.00` | **`$4,299,695.00`** | `$5,096,688.00` | **`$6,108,242.00`** | `$6,319,713.00` |
+| **Total Hotel Revenue** | `$3,758,715.00` | **`$5,117,381.00`** | `$6,058,537.00` | **`$7,447,561.00`** | `$7,753,472.00` |
+| **Gross Operating Profit (GOP)** | `$1,469,962.00` | **`$2,183,617.00`** | `$2,770,831.00` | **`$3,400,629.00`** | `$3,497,627.00` |
+| P&L Restated `3%` Mgmt Fee | `$112,763.00` | `$153,522.00` | `$181,757.00` | `$223,426.00` | `$232,603.00` |
+| **Contractual `4%` Mgmt Fee (`§10.1`)** | `$150,348.60` | **`$204,695.24`** | `$242,341.48` | **`$297,902.44`** | `$310,138.88` |
+| **PPP Forgiveness Credit Stripped** | `$382,704.00` | **`$191,352.00`** | `$0.00` | `$0.00` | `$0.00` |
+| Operating Taxes/Ins/Leases (ex-PPP) | `$378,466.00` | **`$405,965.00`** | `$426,467.00` | **`$517,389.00`** | `$522,148.00` |
+| P&L `4%` Total-Rev FF&E Reserve | `$150,348.00` | `$204,695.00` | `$242,342.00` | `$297,903.00` | `$310,140.00` |
+| **Loan Agmt `4%` Room-Rev Reserve (`§9.24`)** | `$125,543.92` | **`$171,987.80`** | `$203,867.52` | **`$244,329.68`** | `$252,788.52` |
+| **Reported P&L NOI (`3%` / Tot-Rev / incl. PPP)** | `$1,211,090.00` | **`$1,610,786.00`** | `$1,920,266.00` | **`$2,361,912.00`** | `$2,432,736.00` |
+| **Contractual Loan Agmt NOI (`4%` Mgmt / ex-PPP / `4%` Room Res)** | `$815,603.48` | **`$1,400,968.96`** | `$1,898,155.00` | **`$2,341,007.88`** | `$2,412,551.60` |
+| **Annual Debt Service (Primary Contractual Basis)** | — | **`$1,496,488.05`** (`$21.332M` @ `5%`, 300m) / **`$1,474,726.48`** (Conv UPB `$21.022M`) | — | **`$1,689,551.91`** (`$20,012,787.03` @ `6.50%`, `272m` rem.) / `$1,621,533.25` (`300m`) | — |
+| **Contractual DSCR vs `1.25x` Covenant** | — | **`0.9362x`** (`0.9500x` on Conv UPB) — **SEVERE BREACH** | — | **`1.3856x`** (`272m`) / `1.4437x` (`300m`) — **PASS** | — |
+| **§9.23 30-Day Penalty-Free Principal Cure Paydown** | — | **`$5,355,788.59`** (vs `$21.332M`) / **`$5,045,577.34`** (vs `$21.022M`) — **WAIVED BY MOD #4!** | — | **`$0.00`** | — |
+
+---
+
+## 4. Headline Discovery C — Era 2 Franchise Exit (`Four Points DK-SKW / TYSFP`) & Rebrand (`Tapestry #54762 / TYSCH`)
+
+### 1. The `130 → 129 → 130` Guest Room Count Lifecycle
+- **September 2005 / October 16, 2006 (`Four Points Conversion License Agreement`, Exhibit A-1 p. 76 & Fire/Life Safety Survey p. 109)**: Hotel opened September 2005 with **`130` Guest Rooms** (`96 Standard + 34 Suites`, `89` parking spaces; original equity owners of `White Avenue Hotel Partners, LLC` included **Peyton Manning at `15.1515%`**!).
+- **April 19, 2013 (`First Amendment Renovation Plan`, p. 3) through October 2020**: Hotel operated with **`129` Guest Rooms** (`1` room offline/hospitality). Both the **Hilton Tapestry Franchise Agreement (`#54762`, Effective `2019-02-06`)** and the **SBT/Cadence Loan Agreement (`2018-08-10` through `2023-07-27` 5th Amendment Closing Statement)** explicitly specify **`129` Guest Rooms**.
+- **November 2020 (`Cumberland FYFCST 11-6-20 (002).xlsx` & `2021–2023.xlsx` Operating P&Ls)**: Upon completing the Tapestry renovation, Peachtree placed the **130th room back into active inventory** (`3,900` available room-nights in Nov 2020; `4,030` in Dec 2020; `47,450` in 2021–2023) **without** an executed Hilton room-addition amendment under **Hilton FA §6.6.3**!
+
+### 2. Four Points Expiration Date, Restricted Area Clause & `$1,700,859` Consequential Termination LDs
+- **Actual Expiration Date (`Exhibit F`, executed Dec 6, 2006, p. 133)**: Opening Date = **`November 16, 2006`** → Expiration Date = **`November 15, 2026` at `11:59 p.m. EST`** (NOT `October 16, 2026`, which Peachtree's own `At Close` sheet cell `R28` mistakenly computed from the `October 16, 2006` Effective Date!).
+- **Marriott A&A Superseding Chain (`Aug 10` vs `Aug 14 Redline` vs `Aug 16 Executed`)**: After executing `A&A (2018 08 10) Fully Executed.pdf` (`Effective 11:59 p.m. Aug 9, 2018`, `$125,000` Application Fee), the parties ran a Workshare redline on `Aug 14, 2018` (`1549959v3 -> v4`) and re-executed `FP - Knoxville, TN - Four Points - Assignment and Assumption (2018 08 16)Executed.pdf`, adding **Section 2.J (`18-month` audit cutoff on Seller's pre-closing royalties)** and **Section 5.A(c) (post-transfer liability carve-out)**. Section 5.B required PHVIF II to pay the full August 2018 Marriott invoice, triggering an accidental duplicate debit refunded via `Marriott Payment Authorization form - refund of August fee dup. PMT 9.17.18.pdf` (signed `11/2/18`).
+- **Restricted Area Legal Mechanics (`§2.2.1`, p. 30)**: Only barred `"Brand hotels"` (**Four Points® only**, carving out `Other Starwood Brands` and non-Four-Points Marriott brands!) AND contained an automatic sunset if the Hotel's STR RevPAR Index hit `>= 115%` for any 12-month period in Years 6–7 (`Nov 17, 2011 – Nov 16, 2013`). Thus Marriott's `Aug 8, 2019` Supply Notification Letter for a **120-room SpringHill Suites at SWQ Morgan St & E Jackson Ave** inside the polygon (`Knoxville Four Point Restricted Area Map 08092019 with Hotels.png`) was **not** an actionable breach under `§16.3.2`, but Peachtree leveraged commercial impact (`718` new downtown Marriott rooms across `7` LD Memo drafts `08-08..08-13`) to negotiate LDs down!
+- **Exact Contractual Derivation of `$1,700,859` Claim (`§16.4.1(a)` + `§16.4.1(c)` Consequential Termination)**:
+  - Contractual fees (`Exhibit B`, pp. 97–98): `6.0%` License Fee (`§3.1.2` `1.0%` credit is **disallowed** in LD math by `§16.4.1(a)`!) + `1.0%` Marketing Fee + `0.148%` GSO Fee = **`7.148%` of Gross Rooms Sales** (+ `6%` GSO leads).
+  - Because PHVIF II acquired the Hotel (`Aug 10, 2018`) and terminated to convert to a Competitor (`Hilton`), `Exhibit B (p. 95)` triggered a **`Consequential Termination`**, which under **`§16.4.1(c)` doubles (`200%`)** the 36-month LD (`72 months = 6.0 years` of unreduced `7.148%` fees = **`$1,700,859.00`**, vs `$965,000.00` budgeted at closing!).
+
+### 3. Executed Marriott Termination (`Oct 31, 2019`), `$950,000` Milestone Note & The `"TVA"` Fort Myers Decoy
+- **DEADLY DECOY TRAP**: `Legal/FP - Knoxville, TN - TVA (2019 10 24).pdf` and `Legal/FP - Knoxville, TN - Promissory Note (2019 10 24).pdf` are **NOT** a Tennessee Valley Authority loan! `"TVA"` is a filename typo for `"TA"` (Termination Agreement). They are **unexecuted, undated Oct 24, 2019 drafts** whose Promissory Note Page 2 contains **wrong wire instructions (`Swift: MELNUS3P`, `Ref: FP Fort Myers (DK-S79)`)**!
+- **Authoritative Executed Contracts (`Franchise/Marriott/Termination/... Executed - 2019_10_31.pdf`)**:
+  - **System Departure**: **`11:59 p.m. on December 2, 2019`** (`§1`); Restricted Area extinguished **immediately on `October 31, 2019`** (`§6`).
+  - **Cash & Note Settlement**: **`$10,000`** System Removal Fee (`§2(b)`) + Marriott outside counsel fees (`§2(d)`) + **`$1,400,000` Termination Fee** (`§3`) = **`$450,000` cash** wired by `Nov 1, 2019` (`BNY Mellon ABA 021-000-018, Acct 8900746113, Swift IRVTUS3N, Ref: FP Knoxville Cumberland House, TN (Unit DK-SKW)`) + **`$950,000` `0%` Promissory Note** (`Outside Due Date = August 2, 2025`; Default Rate = **`18.0%` `Actual/360`** = **`$475.00/day`** on `$950k`, guaranteed by `Peachtree Hotel Group II, LLC`).
+  - **5-Gate Section 4(b) Principal Waiver Matrix**:
+    1. Up to **3 `Qualifying Applications`** submitted between **`October 31, 2019`** and **`December 2, 2021`** (`Milestone 1 Date`) with full application fee paid.
+    2. **New-construction development only** — conversions or relicensings of existing hotels are **disqualified**.
+    3. **10 named Peachtree pipeline hotels explicitly excluded** (`AC Hotel Kingston Jamaica`, `Courtyard Kennesaw`, `Fairfield Inn & Suites Atlanta Perimeter`, `Home2/SpringHill Suites Lakeland FL`, `Residence Inn/Courtyard Birmingham AL`, `SpringHill Suites Florence AL`, `SpringHill Suites Asheville NC`, `TownePlace Suites Jekyll Island GA`, `TownePlace Suites Little Rock AR`, ` Courtyard/Residence Inn Huntsville AL` — per §4(b) schedule).
+    4. Each hotel must execute a Franchise Agreement within `150 days` of Committee approval and **open (`Milestone 2 Date`) by `MIN(submission_date + 44 months, August 2, 2025)`**.
+    5. **Explicit Step-Down Balances (`$1` Truncation Quirk!)**:
+       - 1st Qualifying Hotel Opens → Principal reduced to **`$633,333.00`** (`-$316,667.00` waived; default per diem = `$316.6665/day`).
+       - 2nd Qualifying Hotel Opens → Principal reduced to **`$316,666.00`** (`-$316,667.00` waived; default per diem = `$158.3330/day`).
+       - 3rd Qualifying Hotel Opens → Principal reduced to **`$0.00`** (`-$316,666.00` final waiver — note `$633,333 + $316,666 = $949,999`, a `$1` rounding asymmetry!).
+       - Any balance not waived by `Milestone 1` (`Dec 2, 2021` if fewer than 3 submitted!) or `Milestone 2` / `Outside Due Date` (`Aug 2, 2025`) accelerates immediately!
+
+### 4. Hilton Tapestry `#54762` (`TYSCH`) Fee Ramp & §13.4 Anti-Ramp LD Rule
+- **Executed Hilton Tapestry FA (`Effective Feb 6, 2019`, 20-yr term from Opening Date)**:
+  - `129` Guest Rooms (`§6.6.3` bars adding rooms without written consent/fee); `$75,000` Application Fee paid; Renovation Completion `Feb 6, 2020` with automatic 30-day rolling extensions (`§6.3.3`); `$5,000/day` unauthorized opening LD (`§6.4.4.1`).
+  - **Monthly Fees**: **`4.0%` Monthly Program Fee** (GRR) + **Ramped Monthly Royalty Fee**: **`3.0%` Year 1**, **`4.0%` Year 2**, **`5.0%` Years 3–20** (GRR).
+  - **Restricted Area (`Addendum`)**: **1-mile radius** from Hotel front door, **Tapestry Collection brand ONLY** (all other Hilton brands unrestricted!), expiring **`February 5, 2023` at `11:59 p.m.`** (`4 years` from Effective Date).
+  - **§13.4 Liquidated Damages Trap**: `36 ×` trailing-12-month average of Monthly Royalty + Monthly Program Fees payable **"excluding the effect of any fee discounts or ramps"**! Thus at Year-End 2022 (`2022 GRR = $5,096,688`, during Year-2 `4%` Royalty), `§13.4` grosses Royalty up to **`5.0%` (`+ 4.0%` Program = `9.0%`)**, yielding **`$1,376,105.76`** vs naive `8.0%` = `$1,223,205.12` (a **`+$152,900.64`** error!).
+
+---
+
+## 5. Headline Discovery D — Title, ALTA Survey Nonconforming Parking, Easements, Litigation & Municipal Violations
+
+| Domain | Authoritative File(s) | Exact Forensic Finding / Trap |
+|---|---|---|
+| **ALTA Survey Zoning & 52-Space Parking Deficit** | `Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - ALTA Survey (2018 08 09)FINAL.pdf` + `Owner's Policy #909593 ($23,200,000)` | Zone `O-1`; hotel built under **`7/15/2003` BZA Variances** (`Front Yard 25' → 0'`, `Side Yard 20' → 0'`, `Max Lot Coverage 35% → 70%`, `Max Height 45' → 105'`). **Parking is LEGAL NONCONFORMING (`Deficient Parking = 52 spaces`!)** and depends existentially on **Parcel 2 Appurtenant Parking & Access Easement (`Inst. 200401300073723`)** with `11th Street Hotel Partners, LLC`! |
+| **Land Area / Building SF Conflict** | `Partner ALTA Survey` vs `SSB Environmental Questionnaire (2023-06-19)` | ALTA Survey certifies **`0.6600 acres` (`27,731 sq ft`)** land area (`Parcel IDs 094MG017, 019, 020, 021, 023, 024` consolidated); Jatin Desai's executed `2023-06-19` SouthState Bank Environmental Questionnaire reports **`0.637 acres`** and **`80,328 SF`** building (`Year Built 2005`). |
+| **2025 Recorded McMurry Easement Defects** | `Legal/Easement Agreement/Recorded Easement Agreement PHVIF McMurry.pdf` (`2025-04-24`, Inst. `202504240055628`) | Grants temporary construction/access easement to `McMurry Construction Company, Inc.` that **expired `June 1, 2025`** (`§2`), YET `§3` declares its provisions *"shall run with the land"*, `§1–2` leave capitalized `"Work"` and `"Contractor"` undefined, `§4` misspells Grantor as **`"PHFIV"`**, and `Recital A` handwrites the 2006 deed instrument number (`200610160032350`?). |
+| **GC's Future-Date Error in Executed Federal Subpoena Response** | `Legal/White Avenue Hotel Partners/... (1).pdf` & `Letter Response... Executed.pdf` (`2019-07-16`) vs `07122019.docx` draft | In *Jackson v. White Avenue Hotel Partners, LLC* (`E.D. Tenn. 3:18-cv-00319`, filed `2018-08-03` over `Sep 5–11, 2017` guest injury), Peachtree GC Kevin Cadin's **Executed `July 16, 2019`** letter falsely states Peachtree acquired the hotel on **`"August 10, 2019"`** (25 days in the future!) instead of `August 10, 2018` (which WAS right in the `07122019` Word draft!). |
+| **Repeat Priority Health Violation on *Tussie Mussie*** | `Cumberland House Tussie Mussie Repeat Violation.pdf` (`2023-03-09`) | Knox County Health Dept formal warning of **Repeat Priority Violation (Risk Factor #21)** at *Tussie Mussie* hotel restaurant, warning that a repeat violation on next routine inspection triggers **permit revocation proceedings under `T.C.A. § 68-14-709(a)`** — implicating `Loan Agreement §10.1(c)` (`5-business-day` lender notice) and `§13.10` (`Loss of License` Event of Default)! |
+| **Liquor Entity/DBA Chain & Waller Fee** | `Interim Beverage Management Agt (2018 08 10).PDF` + `Licenses and Permits/` | Pre-close liquor holder was **`C-Twelve Partners, LLC`** (NOT Seller `White Avenue Hotel Partners, LLC`!); 90-day Interim Agreement (`expiring Nov 8, 2018`, `$2M` excess liquor policy) bridged to PHM's TABC (`LBD #1055794`?) & City Beer permits, which then required DBA change from *Four Points* to *Cumberland House* (`$2,127.65` Waller Lansden legal/filing request memo). |
+| **Municipal Permit Decoys (`EL07-2572` & `STRU`)** | `Open Electric Sign Permit (2018 06 29).pdf` & `STRU-Application-Form.pdf` | `EL07-2572` is an unclosed **`09/11/2007`** electrical permit (`$75`, expired after 6 months) for the old Four Points sign flagged in 2018 municipal lien search; `STRU-Application-Form.pdf` is a **blank residential Short-Term Rental Unit packet** (`Ordinances O-245-2017 / O-284-2017`) that is legally inapplicable to a commercial full-service hotel. |

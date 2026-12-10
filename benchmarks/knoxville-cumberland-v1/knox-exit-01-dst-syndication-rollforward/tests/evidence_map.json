@@ -1,0 +1,115 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-01-dst-syndication-rollforward",
+  "t0": "2024-09-18",
+  "scored_values": {
+    "exit01_dst_purchase_price_reserves_acquisition_fee_and_load": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Working Draft (2024 09).xlsm",
+        "environment/dataroom/Asset Sale/00. Archive/DST/DST_Capital_Markets_Term_Sheet_2024_09_16.md"
+      ],
+      "location": "Term Sheet §§1-2 ($38.0M guidance, $33.85M purchase price, 2024-10-01 DD start, 2024-12-01 purchase date, 2.85% acquisition fee, $0 misc per-key fee, $2,175,000 additional trust reserves + $275,000 ongoing trust reserves, 9.65% upfront syndication load); Working Draft 'Assumptions'!D7:D24 & 'Scenarios'!E16",
+      "derivation": "Acquisition Fee = 2.85% * $33,850,000 = $964,725.00; Total Initial Trust Reserves = $2,175,000 + $275,000 = $2,450,000.00; Upfront Load (9.65% * converged D24) = $4,133,956.84; Total DST Investor Equity Raised = $42,838,931.01 ($329,530.24/key across 130 keys).",
+      "cells": [
+        "Scenarios!E16",
+        "Assumptions!D7",
+        "Assumptions!D9",
+        "Assumptions!D11",
+        "Assumptions!D16",
+        "Assumptions!D21",
+        "Assumptions!B22",
+        "Assumptions!D22",
+        "Assumptions!D24",
+        "Assumptions!E24"
+      ]
+    },
+    "exit01_circular_ameris_peachtree_split_bridge_carry": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Working Draft (2024 09).xlsm",
+        "environment/dataroom/Asset Sale/00. Archive/DST/DST_Capital_Markets_Term_Sheet_2024_09_16.md"
+      ],
+      "location": "Term Sheet §2 (90% Ameris Bank @ 8.25% / 10% Peachtree @ 10.00%, $75k points, $20k expenses, $200k interest reserve, Months 1-7 sales [0, $5.55M, $5.75M, $6.00M, $6.25M, $6.50M, $6.75M], Month 8 residual); Working Draft 'Ameris Carry'!D4:I29 & 'Assumptions'!D10",
+      "derivation": "Initial bridge funding base = $35,290,249.17 -> 90% Ameris Bridge Loan = $31,761,224.25 & 10% Peachtree Equity = $3,529,024.92; across 8-month ramp, Ameris interest $876,376.58 - Unsold DST Cash Flow $876,738.69 + Points $75,000 + Expenses $20,000 + Peachtree 8-mo interest $220,564.06 = $315,201.95 converged net carry.",
+      "cells": [
+        "Assumptions!D10",
+        "Ameris Carry!D4",
+        "Ameris Carry!D5",
+        "Ameris Carry!D22",
+        "Ameris Carry!F22",
+        "Ameris Carry!I22",
+        "Ameris Carry!D29"
+      ]
+    },
+    "exit01_year3_soft_goods_reserve_displacement_and_sculpted_fees": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Working Draft (2024 09).xlsm",
+        "environment/dataroom/Asset Sale/00. Archive/DST/DST_Capital_Markets_Term_Sheet_2024_09_16.md"
+      ],
+      "location": "Term Sheet §§3-4 ($22,000/key Year-3 2027 soft-goods refresh, 4.00%/1.50%/4.50% FF&E reserves, 2.0 months room unavailability across 65 keys, sculpted 10-yr AMF & MT schedule [0.65%..3.25%]); 'Reserve Schedule'!B9:K15,D21; 'Market Performance - Input'!T82:V90; 'MT & AMF Inputs'!C7:M15",
+      "derivation": "Year-3 soft-goods budget = 130 * $22,000 = $2,860,000.00 (leaving $316,420.60 Yr-3 ending trust reserve & $3,286,544.05 Yr-10 ending reserve); 2.0 months * 30d * 65 keys = 3,900 offline room nights -> 0.683767 (68.38%) Year-3 displaced occupancy; 10-yr AMF & MT averages = 0.0200 (2.00%) each; Year-1 net investor distribution = $2,570,705.61 (0.060009 CoC yield).",
+      "cells": [
+        "Reserve Schedule!B9",
+        "Reserve Schedule!D13",
+        "Reserve Schedule!D21",
+        "Reserve Schedule!K13",
+        "5 YR CF Analysis!AF49",
+        "Market Performance - Input!V86",
+        "Market Performance - Input!V90",
+        "MT & AMF Inputs!C7",
+        "MT & AMF Inputs!C8",
+        "MT & AMF Inputs!M14",
+        "MT & AMF Inputs!M15"
+      ]
+    },
+    "exit01_year10_terminal_exit_and_subordinate_disposition_fee_gate": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Working Draft (2024 09).xlsm",
+        "environment/dataroom/Asset Sale/00. Archive/DST/DST_Capital_Markets_Term_Sheet_2024_09_16.md"
+      ],
+      "location": "Term Sheet §§1,5 (10-yr hold, 8.50% exit cap, 3.00% subordinate disposition fee return-of-capital gate); 'Assumptions'!B62,C61,C62,I62 & 'Inv Analysis'!M25,M29,M30,C39,P41,C43,C44,C46",
+      "derivation": "Year-10 Adjusted NOI (4% FFE basis) = $3,730,809.29 / 8.50% = $43,891,873.99 Gross Terminal Value (-$2,194,593.70 5% total sales/disposition costs + $2,660,092.59 75%-returned reserve cashout - $42,838,931.01 initial equity) -> Net Return of Capital Excess = $1,518,441.87 > 3% Subordinate Disposition Fee ($1,316,756.22) -> 'PASS'; 10-Yr Net Investor XIRR = 0.066803, EM = 1.662438x.",
+      "cells": [
+        "Assumptions!B62",
+        "Assumptions!C61",
+        "Assumptions!C62",
+        "Assumptions!I62",
+        "Inv Analysis!M25",
+        "Inv Analysis!M29",
+        "Inv Analysis!M30",
+        "Inv Analysis!C39",
+        "Inv Analysis!P41",
+        "Inv Analysis!C43",
+        "Inv Analysis!C44",
+        "Inv Analysis!C46"
+      ]
+    },
+    "exit01_cadence_5th_amendment_prepayment_makewhole_and_legacy_ref_count": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Working Draft (2024 09).xlsm"
+      ],
+      "location": "Cadence 5th Amendment (07.27.2023) §2(e) (1.0% Prepayment Make-whole Fee through August 31, 2025; 0% from September 1, 2025; waived only for 'sale [of] the Premises to a bona-fide third party purchaser'); Term Sheet §1 (2024-12-01 DST closing); Working Draft 9 unreferenced sheets evaluating to #REF! in LibreOffice (Print, Charts, Summary, Print Tables, MDT, Detailed Cost, BS, Distributions, DST)",
+      "derivation": "Pre-open-window make-whole rate = 0.01 (1.0%); calendar days from projected 2024-12-01 DST closing to 2025-09-01 open prepayment window = 274 days; Dec 1, 2024 internal affiliate DST transfer triggers AFFILIATE_DST_PREPAYMENT_MAKEWHOLE_EXPOSURE; 9 legacy sheets evaluate to #REF! cells.",
+      "cells": []
+    }
+  },
+  "unscored_values": [
+    "Cadence Bank 5th Amendment §2(a) frozen Outstanding Loan Amount ($20,012,787.03) is unscored in knox-exit-01 (owned exclusively by knox-legal-03 per coordinator ruling #91).",
+    "Cadence Bank 5th Amendment raw maturity/open-window dates (2026-08-10, 2025-09-01) and the 8 Sept-2024 DST figures already reported in knox-exit-06 JSON ($33,850,000.00 purchase price, $964,725.00 acq fee, $315,201.95 net carry, $4,133,956.84 upfront load, $42,838,931.01 total equity, $1,316,756.22 3% disposition fee, 0.060009 Yr-1 CoC, 0.066803 10-yr XIRR) are excluded from knox-exit-01 JSON Gate 4 per coordinator ruling #101 (Option A), while remaining part of the live circular .xlsm workbook construction & Tickmark perturbations.",
+    "Archived 2022 disposition valuation outputs ($29.0M price, -9.9084% XIRR, 0.694366x EM, -$611,629 Fund Loan) are unscored in knox-exit-01 (scored exclusively in knox-exit-07).",
+    "October 2025 actual third-party sale payoff ($19,127,986.68 / .88 after Sept 1, 2025 open window) is post-T0 (2024-09-18) and strictly held out (scored in knox-exit-04)."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "Circular dependency between Assumptions!D10 ('Ameris Carry'!D29), Assumptions!D22 (9.65% load), and Assumptions!D24 ('Ameris Carry'!I7)",
+      "issue": "Single-pass non-iterative recalculation leaves a residual gap from the pre-iteration carry cache.",
+      "handling": "Explicitly documented in instruction.md Convention 3 and Term Sheet §2: run xl recalc --write --iterate, and grade.py recalculates via xl.recalculate(..., iterate=True) with +/-$2.00 tolerance on total equity."
+    },
+    {
+      "where": "Pre-existing #REF! errors on 9 legacy presentation/leveraged tabs (Print, Charts, Summary, Print Tables, MDT, Detailed Cost, BS, Distributions, DST)",
+      "issue": "An analyst might wonder whether to rebuild broken legacy tabs or leave them untouched.",
+      "handling": "Explicitly fixed in instruction.md Convention 1: leave legacy #REF! sheets untouched and report the exact count of sheets containing #REF! cells (9) in legacy_sheets_with_ref_errors_count."
+    }
+  ]
+}

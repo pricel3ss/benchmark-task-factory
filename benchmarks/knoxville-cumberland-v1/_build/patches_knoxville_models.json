@@ -1,0 +1,66 @@
+[
+  {
+    "sheet": "Ameris Carry",
+    "cell": "I14",
+    "find": "H14/$H$13*$I$9",
+    "replace": "IF($H$13=0,0,H14/$H$13*$I$9)",
+    "optional": true,
+    "reason": "Shared formula anchor for Ameris Carry!I14:I21 in 2024-09-16 DST Model. H13 links circularly to Assumptions!D24 (which sums Assumptions!D10 = 'Ameris Carry'!D29). On cold-start iteration 1 in LibreOffice, H13=0 causes #DIV/0! that permanently poisons 8,493 downstream cells. Guarding $H$13=0 yields 0 on pass 1 and converges to Excel's exact 15-digit fixed point ($42,838,931.01) on passes 2+."
+  },
+  {
+    "sheet": "Carry",
+    "cell": "I18",
+    "find": "H18/$H$17*$D$13",
+    "replace": "IF($H$17=0,0,H18/$H$17*$D$13)",
+    "optional": true,
+    "reason": "Shared formula anchor for Carry!I18,I22:I25 in 2024-05-22 DST Model (predecessor of Ameris Carry!I14:I21). Same cold-start iteration-1 $H$17=0 #DIV/0! guard in circular carry-cost loop."
+  },
+  {
+    "sheet": "Carry",
+    "cell": "I19",
+    "find": "H19/$H$17*$D$13",
+    "replace": "IF($H$17=0,0,H19/$H$17*$D$13)",
+    "optional": true,
+    "reason": "Standalone (non-shared) formula cell inside Carry!I18:I25 in 2024-05-22 DST Model requiring the same $H$17=0 cold-start guard."
+  },
+  {
+    "sheet": "Carry",
+    "cell": "I20",
+    "find": "H20/$H$17*$D$13",
+    "replace": "IF($H$17=0,0,H20/$H$17*$D$13)",
+    "optional": true,
+    "reason": "Standalone (non-shared) formula cell inside Carry!I18:I25 in 2024-05-22 DST Model requiring the same $H$17=0 cold-start guard."
+  },
+  {
+    "sheet": "Carry",
+    "cell": "I21",
+    "find": "H21/$H$17*$D$13",
+    "replace": "IF($H$17=0,0,H21/$H$17*$D$13)",
+    "optional": true,
+    "reason": "Standalone (non-shared) formula cell inside Carry!I18:I25 in 2024-05-22 DST Model requiring the same $H$17=0 cold-start guard."
+  },
+  {
+    "sheet": "New Gentry Mills",
+    "cell": "P10",
+    "find": "+SUM(OFFSET('Inv Analysis'!$Q$12,0,'New Gentry Mills'!$P$7-1,1,-12))",
+    "replace": "+SUM(OFFSET('Inv Analysis'!$Q$12,0,'New Gentry Mills'!$P$7-12,1,12))",
+    "optional": true,
+    "reason": "Excel permits negative width (-12) in OFFSET as a 12-column window ending at the anchor column; LibreOffice rejects negative width with Err:502 invalid argument (6 cells). Shifting column offset by -11 with positive width +12 is algebraically identical in both engines."
+  },
+  {
+    "sheet": "Market Performance - Input",
+    "cell": "F9",
+    "find": "EOMONTH(\"6/1/2018\",0)",
+    "replace": "EOMONTH(DATE(2018,6,1),0)",
+    "optional": true,
+    "reason": "Present in 2018-09-24 Closingv2 and 2019-07-31 Mitul Updated models. Excel coerces US date strings inside EOMONTH whereas LibreOffice returns #VALUE!. DATE(2018,6,1) evaluates identically across engines and locales."
+  },
+  {
+    "sheet": "Print Tables",
+    "cell": "AX107",
+    "find": "YEAR('Market Performance - Input'!H21)",
+    "replace": "IF('Market Performance - Input'!H21=0,1900,YEAR('Market Performance - Input'!H21))",
+    "optional": true,
+    "reason": "When 'Market Performance - Input'!H21 is blank (0), Excel treats serial 0 as 1900-01-00 (YEAR=1900) whereas LibreOffice uses NullDate 1899-12-30 (YEAR=1899)."
+  }
+]

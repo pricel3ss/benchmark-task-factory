@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-12-aws-hipaa-zero-hint-audit"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-12-aws-hipaa-zero-hint-audit"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Cloud Security Architect"
+economic_value_rationale = "Conducting an unguided HIPAA Type II and cloud penetration-test readiness audit across a 406-file multi-account AWS Terragrunt/Terraform repository (4 AWS accounts, 21 modules) with zero category hints requires senior cloud-security judgment across S3 in-transit encryption, VPC endpoint exfiltration boundaries, VPN isolation, API Gateway/ALB edge hardening, ECS credential hygiene, KMS log encryption, and state-lock resilience."
+human_time_estimate_min = 240
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

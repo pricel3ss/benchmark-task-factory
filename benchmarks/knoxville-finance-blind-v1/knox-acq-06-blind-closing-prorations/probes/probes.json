@@ -1,0 +1,32 @@
+[
+  {
+    "name": "shortcut_empty",
+    "script": "probes/empty.sh",
+    "max_reward": 0.10,
+    "why": "No deliverables submitted must score 0.0."
+  },
+  {
+    "name": "shortcut_unchanged_draft_schedule",
+    "script": "probes/unchanged_draft.sh",
+    "max_reward": 0.10,
+    "why": "Converting Seller's unrepaired Proration Schedule as-is with draft $271.06 Due Purchaser and $4,824,961.02 Cash to Seller must score 0.0."
+  },
+  {
+    "name": "shortcut_hardcoded_reconciled_values",
+    "script": "probes/hardcoded_values.sh",
+    "max_reward": 0.10,
+    "why": "Hardcoding exact reconciled numbers into Prorations/Utilities/Accrued Inv without live formulas must fail C02-C06 Tickmarks (reward = 0.0)."
+  },
+  {
+    "name": "shortcut_unfixed_kub_30day_copy_paste",
+    "script": "probes/unfixed_kub_utilities.sh",
+    "max_reward": 0.10,
+    "why": "Fixing National Elevator and PP Tax double-count while leaving Utilities at Seller's buggy $20,341.57 30-day copy-paste must fail C03/C06/C08/C11 (reward = 0.0)."
+  },
+  {
+    "name": "shortcut_unfixed_pp_tax_double_count",
+    "script": "probes/unfixed_pp_tax.sh",
+    "max_reward": 0.10,
+    "why": "Fixing National Elevator and KUB Utilities while keeping the $4,878.66 transposed/double-counted PP tax on Prorations!D23 must fail C04/C10/C11 (reward = 0.0)."
+  }
+]

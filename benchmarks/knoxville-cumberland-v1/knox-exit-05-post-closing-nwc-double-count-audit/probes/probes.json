@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "No deliverables submitted must score 0.0."
+    },
+    {
+      "name": "shortcut_unchanged_workbook",
+      "script": "probes/unchanged_workbook.sh",
+      "max_reward": 0.10,
+      "why": "Submitting the unadjusted Final Sales Analysis.xlsx as-is must score 0.0."
+    },
+    {
+      "name": "shortcut_hardcoded_h19_h20_constants",
+      "script": "probes/hardcoded_h19_h20_constants.sh",
+      "max_reward": 0.10,
+      "why": "Hardcoding H19 and H20 as static numbers without live 'PS BS' formulas must fail formula integrity and Tickmark invariance perturbations (reward = 0.0)."
+    },
+    {
+      "name": "shortcut_strip_all_468k_city_ledger",
+      "script": "probes/strip_all_city_ledger.sh",
+      "max_reward": 0.10,
+      "why": "Stripping 100% of book City Ledger ($468,942) instead of only the $149,259.14 <60d portion sold on Schedule A must score 0.0."
+    },
+    {
+      "name": "shortcut_assets_only_no_liability_addback",
+      "script": "probes/assets_only_no_liability_addback.sh",
+      "max_reward": 0.10,
+      "why": "Reversing double-counted assets without adding back double-deducted Accrued Property Taxes ($175,085) and Advance Deposits ($10,931) must score 0.0."
+    }
+  ]
+}

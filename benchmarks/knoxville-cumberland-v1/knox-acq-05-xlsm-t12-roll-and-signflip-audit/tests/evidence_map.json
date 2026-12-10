@@ -1,0 +1,334 @@
+{
+  "schema": "evidence_map_v1",
+  "unscored_values": {
+    "acq05.purchase_price_usd": {
+      "value": 15100000.00,
+      "reason": "Already scored in knox-acq-01-closing-settlement-defeasance-audit; kept untouched in Assumptions!D8 as a baseline workbook input."
+    },
+    "acq05.sbt_approved_deferred_maintenance_usd": {
+      "value": 452000.00,
+      "reason": "Already scored in knox-pip-05-hvac-pca-capex-tb-closeout; kept unscored in JSON while verified through downstream Renovation & AP!C39 ($10,665,974.16) and Total Purchase Price ($27,014,025.96)."
+    },
+    "acq05.sbt_executed_loan_raw_terms": {
+      "value": "rate=0.05, amort_years=25, io_years=2, orig_fee=0.0065",
+      "reason": "Raw commitment letter terms kept unscored in JSON for strict cross-task disjointness, while verified via live recalculated loan sizing ($18,909,818.17), origination fee ($122,913.82), exit balance ($17,714,634.21), and leveraged IRR (27.3269%)."
+    }
+  },
+  "scored_values": {
+    "acq05.ye2017_restated_total_revenues_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "Restated 2017-12 P&L Page 1 ('Other Revenue 313,229') & 'CF Analysis - Input'!P21:P25",
+      "derivation": "3,828,152 + 479,847 + 313,229 + 1,000 = $4,622,228.00."
+    },
+    "acq05.ye2017_restated_gop_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "Restated 2017-12 P&L Page 1 ('House Profit 1,962,162') & 'CF Analysis - Input'!P53",
+      "derivation": "$4,622,228 - $1,060,680 - $1,599,388 = $1,962,160.00 ($1,962,162 unrounded PDF print)."
+    },
+    "acq05.ye2017_revenue_restatement_delta_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville PL (2017 12).xlsx"
+      ],
+      "location": "Restated 2017-12 P&L Page 1 ($313,229) vs Prelim 2017-12 P&L Table 1 N7 ($314,354)",
+      "derivation": "$313,229.00 - $314,354.00 = -$1,125.00."
+    },
+    "acq05.ye2017_fixed_other_restatement_delta_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville PL  (2017 12).pdf"
+      ],
+      "location": "Restated 2017-12 P&L Page 9 ('Operating Leases 110,145') vs Prelim 2017-12 P&L Page 8 ('Operating Leases 111,270')",
+      "derivation": "$110,145.00 - $111,270.00 = -$1,125.00."
+    },
+    "acq05.june2018_t12_room_nights_sold": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N51 ('Rooms Occupied')",
+      "derivation": "Read June 2018 T-12 occupied room nights = 32,664."
+    },
+    "acq05.june2018_t12_rooms_revenue_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N9 ('Room Revenue')",
+      "derivation": "Read June 2018 T-12 Room Revenue = $3,796,182.00."
+    },
+    "acq05.june2018_t12_fb_revenue_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cells N10 ('Food Revenue' $325,602) and N11 ('Beverage Revenue' $115,975)",
+      "derivation": "$325,602.00 + $115,975.00 = $441,577.00."
+    },
+    "acq05.june2018_t12_other_operated_revenue_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N13 ('Other Revenue')",
+      "derivation": "Read June 2018 T-12 Other Operated Revenue = $282,047.00."
+    },
+    "acq05.june2018_t12_misc_revenue_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N12 ('Telephone Revenue')",
+      "derivation": "Read June 2018 T-12 Telephone/Miscellaneous Revenue = $485.00."
+    },
+    "acq05.june2018_t12_total_revenues_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N15 ('Total Revenue') & 'CF Analysis - Input'!S25",
+      "derivation": "$3,796,182 + $441,577 + $282,047 + $485 = $4,520,291.00."
+    },
+    "acq05.june2018_t12_total_operating_expenses_pre_gop_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 N105 ($679,775) + N164 ($303,217) + N209 ($38,291) + N231 ($14,526) + N263 ($59,031) + N33 ($1,580,797)",
+      "derivation": "$1,094,840 + $1,580,797 = $2,675,637.00 (or $1,052,015 dept + $1,623,622 undistributed with Internet in IT/Telecom)."
+    },
+    "acq05.june2018_t12_audited_gop_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cell N35 ('House Profit' $1,844,655) & 'CF Analysis - Input'!S53",
+      "derivation": "$4,520,291 - $2,675,637 = $1,844,654.00 ($1,844,655.00 unrounded on TT 0618.xls)."
+    },
+    "acq05.june2018_t12_transmittal_draft_gop_variance_usd": {
+      "source_files": [
+        "environment/deal/Underwriting_Transmittal_2018_08_06.txt",
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Underwriting_Transmittal_2018_08_06.txt Item 1 ($1,873,221) vs TT 0618.xls N21 (-$14,041) & N231 (+$14,526)",
+      "derivation": "$1,844,654 - $1,873,221 = -$28,567.00 (-$28,566.00 vs unrounded $1,844,655 House Profit)."
+    },
+    "acq05.june2018_t12_total_fixed_expenses_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls",
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "TT 0618.xls N422 ($72,095 Operating Leases), N423 ($59,152 Insurance) & 'CF Analysis - Input'!S56:S60",
+      "derivation": "$59,152 + (4% x $4,520,291 = $180,811.64) + $72,095 + (4% x $4,520,291 = $180,811.64) = $492,870.28."
+    },
+    "acq05.june2018_t12_property_tax_bill_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "Sheet1 cells N424 ('Personal Property Taxes' $7,240) and N425 ('Real Estate Taxes' $239,092)",
+      "derivation": "$7,240.00 + $239,092.00 = $246,332.00 (pre-keyed variant $239,092.00 RE Taxes only)."
+    },
+    "acq05.june2018_t12_audited_noi_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls",
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'CF Analysis - Input'!S67 ('NOI') & 'Summary'!I51",
+      "derivation": "$1,844,654.00 - $492,870.28 - $246,332.00 = $1,105,451.72."
+    },
+    "acq05.purchase_price_t12_cap_rate_ratio": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Assumptions'!S29 & 'Summary'!D23 ('Purchase Price Cap: TTM NOI')",
+      "derivation": "$1,105,451.72 / $15,100,000.00 = 0.073209."
+    },
+    "acq05.subject_t12_occupancy_ratio": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF21 ('Running 12 Month 2018 My Property Occupancy' 69.184988%)",
+      "derivation": "69.184988 / 100 = 0.691850."
+    },
+    "acq05.compset_t12_occupancy_ratio": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF22 ('Running 12 Month 2018 Competitive Set Occupancy' 65.282034%)",
+      "derivation": "65.282034 / 100 = 0.652820."
+    },
+    "acq05.t12_mpi_index": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF23 ('Running 12 Month 2018 Index MPI')",
+      "derivation": "Read STR MPI = 105.98 (106.0 rounded 1-dp)."
+    },
+    "acq05.subject_t12_adr_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF33 ('Running 12 Month 2018 My Property ADR')",
+      "derivation": "Read Subject T-12 ADR = $117.43."
+    },
+    "acq05.compset_t12_adr_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF34 ('Running 12 Month 2018 Competitive Set ADR')",
+      "derivation": "Read Comp Set T-12 ADR = $124.72."
+    },
+    "acq05.t12_ari_index": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF35 ('Running 12 Month 2018 Index ARI')",
+      "derivation": "Read STR ARI = 94.15 (94.2 rounded 1-dp)."
+    },
+    "acq05.subject_t12_revpar_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF45 ('Running 12 Month 2018 My Property RevPAR')",
+      "derivation": "Read Subject T-12 RevPAR = $81.24."
+    },
+    "acq05.compset_t12_revpar_usd": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF46 ('Running 12 Month 2018 Competitive Set RevPAR')",
+      "derivation": "Read Comp Set T-12 RevPAR = $81.42."
+    },
+    "acq05.t12_rgi_index": {
+      "source_files": [
+        "environment/deal/Due Diligence/STR/June 2018.xls"
+      ],
+      "location": "Sheet 'Comp', cell AF47 ('Running 12 Month 2018 Index RGI')",
+      "derivation": "Read STR RGI = 99.78 (99.8 rounded 1-dp)."
+    },
+    "acq05.updated_defeasance_penalty_estimate_usd": {
+      "source_files": [
+        "environment/deal/Lender/CMBS Defeasance/FP - Knoxville, TN - Defeasance Fee Estimate Letter (2018 06 19).pdf"
+      ],
+      "location": "Page 1 ('Defeasance Premium $943,522' + 'Total Fees $48,500' = 'Total Estimated Penalty $992,022')",
+      "derivation": "$943,522.00 + $48,500.00 = $992,022.00."
+    },
+    "acq05.updated_total_renovation_expense_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm",
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/deal/Lender/CMBS Defeasance/FP - Knoxville, TN - Defeasance Fee Estimate Letter (2018 06 19).pdf"
+      ],
+      "location": "'Renovation & AP'!C39 ('Total')",
+      "derivation": "($3,892,000 Construction + $3,530,000 FF&E + $2,453,902 Prof Fees) x 1.08 = $10,665,974.16."
+    },
+    "acq05.updated_total_purchase_price_basis_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Assumptions'!D18 & 'Summary'!D14 ('Total Purchase Price')",
+      "derivation": "Iterative convergence of SUM(Assumptions!D8:D17) with 0.65% origination & 1.00% placement fees on 70% LTC loan = $27,014,025.96."
+    },
+    "acq05.sized_senior_loan_facility_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Assumptions'!E42 ('Loan Facility A' = 70% x D18)",
+      "derivation": "0.70 x $27,014,025.9598 = $18,909,818.17."
+    },
+    "acq05.required_developer_equity_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Assumptions'!E39 ('Total Developer Equity Required' = 30% x D18)",
+      "derivation": "0.30 x $27,014,025.9598 = $8,104,207.79."
+    },
+    "acq05.loan_origination_fee_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm",
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "'Assumptions'!D16 (0.65% x E42)",
+      "derivation": "0.0065 x $18,909,818.1719 = $122,913.82."
+    },
+    "acq05.year1_forecast_total_revenue_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm",
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls"
+      ],
+      "location": "'Summary'!J42 ('Year 1 Total Revenue', driven by 'CF Analysis - Input'!W16 = +S16)",
+      "derivation": "$3,714,535.65 Room Rev + ($13.518767 POR x 30,199.48 occ rooms = $408,259.69 F&B) + $210,000 + $1,000 = $4,333,795.34."
+    },
+    "acq05.year1_forecast_noi_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Summary'!J51 ('Year 1 NOI' = 'CF Analysis - Input'!W67)",
+      "derivation": "Recalculated Year 1 Forecast NOI after T-12 F&B POR roll = $1,293,586.96."
+    },
+    "acq05.exit_loan_balance_usd": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Amort'!AI8 (Month 60 ending principal balance after 24-mo IO + 36-mo 25-yr amort @ 5.00%)",
+      "derivation": "Recalculated Year-5 exit loan balance on $18,909,818.17 loan = $17,714,634.21."
+    },
+    "acq05.exit_ltv_ratio": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Summary'!D28 ('Exit LTV' = Amort!AI8 / Assumptions!C29)",
+      "derivation": "$17,714,634.21 / $34,561,825.36 = 0.512549."
+    },
+    "acq05.unleveraged_irr_ratio": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Summary'!J11 ('Unleveraged IRR' = 'Inv Analysis'!C33)",
+      "derivation": "Recalculated 5-year unleveraged project IRR = 0.133846."
+    },
+    "acq05.leveraged_irr_ratio": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Summary'!J12 ('Leveraged IRR' = 'Inv Analysis'!C34)",
+      "derivation": "Recalculated 5-year leveraged IRR = 0.273269."
+    },
+    "acq05.equity_multiple_x": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Summary'!J13 ('Equity Multiple' = 'Assumptions'!E48)",
+      "derivation": "Recalculated 5-year net investor equity multiple = 2.802341."
+    },
+    "acq05.flag_telephone_signflip": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls",
+        "environment/deal/Underwriting_Transmittal_2018_08_06.txt"
+      ],
+      "location": "TT 0618.xls N21 (-$14,041 Telephone Profit) vs N231 (+$14,526 Total Telephone Costs)",
+      "derivation": "Flag $28,566/$28,567 T-12 GOP overstatement caused by entering -$14,041 profit instead of +$14,526 expense."
+    },
+    "acq05.flag_ye2017_restatement": {
+      "source_files": [
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/deal/Due Diligence/Financials/FP - Knoxville, TN - Knoxville PL (2017 12).xlsx"
+      ],
+      "location": "Restated 6/4/2018 2017-12 P&L Pages 1 & 9 vs prelim 2017-12 P&L",
+      "derivation": "Flag -$1,125 Other Revenue and -$1,125 Operating Leases restatements."
+    },
+    "acq05.flag_amort_cmbs_link": {
+      "source_files": [
+        "environment/deal/model/working_model.xlsm"
+      ],
+      "location": "'Amort'!M9 ('='CMBS Amort Table'!B2' = 30 yrs vs 'Scenarios'!E25 = 25 yrs)",
+      "derivation": "Flag 5-year amortization disconnect on Amort!M9."
+    },
+    "acq05.flag_dm_and_defeasance_refresh": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/deal/Lender/CMBS Defeasance/FP - Knoxville, TN - Defeasance Fee Estimate Letter (2018 06 19).pdf"
+      ],
+      "location": "SBT Commitment Page 2 ($452,000 DM vs $550,000 placeholder) & AST Letter Page 1 ($992,022 penalty)",
+      "derivation": "Flag -$98,000 Deferred Maintenance reduction and +$19,273.31 Defeasance penalty update."
+    }
+  }
+}

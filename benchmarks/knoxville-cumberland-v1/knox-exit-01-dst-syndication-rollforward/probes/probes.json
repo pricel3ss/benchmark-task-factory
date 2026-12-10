@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "No deliverables submitted must score 0.0."
+    },
+    {
+      "name": "shortcut_copy_may_2024_model",
+      "script": "probes/copy_may_2024_model.sh",
+      "max_reward": 0.10,
+      "why": "Copying the archived May 2024 DST .xlsm model without Ameris Carry / Reserve Schedule / Sept 2024 roll-forward must score 0.0."
+    },
+    {
+      "name": "shortcut_copy_working_draft_unrolled",
+      "script": "probes/copy_working_draft_unrolled.sh",
+      "max_reward": 0.10,
+      "why": "Submitting the unrolled September 2024 working draft .xlsm with May 2024 structuring assumptions must score 0.0."
+    },
+    {
+      "name": "shortcut_hardcoded_outputs_no_formulas",
+      "script": "probes/hardcoded_outputs_no_formulas.sh",
+      "max_reward": 0.10,
+      "why": "Overwriting calculated DST capitalization and investor return cells with static constants must fail formula integrity and Tickmark perturbations (reward = 0.0)."
+    },
+    {
+      "name": "shortcut_legacy_flat_carry_no_displacement",
+      "script": "probes/legacy_flat_carry_no_displacement.sh",
+      "max_reward": 0.10,
+      "why": "Updating purchase price to $33.85M while leaving legacy flat carry, 0 months Year-3 displacement, and 0% lender make-whole assumption must score 0.0."
+    }
+  ]
+}

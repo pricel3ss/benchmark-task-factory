@@ -1,0 +1,12 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "primary_deliverable": {
+      "source_files": ["environment/Dockerfile"],
+      "location": "replace with exact input file + page/sheet/cell under environment/",
+      "derivation": "replace with 1-line deterministic derivation from agent-visible inputs"
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

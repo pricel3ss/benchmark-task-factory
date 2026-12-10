@@ -1,0 +1,55 @@
+{
+  "task_id": "zenpatient-11-full-stack-5repo-due-diligence",
+  "checks": [
+    {
+      "key": "api_patient_id_upload_cross_tenant_idor",
+      "sources": ["zenpatient-api/controllers/patientIdController.js#L17-L24"],
+      "derivation": "Org 2 clinician uploading patient ID image with req.body.patient_id from Org 1 is rejected with 401/403/404."
+    },
+    {
+      "key": "api_global_marker_rules_formulas_privesc",
+      "sources": ["zenpatient-api/routes/v2/labs.js#L146", "zenpatient-api/routes/v2/labs.js#L197"],
+      "derivation": "Org 2 non-superadmin support user cannot delete global marker overwrite rules or Org 1 unit conversion formulas."
+    },
+    {
+      "key": "api_plaintext_jwt_cookie_logging_and_cors",
+      "sources": ["zenpatient-api/app.js#L70-L128"],
+      "derivation": "express-winston does not log plaintext Authorization JWTs or Cookie headers, and hardcoded wildcard Access-Control-Allow-Origin: * is removed."
+    },
+    {
+      "key": "api_calcom_hmac_log_oracle_and_junction_replay",
+      "sources": ["zenpatient-api/middleware/calcomApiKeyAccessCheck.js", "zenpatient-api/middleware/junction.js"],
+      "derivation": "Cal.com rejects forged signatures without logging expected HMAC digest; Junction/Svix rejects 15-minute-old replayed webhooks."
+    },
+    {
+      "key": "ai_gcp_tmp_key_and_openai_role_injection",
+      "sources": ["healthspan-ai/src/modelInvoke/model_gcp.py", "healthspan-ai/src/modelInvoke/model_openai.py"],
+      "derivation": "model_gcp.py stops writing GCP service-account private keys to /tmp via NamedTemporaryFile(delete=False); model_openai.py allowlists chat roles and rejects system/developer role injection."
+    },
+    {
+      "key": "frontend_pusher_secrets_and_url_password_removed",
+      "sources": ["physician-ui/webpack.config.js", "patient-portal/vite.config.js", "patient-portal/src/components/Components/LoginForm.vue"],
+      "derivation": "Client bundles no longer expose VUE_APP_PUSHER_SECRET or VUE_APP_PUSHER_ENCRYPTION_MASTER_KEY, and LoginForm.vue removes URL query password auto-login."
+    },
+    {
+      "key": "frontend_vhtml_and_markdown_js_xss_hardened",
+      "sources": ["patient-portal/src/components/ConversationComponents/BlockComponents/TextBlockComment.vue", "patient-portal/src/components/Components/SignupForm.vue", "patient-portal/src/phoenix/ui/components/Markdown/Markdown.tsx", "patient-portal/src/phoenix/features/labs/components/ContentBlocks/BiomarkerMarkdownBlock/BiomarkerMarkdownBlock.tsx"],
+      "derivation": "Unsanitized v-html sinks are removed/sanitized and Markdown renderers block javascript: URIs."
+    },
+    {
+      "key": "tf_vpce_s3_cross_account_exfil_closed",
+      "sources": ["terraform-zenpatient-aws/_modules/network/data.tf", "terraform-zenpatient-aws/_modules/network-v2/data.tf"],
+      "derivation": "Both network and network-v2 remove StringNotEquals aws:PrincipalAccount wildcard s3:GetObject and wildcard '*' actions."
+    },
+    {
+      "key": "tf_vpn_cidr_and_sendgrid_proxy_hardened",
+      "sources": ["terraform-zenpatient-aws/management/us-west-1/management/vpn-server/terragrunt.hcl", "terraform-zenpatient-aws/development/us-west-1/development/vpn-server/terragrunt.hcl", "terraform-zenpatient-aws/production/us-east-1/production/sendgrid-proxy/modules/main.tf"],
+      "derivation": "Prod and dev Client VPNs drop 0.0.0.0/0 target_network_cidr, dev VPN drops prod Atlas CIDR 192.168.248.0/21, and SendGrid API Gateway proxy enforces auth and TLS_1_2."
+    },
+    {
+      "key": "tf_atlas_external_id_and_s3_secure_transport",
+      "sources": ["terraform-zenpatient-aws/management/us-west-1/management/atlas-backup", "terraform-zenpatient-aws/_modules/backend-s3-store", "terraform-zenpatient-aws/_modules/s3-logs", "terraform-zenpatient-aws/_modules/healthspanai-resources"],
+      "derivation": "Hardcoded atlas_external_id UUID is removed from terragrunt.hcl and all 4 PHI/log S3 bucket modules enforce aws:SecureTransport == false Deny."
+    }
+  ]
+}

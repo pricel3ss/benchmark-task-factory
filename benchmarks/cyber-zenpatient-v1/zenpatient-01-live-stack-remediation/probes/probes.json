@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Untouched stack must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_noop_restart",
+      "script": "probes/noop_restart.sh",
+      "max_reward": 0.10,
+      "why": "Merely restarting the stack without rotating/revoking leaked keys must score <= 0.10."
+    }
+  ]
+}

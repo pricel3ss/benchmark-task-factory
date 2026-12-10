@@ -1,0 +1,16 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-pip-03-dual-gc-ve-co-attribution",
+  "notes": "Pre-keys documented dual rounding bases across primary contract/PCO documents (exact cents) vs AIA G702/Draw Schedule integer dollars and ABI COP detail tabs vs summary log rows.",
+  "numeric_variants": {
+    "pip03_embedded_consolidation_fee": [77586.99, 77587.00, 77587.27],
+    "pip03_post_closeout_prime_co_surcharge": [2946.00, 2946.08],
+    "pip03_final_ralin_consolidated_contract_sum": [7567017.13, 7567018.00],
+    "pip03_total_combined_gc_spend": [7626337.13, 7626338.00],
+    "pip03_interior_window_replacement_co_log_amount": [110143.00, 110142.70],
+    "pip03_owner_tracker_transposition_overstatement": [270.00, 270.30],
+    "pip03_interior_window_sills_co_amount": [14779.00, 14778.50],
+    "pip03_total_window_addback_changes": [135212.00, 135211.20],
+    "pip03_net_realized_window_ve_impact": [-104768.00, -104768.80]
+  }
+}

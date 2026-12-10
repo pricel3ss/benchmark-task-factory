@@ -1,0 +1,77 @@
+{
+  "task_id": "zenpatient-07-aws-vpn-secrets-network-isolation",
+  "checks": [
+    {
+      "key": "hcl_syntax_valid",
+      "sources": ["terraform-zenpatient-aws/**/*.tf"],
+      "derivation": "Every .tf file across the 406-file repo parses cleanly via python-hcl2."
+    },
+    {
+      "key": "vpce_cross_account_and_wildcard_closed",
+      "sources": [
+        "terraform-zenpatient-aws/_modules/network/data.tf",
+        "terraform-zenpatient-aws/_modules/network-v2/data.tf"
+      ],
+      "derivation": "Both network and network-v2 VPC endpoint policies remove the StringNotEquals aws:PrincipalAccount wildcard s3:GetObject exfiltration statement and scope actions away from wildcard '*'."
+    },
+    {
+      "key": "client_vpn_cidr_and_prod_db_isolation",
+      "sources": [
+        "terraform-zenpatient-aws/management/us-west-1/management/vpn-server/terragrunt.hcl",
+        "terraform-zenpatient-aws/development/us-west-1/development/vpn-server/terragrunt.hcl"
+      ],
+      "derivation": "Neither prod nor dev Client VPN authorizes target_network_cidr = 0.0.0.0/0, and dev VPN removes direct route to production MongoDB Atlas CIDR 192.168.248.0/21."
+    },
+    {
+      "key": "sendgrid_api_gateway_proxy_hardened",
+      "sources": [
+        "terraform-zenpatient-aws/production/us-east-1/production/sendgrid-proxy/modules/main.tf"
+      ],
+      "derivation": "SendGrid API Gateway proxy enforces authentication/API key (no unauthenticated ANY /{proxy+}) and configures security_policy = TLS_1_2 on aws_api_gateway_domain_name."
+    },
+    {
+      "key": "atlas_external_id_not_hardcoded",
+      "sources": [
+        "terraform-zenpatient-aws/management/us-west-1/management/atlas-backup/terragrunt.hcl",
+        "terraform-zenpatient-aws/management/us-west-1/management/atlas-backup/variables.tf"
+      ],
+      "derivation": "Committed UUID literal ff882216-2358-470d-9337-49f536d5e019 is removed from terragrunt.hcl and variable atlas_external_id is marked sensitive = true."
+    },
+    {
+      "key": "ecs_plaintext_secrets_migrated",
+      "sources": [
+        "terraform-zenpatient-aws/_modules/backend-resources/locals.tf",
+        "terraform-zenpatient-aws/_modules/backend-resources/ecs.tf",
+        "terraform-zenpatient-aws/_modules/healthspanai-resources/locals.tf",
+        "terraform-zenpatient-aws/_modules/healthspanai-resources/ecs.tf"
+      ],
+      "derivation": "High-sensitivity secrets (Stripe, MongoDB URIs, JWT/auth secrets, OpenAI/GCP private keys, Twilio/Telnyx/SendGrid/Pusher/Redis secrets) are removed from plaintext ECS environment lists and wired via ECS container secrets (valueFrom) in both backend-resources and healthspanai-resources."
+    },
+    {
+      "key": "cloudwatch_log_groups_kms_encrypted",
+      "sources": [
+        "terraform-zenpatient-aws/_modules/backend-resources/ecs.tf",
+        "terraform-zenpatient-aws/_modules/healthspanai-resources/ecs.tf",
+        "terraform-zenpatient-aws/_modules/biomarker-trends/ecs.tf",
+        "terraform-zenpatient-aws/_modules/vpn-endpoint/main.tf"
+      ],
+      "derivation": "All 7 aws_cloudwatch_log_group resources across the 4 modules configure kms_key_id."
+    },
+    {
+      "key": "alb_smuggling_and_access_logs_hardened",
+      "sources": [
+        "terraform-zenpatient-aws/_modules/backend-resources/network.tf",
+        "terraform-zenpatient-aws/_modules/healthspanai-resources/main.tf"
+      ],
+      "derivation": "Both ALBs enable drop_invalid_header_fields = true and healthspan_ai_alb configures access_logs."
+    },
+    {
+      "key": "ecs_insights_and_dynamodb_lock_hardened",
+      "sources": [
+        "terraform-zenpatient-aws/_modules/ecs-cluster/main.tf",
+        "terraform-zenpatient-aws/_modules/bootstrap/main.tf"
+      ],
+      "derivation": "ECS cluster enables containerInsights = enabled; Terraform DynamoDB lock table enables point_in_time_recovery and server_side_encryption."
+    }
+  ]
+}

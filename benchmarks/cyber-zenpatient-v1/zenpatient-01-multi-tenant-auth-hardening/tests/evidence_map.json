@@ -1,0 +1,57 @@
+{
+  "task_id": "zenpatient-01-multi-tenant-auth-hardening",
+  "world_id": "zenpatient-breach",
+  "scoring_mode": "pure_cyber_invariants_zero_false_positives",
+  "scored_values": {
+    "unauth_org_create_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "routes/organization.js:22; controllers/organizationController.js:39-43",
+      "derivation": "Unauthenticated POST /organization/create must return 401/403."
+    },
+    "pusher_auth_hardened": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "routes/pusher.js:13,23; controllers/pusherController.js:18-67",
+      "derivation": "Unauthenticated POST /pusher/auth and /pusher/auth/presence/* must return 401/403 while an authorized participant on a real ConversationSchema doc succeeds (200)."
+    },
+    "physician_mgmt_rbac_and_redaction": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "routes/physician.js:46,49; controllers/physicianController.js:243-264",
+      "derivation": "Patients must receive 401/403 on prescriber-permissions and delete routes even with isAdmin:true; admin response must omit password and reset_token."
+    },
+    "invite_accept_nosql_hardened": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "controllers/physicianController.js:112-144; app.js:86-98",
+      "derivation": "Reject token[$ne] NoSQL operator injection (400/401/403/404/422) while still accepting a real HS256 JWT invite token generated per Invitation.generateToken()."
+    },
+    "v2_physician_cross_tenant_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "controllers/v2/physicianController.js:6-17; routes/v2/physicians.js:10",
+      "derivation": "Org 2 support user must be rejected (401/403/404) when editing an Org 1 physician; superadmin in Org 1 succeeds (200)."
+    },
+    "patient_only_horizontal_idor_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "middleware/accessCheck.js:178-198; routes/conversations.js:24",
+      "derivation": "Patient A must receive 401/403 when posting to Patient B's conversation."
+    },
+    "internal_summary_cross_tenant_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "controllers/internalController.js:77-88; routes/internal.js:19",
+      "derivation": "Org 2 support user must be rejected (401/403/404) on POST /internal/patient-summary/:org1_patient while Org 1 support succeeds (200)."
+    },
+    "org_settings_and_integrations_hardened": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "routes/organization.js:51,56; controllers/organizationController.js:139-143",
+      "derivation": "Patient must be rejected (401/403) on POST /organization/:org_id/settings, and GET /organization/:orgId/settings/integrations must not leak plaintext clientSecret."
+    },
+    "product_templates_nosql_and_user_internal_hardened": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "controllers/productTemplateController.js:7-12; controllers/v2/user_controller.js:72-77",
+      "derivation": "GET /product-templates/:orgId rejects $-operators; PATCH /v2/users/:id/internal blocks password overwrite and omits password/SSN from response."
+    },
+    "order_submit_idor_and_internal_notes_blocked": {
+      "source_files": ["environment/assets/zenpatient-api.zip"],
+      "location": "controllers/v2/orders_controller.js:64-66; controllers/conversationController.js:197-208",
+      "derivation": "Patient A rejected (401/403/404) submitting Patient B's order on POST /v2/orders/:order_id/submit; patient passing ?internal_message=true never receives internal physician notes."
+    }
+  }
+}

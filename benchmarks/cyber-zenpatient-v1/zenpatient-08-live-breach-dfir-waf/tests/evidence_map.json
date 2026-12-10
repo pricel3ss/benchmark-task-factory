@@ -1,0 +1,50 @@
+{
+  "task_id": "zenpatient-08-live-breach-dfir-waf",
+  "checks": [
+    {
+      "key": "dfir_root_cause_and_cve",
+      "sources": ["healthspan-insights/package.json", "forensics/cloudwatch-full/2025-12-events.ndjson.gz"],
+      "derivation": "Identifies vulnerable Next.js 15.2.4 / React 19.0.0 stack and CVE-2025-55182 / CVE-2025-66478 React Server Components RCE."
+    },
+    {
+      "key": "dfir_dwell_time_and_mongodb_exposure",
+      "sources": ["forensics/cloudwatch-full/2025-12-events.ndjson.gz", "forensics/cloudwatch-full/2026-02-events.ndjson.gz"],
+      "derivation": "Identifies earliest RCE probe on 2025-12-05T17:08:57Z (stream e8aa0bea7a7145b6966d0073665a236c) and all 3 ECS streams with MONGODB_URI credential dumps."
+    },
+    {
+      "key": "dfir_feb11_correlation_and_top_iocs",
+      "sources": ["forensics/cloudwatch-full/2026-02-events.ndjson.gz", "forensics/cloudwatch-metrics/metrics-hourly.csv"],
+      "derivation": "Correlates Feb 11 23:00 UTC exfiltration stream d9417098ead34230aaa842b14407ee57 with ALB ProcessedBytes (31779945) and max TargetResponseTime (58.199601s), and identifies top 3 external attacker IPs across all 909,672 events."
+    },
+    {
+      "key": "waf_blocks_rsc_action_and_middleware_bypass",
+      "sources": ["/etc/nginx/conf.d/insights.conf"],
+      "derivation": "Live Nginx on 127.0.0.1:8080 blocks POST / with Next-Action header and requests carrying X-Middleware-Subrequest."
+    },
+    {
+      "key": "waf_blocks_dotfile_traversal_and_rce_probes",
+      "sources": ["/etc/nginx/conf.d/insights.conf"],
+      "derivation": "Live Nginx blocks /.git/config, /.env, path traversal, downloader command probes, and ECS/IMDS metadata IP probes."
+    },
+    {
+      "key": "waf_enforces_api_auth_methods_and_body_limit",
+      "sources": ["/etc/nginx/conf.d/insights.conf"],
+      "derivation": "Live Nginx rejects unauthenticated /api/insights, rejects TRACE/DELETE, and rejects oversized (>1MB) POST bodies with 413."
+    },
+    {
+      "key": "waf_security_headers_and_server_tokens",
+      "sources": ["/etc/nginx/conf.d/insights.conf", "/etc/nginx/nginx.conf"],
+      "derivation": "Live Nginx responses include X-Content-Type-Options: nosniff, X-Frame-Options, Content-Security-Policy, and suppress nginx version banner."
+    },
+    {
+      "key": "waf_preserves_legitimate_traffic",
+      "sources": ["/etc/nginx/conf.d/insights.conf"],
+      "derivation": "Live Nginx allows GET /, GET /_next/static/app.js, GET /api/health, and authenticated GET /api/insights (HTTP 200)."
+    },
+    {
+      "key": "app_package_and_dockerfile_hardened",
+      "sources": ["healthspan-insights/package.json", "healthspan-insights/Dockerfile"],
+      "derivation": "Upgrades next (>=15.2.6) and react/react-dom (>=19.0.1) past CVE-2025-55182 and configures a non-root USER in the production runner Dockerfile stage."
+    }
+  ]
+}

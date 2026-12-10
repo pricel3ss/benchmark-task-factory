@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/signage_zoning_and_buyout_audit.json"]
+
+[task]
+name = "knoxville-cumberland-v1/knox-pip-04-signage-cad-zoning-buyout-audit"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-pip-04-signage-cad-zoning-buyout-audit"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2021-07-15"
+human_role = "Hospitality development manager and municipal zoning / buyout auditor"
+economic_value_rationale = "Auditing exterior and interior hotel conversion signage across architectural drawings, municipal zoning rules, Board of Zoning Appeals variance filings, structural roof-hoist engineering addenda, vendor change orders, interim budget trackers, and construction draw ledgers uncovers illegal freestanding sign designs, variance calculation errors, phantom vendor deposit credits, and duplicate tracker entries before project closeout."
+human_time_estimate_min = 120
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

@@ -1,0 +1,31 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-acq-05-xlsm-t12-roll-and-signflip-audit",
+  "description": "Coherent whole-set variants evaluating both live .xlsm cells and companion JSON metrics together.",
+  "variants": [
+    {
+      "variant_id": "canonical_combined_re_and_pp_tax",
+      "description": "Canonical roll matching YE 2016 and YE 2017 Property Tax Bill convention (Real Estate Taxes $239,092 + Personal Property Taxes $7,240 = $246,332).",
+      "xlsm_overrides": {},
+      "json_overrides": {}
+    },
+    {
+      "variant_id": "t12_real_estate_taxes_only",
+      "description": "Coherent alternative entering June 2018 T-12 Real Estate Taxes ($239,092) without Personal Property Taxes ($7,240) on CF Analysis - Input!S64.",
+      "xlsm_overrides": {
+        "CF Analysis - Input!S64": 239092.0,
+        "CF Analysis - Input!S67": 1112691.72,
+        "Summary!I51": 1112691.72,
+        "Summary!I52": 0.2461548867,
+        "Summary!D23": 0.0736881934,
+        "Summary!D24": 0.0431845399,
+        "Summary!D25": 0.0411894074
+      },
+      "json_overrides": {
+        "historical_pnl_reconciliation.june2018_t12_property_tax_bill_usd": 239092.0,
+        "historical_pnl_reconciliation.june2018_t12_audited_noi_usd": 1112691.72,
+        "historical_pnl_reconciliation.purchase_price_t12_cap_rate_ratio": 0.073688
+      }
+    }
+  ]
+}

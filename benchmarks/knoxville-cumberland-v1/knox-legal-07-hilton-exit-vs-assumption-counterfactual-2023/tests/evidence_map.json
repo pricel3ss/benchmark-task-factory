@@ -1,0 +1,103 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-legal-07-hilton-exit-vs-assumption-counterfactual-2023",
+  "world_id": "knoxville-cumberland-house",
+  "unscored_values": {
+    "marriott_note_face_principal_usd": {
+      "value": 950000.0,
+      "reason": "Owned and scored in knox-legal-02-rebrand-underwriting-revision-2019; only $0.00 property-lien payoff at sale is scored here."
+    },
+    "second_amendment_total_loan_commitment_usd": {
+      "value": 21332443.0,
+      "reason": "Owned and scored in knox-legal-03-syndicated-debt-state-machine-2023; kept unscored here for strict key disjointness."
+    }
+  },
+  "scored_values": {
+    "leg07_fy2021_fy2022_rooms_revenue_and_broker_36m_heuristic": {
+      "value": {
+        "fy2021_gross_rooms_revenue_usd": 3138598.00,
+        "fy2022_gross_rooms_revenue_usd": 5096688.00,
+        "trailing_24m_gross_rooms_revenue_usd": 8235286.00,
+        "broker_36m_t12_ramped_combined_ld_usd": 1223205.12,
+        "broker_36m_t12_unramped_combined_ld_usd": 1376105.76,
+        "broker_36m_t12_ramp_spread_usd": 152900.64
+      },
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx",
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/Disposition_Advisory/Competing_LOIs_and_Servicer_Statement_2023_01_13.xlsx"
+      ],
+      "location": "2021.xlsx Row 13 B13:M13 ($3,138,598.00), 2022.xlsx Row 13 B13:M13 ($5,096,688.00), Hilton FA Addendum pages 35-36 (4% Program Fee + 3%/4%/5% Royalty ramp), and Broker_Draft_Assumptions BRK-1",
+      "derivation": "36 * ($5,096,688.00 * 0.08 / 12) = $1,223,205.12; 36 * ($5,096,688.00 * 0.09 / 12) = $1,376,105.76; spread = +$152,900.64."
+    },
+    "leg07_contractual_hilton_section_13_4_1_4_liquidated_damages": {
+      "value": {
+        "contractual_hilton_ld_multiplier_months": 60,
+        "contractual_unramped_royalty_rate_pct": 5.0,
+        "contractual_avg_monthly_royalty_base_usd": 17156.85,
+        "contractual_hilton_termination_ld_usd": 1029410.75,
+        "broker_unramped_vs_contractual_ld_variance_usd": 346695.01
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/QA/Knoxville Tapestry - Ra-Lin Cert. of Sub Comp. - Comm._120309 executed.pdf",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Hilton FA §1.0 page 6 ('Hotel's Average Monthly Royalty Fees': 24-month average excluding percentage fee discounts/ramps), §13.4.1.4 page 26 (60 x Average Monthly Royalty Fees after 2nd anniversary), Addendum page 36 (5.0% full Royalty), and AIA G704 page 1 (11/6/2020 substantial completion)",
+      "derivation": "24-month GRR ($3,138,598 + $5,096,688 = $8,235,286) * 5.0% / 24 = $17,156.845833/mo; 60 * $17,156.845833 = $1,029,410.75; $1,376,105.76 - $1,029,410.75 = $346,695.01 overstatement."
+    },
+    "leg07_restricted_area_cliff_and_transfer_fees": {
+      "value": {
+        "restricted_area_radius_miles": 1.0,
+        "restricted_area_applies_solely_to_tapestry_brand": true,
+        "restricted_area_expiration_date": "2023-02-05",
+        "restricted_area_remaining_days_from_t0": 21,
+        "transferee_change_of_ownership_application_fee_usd": 125000.00,
+        "seller_paid_hilton_pip_preparation_fee_usd": 7500.00
+      },
+      "source_files": [
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/Franchise/Hilton/FDD/FP - Knoxville, TN - Tapestry FDD (2018 07 11).pdf"
+      ],
+      "location": "Hilton FA §12.2.2 page 23 & Addendum Restricted Area Provision page 36 (1-mile Tapestry-only radius expiring February 5, 2023) and 2018 Tapestry FDD Item 5 page 15 ($125,000 Change of Ownership Application Fee, $7,500 PIP Fee)",
+      "derivation": "2023-02-05 minus 2023-01-15 = 21 remaining calendar days; FDD Item 5 specifies $125,000 Change of Ownership Application Fee and $7,500 PIP Fee."
+    },
+    "leg07_senior_loan_prepayment_mod4_collateral_and_marriott_lien": {
+      "value": {
+        "mod4_effective_date": "2023-01-09",
+        "mod4_released_non_nfip_personal_property_ffe": true,
+        "cadence_prepayment_makewhole_pct": 0.0,
+        "cadence_prepayment_makewhole_fee_usd": 0.0,
+        "senior_loan_accrued_interest_usd": 14046.15,
+        "senior_loan_total_payoff_at_closing_usd": 20241246.15,
+        "marriott_note_property_lien_payoff_required_at_sale_usd": 0.0
+      },
+      "source_files": [
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+        "environment/dataroom/Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+        "environment/dataroom/Disposition_Advisory/Competing_LOIs_and_Servicer_Statement_2023_01_13.xlsx"
+      ],
+      "location": "Loan Agreement §3.5 (3%/2%/1% thru Aug 31, 2021 + bona-fide 3rd-party sale waiver), Mod #4 page 1 & §2(b) (Jan 9, 2023 release of non-NFIP personal property), Executed Marriott Note pages 1-3, and Cadence_Servicer_Statement ($20,226,450 UPB as of 2023-01-10 + $750 admin fee)",
+      "derivation": "5 days accrued 5.00% Actual/360 interest on $20,226,450.00 = $14,046.15; total senior payoff = $20,226,450.00 + $14,046.15 + $750.00 + $0.00 = $20,241,246.15; unsecured Marriott Note requires $0.00 property-lien payoff."
+    },
+    "leg07_competing_bids_net_proceeds_and_optimal_decision": {
+      "value": {
+        "offer_a_net_seller_equity_proceeds_usd": 10889593.10,
+        "offer_b_net_seller_equity_proceeds_usd": 10729503.85,
+        "offer_a_minus_offer_b_net_proceeds_spread_usd": 160089.25,
+        "recommended_bid": "OFFER_A_UNENCUMBERED"
+      },
+      "source_files": [
+        "environment/dataroom/Disposition_Advisory/Competing_LOIs_and_Servicer_Statement_2023_01_13.xlsx",
+        "environment/dataroom/Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "environment/dataroom/Franchise/Hilton/FDD/FP - Knoxville, TN - Tapestry FDD (2018 07 11).pdf",
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "Competing_Buyer_LOIs Rows 2-3 ($32,650,000 Offer A vs $31,450,000 Offer B; 1.50% brokerage/closing costs), Hilton FA §13.4.1.4 ($1,029,410.75), FDD Item 5 ($7,500 PIP fee), and Cadence_Servicer_Statement ($20,241,246.15 payoff)",
+      "derivation": "Offer A net = $32,650,000 * 0.985 - $1,029,410.75 - $20,241,246.15 = $10,889,593.10; Offer B net = $31,450,000 * 0.985 - $7,500.00 - $20,241,246.15 = $10,729,503.85; spread = +$160,089.25 -> OFFER_A_UNENCUMBERED."
+    }
+  }
+}

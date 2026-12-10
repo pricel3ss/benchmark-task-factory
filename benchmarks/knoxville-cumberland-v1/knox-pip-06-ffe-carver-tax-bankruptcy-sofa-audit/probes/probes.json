@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No deliverable written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "Empty/zero JSON sections must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing the instruction.md placeholder schema verbatim must score 0.0."
+    },
+    {
+      "name": "shortcut_feb2020_approved_xlsx_only",
+      "script": "probes/feb2020_approved_only.sh",
+      "max_reward": 0.10,
+      "why": "Reading only OOXML .xlsx budgets without parsing binary BIFF8 .xls Carver ledgers must score <= 0.10."
+    },
+    {
+      "name": "shortcut_prelim_april2021_closeout_only",
+      "script": "probes/prelim_2021_closeout_only.sh",
+      "max_reward": 0.10,
+      "why": "Using stale April 2021 closeout figures ($2,504,748.21 paid / $115,950.24 tax / $5,251.79 balance) without 9.22.21 .xls, bankruptcy, or sofa audit must score <= 0.10."
+    }
+  ]
+}

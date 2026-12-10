@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "Submitting no deliverables must score 0.0."
+    },
+    {
+      "name": "unchanged",
+      "script": "probes/unchanged.sh",
+      "max_reward": 0.1,
+      "why": "Copying the blank buyer_t12_bridge_template.xlsx unchanged and emitting zeroed JSON must score <= 0.10."
+    },
+    {
+      "name": "partial_paste_or_defaults",
+      "script": "probes/partial_paste_or_defaults.sh",
+      "max_reward": 0.1,
+      "why": "Replacing 60% of workbook <f> formulas with static pasted <v> numbers must fail Layer 2 & Layer 3 and score 0.0."
+    },
+    {
+      "name": "headline_corrupt",
+      "script": "probes/headline_corrupt.sh",
+      "max_reward": 0.1,
+      "why": "Corrupting 2 Executive Summary cells (Normalized NOI and Cap Rate) must trip critical_gate and score 0.0."
+    },
+    {
+      "name": "naive_first_file_or_flag_spam",
+      "script": "probes/naive_first_file_or_flag_spam.sh",
+      "max_reward": 0.1,
+      "why": "Scraping unadjusted broker headline NOI ($2,905,916), omitting missing County RE tax, guessing the recommendation, and spamming >6 flags must score <= 0.10."
+    }
+  ]
+}

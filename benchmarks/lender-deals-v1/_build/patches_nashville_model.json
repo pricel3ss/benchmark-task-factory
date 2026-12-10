@@ -1,0 +1,51 @@
+[
+  {
+    "sheet": "Project Costs",
+    "cell": "J16",
+    "find": "H16*J11",
+    "replace": "N(H16)*J11",
+    "reason": "H16 holds text ('Construction Contingency'). The sheet has Lotus 'transition formula evaluation' (transitionEvaluation=1) switched on, so Excel treats text in arithmetic as 0 whereas LibreOffice returns #VALUE!. N() gives 0 for text in every engine and leaves numbers unchanged."
+  },
+  {
+    "sheet": "PGC Sensivity CF",
+    "cell": "D7",
+    "find": "EOMONTH(AT19,0)",
+    "replace": "EOMONTH(IF(ISNUMBER(AT19),AT19,DATE(VALUE(MID(AT19,FIND(\"/\",AT19)+1,4)),VALUE(LEFT(AT19,FIND(\"/\",AT19)-1)),1)),0)",
+    "reason": "AT19 evaluates to an 'M/YYYY' or 'MM/YYYY' text string (e.g. '12/2027'). Excel's EOMONTH coerces 'MM/YYYY' strings to the first of that month, whereas LibreOffice returns #VALUE!. Parsing year and month into DATE(y,m,1) works identically across engines and locales while still accepting numeric date serials."
+  },
+  {
+    "sheet": "PGC Sensivity CF",
+    "cell": "BS19",
+    "find": "EOMONTH(AT19,0)",
+    "replace": "EOMONTH(IF(ISNUMBER(AT19),AT19,DATE(VALUE(MID(AT19,FIND(\"/\",AT19)+1,4)),VALUE(LEFT(AT19,FIND(\"/\",AT19)-1)),1)),0)",
+    "reason": "Same 'MM/YYYY' string argument AT19 ('12/2027') passed to EOMONTH as in PGC Sensivity CF!D7."
+  },
+  {
+    "sheet": "One Pager - Pg 1",
+    "cell": "C2",
+    "find": "\"Anticipated Close Date: \"&TEXT(Pricing!C18,\"mmmmmmmmm d, yyyy\")",
+    "replace": "\"Anticipated Close Date: \"&TEXT(Pricing!C18,\"mmmm d, yyyy\")",
+    "reason": "Excel treats 9 consecutive 'm' format tokens ('mmmmmmmmm') as full month name ('December'), whereas LibreOffice splits them into narrow month ('mmmmm' -> 'D') + full month ('mmmm' -> 'December') -> 'DDecember'. Standard 'mmmm d, yyyy' renders identically in both engines."
+  },
+  {
+    "sheet": "ICM Visuals",
+    "cell": "ID445",
+    "find": "IF(Pricing!I6=\"Fixed\",Pricing!I7&\" Fixed\",Pricing!I6&\" + \"&TEXT(Pricing!I7,\"0.00%\")&\" (\"&TEXT(Pricing!I8,\"0.00%\"&\" Floor\")&\")\")",
+    "replace": "IF(Pricing!I6=\"Fixed\",Pricing!I7&\" Fixed\",Pricing!I6&\" + \"&TEXT(Pricing!I7,\"0.00%\")&\" (\"&TEXT(Pricing!I8,\"0.00%\")&\" Floor)\")",
+    "reason": "Original formula concatenated ' Floor' inside TEXT()'s format string ('0.00% Floor'), causing #VALUE! in LibreOffice due to unquoted format characters. Appending ' Floor' outside TEXT() produces identical text in both engines."
+  },
+  {
+    "sheet": "ICM Visuals",
+    "cell": "HZ447",
+    "find": "IF(Pricing!C9=\"Fixed\",Pricing!C10&\" Fixed\",Pricing!C9&\" + \"&TEXT(Pricing!C10,\"0.00%\")&\" (\"&TEXT(Pricing!C11,\"0.00%\"&\" Floor\")&\")\")",
+    "replace": "IF(Pricing!C9=\"Fixed\",Pricing!C10&\" Fixed\",Pricing!C9&\" + \"&TEXT(Pricing!C10,\"0.00%\")&\" (\"&TEXT(Pricing!C11,\"0.00%\")&\" Floor)\")",
+    "reason": "Same unquoted ' Floor' suffix inside TEXT() format string as ICM Visuals!ID445."
+  },
+  {
+    "sheet": "ICM Visuals",
+    "cell": "HN394",
+    "find": "IFERROR(\"Income Approach:  \u201cAs-Is\u201d Value (\"&TEXT('Appraisal CF'!AB11,\"MM/DD/YYYY\")&\") - \"&TEXT('Appraisal CF'!Z11,\"$0,000\")&\" (\"&TEXT('Appraisal CF'!AA11,\"$0,000\")&\" per room) based on \"&HS386&\" rooms, \u201cAs-Stabilized\u201d Value  (\"&TEXT('Appraisal CF'!AB13,\"MM/DD/YYYY\")&\") - \"&TEXT('Appraisal CF'!Z13,\"$0,000\")&\" (\"&TEXT('Appraisal CF'!AA13,\"$0,000\")&\" per room) based on \"&HS386&\" rooms implies a stabilized occupancy of \"&TEXT('Appraisal CF'!$L$14,\"0.00%\")&\", ADR of \"&TEXT('Appraisal CF'!$L$16,\"$#,##0.00\")&\" and RevPAR of \"&TEXT('Appraisal CF'!$L$18,\"$#,##0.00\")&\".\",\"**Input appraisal numbers on Appraisal CF tab**\")",
+    "replace": "IFERROR(\"Income Approach:  \u201cAs-Is\u201d Value (\"&IF('Appraisal CF'!AB11=0,\"01/00/1900\",TEXT('Appraisal CF'!AB11,\"MM/DD/YYYY\"))&\") - \"&TEXT('Appraisal CF'!Z11,\"$0,000\")&\" (\"&TEXT('Appraisal CF'!AA11,\"$0,000\")&\" per room) based on \"&HS386&\" rooms, \u201cAs-Stabilized\u201d Value  (\"&IF('Appraisal CF'!AB13=0,\"01/00/1900\",TEXT('Appraisal CF'!AB13,\"MM/DD/YYYY\"))&\") - \"&TEXT('Appraisal CF'!Z13,\"$0,000\")&\" (\"&TEXT('Appraisal CF'!AA13,\"$0,000\")&\" per room) based on \"&HS386&\" rooms implies a stabilized occupancy of \"&TEXT('Appraisal CF'!$L$14,\"0.00%\")&\", ADR of \"&TEXT('Appraisal CF'!$L$16,\"$#,##0.00\")&\" and RevPAR of \"&TEXT('Appraisal CF'!$L$18,\"$#,##0.00\")&\".\",\"**Input appraisal numbers on Appraisal CF tab**\")",
+    "reason": "When 'Appraisal CF'!AB11 or AB13 is blank (0), Excel formats date serial 0 as '01/00/1900' while LibreOffice formats NullDate 0 as '12/30/1899'. Guarding serial 0 matches Excel when blank and formats any populated appraisal date identically via TEXT(...,'MM/DD/YYYY')."
+  }
+]

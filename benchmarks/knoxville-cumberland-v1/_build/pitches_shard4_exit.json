@@ -1,0 +1,741 @@
+{
+  "schema": "knoxville_shard_pitches_v1",
+  "world_id": "knoxville-cumberland-house",
+  "shard_id": "shard4_exit",
+  "author": "excavator-exit",
+  "era_scope": "Era 5: 2022–2025 Operations, 2024 DST .xlsm Syndication Models, 180-File Buyer DD, Oct 2, 2025 Sale Closing & Full-Cycle 2018–2025 Waterfall + Cross-Era Synthesis",
+  "pii_and_hygiene_alerts": {
+    "critical_new_blocklist_additions_for_stage_guard": [
+      {
+        "archive_path": "Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01).xlsx",
+        "severity": "CRITICAL_PII_AND_WRONG_DEAL_TEMPLATE",
+        "reason": "v1 is an unsanitized wrong-property template cloned from DoubleTree Biloxi (PHG Biloxi) and Element Round Rock whose 'Capital' and 'PHG Biloxi' tabs contain named individual LP investors and personal IRA account titles (e.g., individual names + 'IRA'). MUST BLOCK v1 and stage ONLY 'Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx', which is 100% PHVIF II Knoxville, LLC and contains zero individual investor names."
+      },
+      {
+        "archive_path": "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/10. Insurance/Starr Loss Run as of 9-16-25 - Cumberland.xlsx",
+        "severity": "CRITICAL_HR_WC_MEDICAL_PII",
+        "reason": "Contains named employee Workers' Compensation ('WC Clm Type' = MO/IN) medical injury claims (Carpal Tunnel Syndrome, Sprain or Tear, Laceration, Pd Med amounts) and named GL claimants (including a Death claim). MUST BLOCK from all environments."
+      },
+      {
+        "archive_path": "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/10. Insurance/Starr Loss Run as of 9-16-25.xlsx",
+        "severity": "CRITICAL_HR_WC_MEDICAL_PII",
+        "reason": "As-of 07-22-2025 version of the same Starr Workers' Comp / GL loss run containing named employee medical injury claims and named GL claimants. MUST BLOCK from all environments."
+      },
+      {
+        "archive_path": "Asset Sale/08. Closing/Tapestry Cumberland House - Signature Packet (Kevin M. Cadin).pdf",
+        "severity": "CONSERVATIVE_BLOCK",
+        "reason": "Closing signature packet skipped/blocked per mega-prompt PII/signature-packet firewall rule; all authoritative closing numbers live in Fully Executed Closing Statement 251123.pdf and PHVIF II Knoxville, LLC - Written Consent (sale).docx."
+      }
+    ],
+    "already_covered_in_knoxville_pii_blocklist": [
+      "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/08. Employee Info/Blind Census_Cumberland House.xls",
+      "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/W9 Ecolab USA Inc 2022.pdf",
+      "Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC - EIN (2018 06 18).PDF",
+      "Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC - W9 (2018 06 22).pdf"
+    ],
+    "zip_timestamp_anomalies": [
+      {
+        "archive_path": "Asset Sale/08. Closing/PHVIF Knoxville - Payoff Quote eff. 10.02.2025.pdf",
+        "zip_mtime": "2026-08-28",
+        "true_document_date": "2025-09-29",
+        "note": "Cadence Bank payoff quote letter is explicitly dated 'September 29, 2025' and effective '10/2/2025', but carries a future zip mtime (2026-08-28). Builders must set an explicit document_date_override='2025-09-29' in manifest.json and normalize mtime when staging for T0 >= 2025-09-29."
+      },
+      {
+        "archive_path": "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/Notice of Transfer 2022-6-7 (1).pdf",
+        "zip_mtime": "2025-11-24",
+        "true_document_date": "2022-06-07",
+        "note": "June 7, 2022 notice with post-closing zip mtime 2025-11-24; either apply document_date_override='2022-06-07' or omit."
+      },
+      {
+        "archive_path": "Asset Sale/08. Closing/Fully Executed Closing Statement 251123.pdf",
+        "zip_mtime": "2025-11-06",
+        "true_document_date": "2025-10-02",
+        "note": "'251123' is Tennessee Valley Title Insurance Co. File Number 251123, NOT November 23, 2025! Printed and settled 10/2/2025 01:31 PM, though saved into zip on 2025-11-06. For T0=2025-10-23 post-closing tasks, set document_date_override='2025-10-02'; NEVER stage in pre-closing T0 <= 2025-10-01 tasks."
+      }
+    ],
+    "tooling_xml_namespace_note": "Three 2025 financial workbooks ('Cumberland House Knoxville July 2025 T12.xlsx', 'Cumberland House Knoxville May 2025 Act-Fcst.xlsx', 'Cumberland House Knoxville May 2025 T12.xlsx') serialize <x:workbook xmlns:x='...'> with prefixed namespace tags and UTF-8 BOM in xl/workbook.xml, causing _shared/xl/xl.py Book.sheets to return []. Verifiers/oracles reading those three files should parse via openpyxl or xml.etree.ElementTree namespace-agnostic tag matching (or patch xl.py regex to allow <(?:\\w+:)?sheet\\b>)."
+  },
+  "disjointness_matrix": {
+    "policy": "All 7 step pitches (S4-P1 through S4-P7) have strictly mutually disjoint scored answer keys (zero shared output metrics or overlapping intermediate scored values). S4-P8 is explicitly tagged task_role='long_horizon_synthesis' per TASK_DESIGN_BRIEF.md §9.",
+    "step_key_domains": {
+      "S4-P1": "2024 DST .xlsm Syndication Model cells & investor return gates (Total DST Equity $42,838,931.01, Upfront Load $4,133,956.84, Ameris Carry $315,201.95, 2027 FRCM Yr-3 Occ 68.38% & $2.86M reserve, DST Investor IRR 6.6803% / 1.6624x EM, 3% Subordinate Disposition Fee PASS check, Early Sale/Summary #REF! repair).",
+      "S4-P2": "Operating P&L, STR & Tax-Accrual Underwriting Normalization as of Aug 2025 (Nov/Dec 2024 -$50,509 & -$101,107 negative tax accrual reversal overstatement +$106,488.81/+$107,953.53, STR 70.85% vs P&L 71.2% OOO room denominator gap & 94.45 RGI, Dec 2024 USALI Other Operated Expense reclassification, Normalized Buyer T12 NOI & entry cap rate).",
+      "S4-P3": "Buyer Inspection Period Legal-Operational-PIP Exposure Audit as of Sept 28, 2025 (PSA §4(e)/§13(a) mandatory >60-day notice contract assumptions [GuestTek, MOOD Media, Tritex, UT/UT Athletics], 3 State Elevator Permits expiring 09/30/2025 & Health Permit renewal verification, Hilton Exit PIP-010378 6-item scope minus $8,780.11 pre-cured luggage racks in Capex ledger = 5 remaining uncured Buyer items).",
+      "S4-P4": "Pre-Closing Contractual Settlement & Per-Diem Payoff Construct at T0=2025-10-01 WITHOUT Closing Statement staged (IRC §1060 $35.143M RE / $1.857M FFE split, TN $0.37/$100 Recordation Tax $130,029.10, Day-17 early-close $370k-only EM deposit, Authoritative 0.85% HWE fee $314,500 vs 0.75% internal memo error, 274/365 2024 tax proration -$190,311.25 using 1% discounted City bill, Cadence 6.50% Actual/360 per diem $3,439.38 & Oct 3 wire payoff $19,127,986.68 & 0% make-whole fee).",
+      "S4-P5": "Post-Closing Trial Balance ('PS BS') NWC Double-Count, Imbalance & 60-Day Utility True-Up Audit at T0=2025-10-23 WITH Closing Statement & Final Sales Analysis staged (File #251123 vs 10/02/2025 actual close date, $45,143.00 'PS BS' trial-balance out-of-balance, item-by-item NWC double-counting between H12:H13 and H18 [House Bank, Guest Ledger, <60d City Ledger, F&B Inventory, Prepaids, -$175,085 Accrued Property Taxes, -$10,931 Advance Deposits], PSA §7(d)(ii) $25k survival cap vs $350k Fund holdback, unaccrued KUB $23,889 + 16d/14d stub & WM $1,327.07 Dec 1 true-up, Restated Net Distributable Cash).",
+      "S4-P6": "Aug 12, 2025 Pre-Emptive LOI vs. DST Re-Syndication vs. Hold-to-2027 IC Fiduciary Decision (4-round LOI concession quantification $35.0M->$38.0M->$36.5M->$37.0M, Fund II LP net proceeds differential -$2,835,500 in DST vs $37.0M sale, Peachtree Sponsor/Affiliate 10-yr gross fee capture $6,303,018.48 fiduciary conflict analysis, companion-gated ACCEPT_37M_SALE decision).",
+      "S4-P7": "Full-Cycle 2018–2025 Capital Ledger Reconciliation, $611,629 Intercompany Fund Advance Audit & 3-Feeder GP/LP Waterfall (SPV single-member 0%-promote governance proof, 27-entry granular Capital ledger + $945,274.95 Apr 2020 PIP draw netting to $648,762.09 & 3x$48,600=$145,800 calls -> -$12,574,331.21 contributions / +$21,924,063.03 distributions / 10.0065% XIRR / 1.7436x EM, -$611,629 'Due to Fund' sensitivity, 63%/1%/36% GP & 99%/1% LP split + posed 8% European pref / 80-20 promote waterfall: $7,036,085.78 pref, $462,729.21 GP promote).",
+      "S4-P8": "Cross-Era Flagship Synthesis (task_role='long_horizon_synthesis'): 2018–2025 Cradle-to-Grave Acquisition-to-Exit Basis Bridge ($15.10M purchase + $976.9k CMBS defeasance + $950k Marriott termination note + Tapestry PIP/COVID mods #1-#5 -> $37.0M exit) & Underwritten vs. Realized Return Attribution Post-Mortem."
+    }
+  },
+  "pitches": [
+    {
+      "pitch_id": "S4-P1",
+      "slug": "knox-exit-01-dst-syndication-rollforward",
+      "title": "2024 All-Equity DST Syndication Model Roll-Forward, Ameris Bridge Carry & Subordinate Disposition-Fee Gate",
+      "task_role": "step",
+      "era": "Era 5A (September 2024 DST Syndication Underwriting)",
+      "t0_date": "2024-09-18",
+      "topology": "(1) Real revision (2024-05-22 .xlsm -> 2024-09-16 .xlsm assumptions + circular carry repair) + Companion-gated syndication decision",
+      "persona": "Peachtree Securitizations / DST Structuring VP preparing the September 2024 private placement pricing model for Tapestry Collection Cumberland House Knoxville",
+      "estimated_professional_hours": 3.5,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Rolling a 20-tab macro-enabled hospitality DST syndication workbook (.xlsm) with circular bridge-loan carry, sculpted Master Tenant / Asset Management Fee yields, mid-hold renovation room-displacement curves, and subordinate disposition-fee return-of-capital tests cannot be done by a formula or template macro.",
+        "distributed_imperfect_context_judgment": "The analyst must reconcile August/September 2024 STR & T12 performance, replace flat carry with the 8-month Ameris Bank 90%/10% split bridge-carry schedule, model 2027 Year-3 7-year FRCM soft-goods displacement (65 rooms offline for 2 months), and diagnose real #REF!/#VALUE! formula defects on Summary, DST, Early Sale, and BS tabs.",
+        "economic_or_safety_stakes": "Mispricing upfront DST load ($4.13M), bridge carry ($315.2k), or Year-3 renovation reserves ($2.86M) either violates broker-dealer 1031 load caps, breaches Year-1 6.00% distribution guidance, or causes Peachtree to forfeit its $1.32M subordinate 3% disposition fee at exit."
+      },
+      "staged_environment_files": [
+        "Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 05 22).xlsm (patched via make_working_copy_knoxville.py as working_model.xlsm)",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/Financials/Cumberland House Knoxville 2021.xlsx",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/Financials/Cumberland House Knoxville 2022.xlsx",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/Financials/Cumberland House Knoxville 2023.xlsx",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/STR/TYSCH-20231200-USD-E.xlsx",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/STR/TYSCH-20240700-USD-E-live.xlsx",
+        "Asset Sale/02. Due Diligence/00. Archive/Cumberland House Knoxville DD Info/STR/TYSCH-20240800-USD-E-live.xlsx",
+        "Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 09 16).xlsm (HELD OUT AS GROUND-TRUTH TARGET)",
+        "All files dated > 2024-09-18 (Sep/Nov 2024 T12s, 2024 full-year P&L, 2025 HWE listing/LOI/PSA/Closing/Final Sales Analysis)",
+        "Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01).xlsx (BLOCKED: v1 Biloxi LP PII)"
+      ],
+      "deliverables": [
+        "output/TAP_Knoxville_DST_Model_2024_09.xlsm",
+        "output/dst_syndication_memo.json"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "purchase_price_to_fund_ii_usd": 33850000.0,
+        "additional_trust_reserves_usd": 2175000.0,
+        "ongoing_trust_reserves_usd": 275000.0,
+        "acquisition_fee_pct": 0.0285,
+        "acquisition_fee_usd": 964725.0,
+        "ameris_bridge_carry_cost_usd": 315201.95,
+        "upfront_dst_load_pct": 0.0965,
+        "upfront_dst_load_usd": 4133956.84,
+        "total_dst_investor_equity_raised_usd": 42838931.01,
+        "dst_basis_per_key_130_keys_usd": 329530.24,
+        "year3_2027_soft_goods_capex_budget_usd": 2860000.0,
+        "year3_renovation_displaced_occupancy_pct": 0.6838,
+        "year1_investor_distribution_usd": 2570705.61,
+        "year1_cash_on_cash_yield_pct": 0.060009,
+        "year10_adjusted_noi_usd": 3730809.29,
+        "year10_terminal_gross_value_8_50_cap_usd": 43891873.99,
+        "year10_reserve_cashout_to_investors_usd": 2660092.59,
+        "dst_investor_10yr_net_irr_pct": 0.066803,
+        "dst_investor_10yr_equity_multiple_x": 1.6624,
+        "net_return_of_capital_excess_usd": 1518441.87,
+        "subordinate_3pct_disposition_fee_usd": 1316756.22,
+        "disposition_fee_hurdle_status": "PASS",
+        "cadence_prepayment_makewhole_flag_pre_sep_2025_pct": 0.01
+      },
+      "cognitive_traps": [
+        "Circular Carry Loop Trap: Total DST Equity Raised (Assumptions!D23) includes Ameris Bridge Carry (Assumptions!D9 = 'Ameris Carry'!D29), which itself depends on Total Equity Raised across the 8-month syndication ramp (90% Ameris @ 8.25% + 10% Peachtree @ 10.0%). Failing to enable iterative convergence or hardcoding pre-iteration carry misses $42,838,931.01 by >$300k.",
+        "Year-3 Renovation Displacement Trap: 2027 7-year FRCM soft-goods refresh ($22,000/key = $2,860,000 funded from the $2.45M initial reserve + 4% ongoing FF&E) takes 65 rooms offline for 2 months, dropping Year-3 occupancy from 74.50% to 68.38% and forcing AMF & Master Tenant splits down to 0.40% each to protect the 6.07% investor yield.",
+        "Affiliate Transfer Prepayment Penalty Trap: Cadence Bank's 5th Amendment §2(e) (dated July 27, 2023) imposes a 1.0% Prepayment Make-whole Fee through August 31, 2025 unless sold to a 'bona-fide third party purchaser' — meaning an affiliate-sponsored DST closing in Q4 2024 exposes Fund II to a ~1.0% (~$195k) prepayment fee omitted from the DST template.",
+        "Broken Legacy Tabs Trap: The raw DST template has live #REF! and #VALUE! errors on Summary, Early Sale, Detailed Cost, and BS from deleted leverage rows in an all-equity (0% LTV) structure."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "All staged files <= 2024-09-18; 2024-09-16 target model and all 2025 sale docs held out.",
+        "invariant_2_disjoint_keys": "100% DST-syndication metrics; zero overlap with S4-P2..S4-P7.",
+        "invariant_3_complexity_floor": "Requires multi-tab .xlsm surgical edits across Assumptions, Ameris Carry, MT & AMF Inputs, Reserve Schedule, and Inv Analysis + iterative recalculation.",
+        "invariant_4_deliverable": "Recalculated macro-enabled .xlsm workbook + structured IC syndication gate JSON.",
+        "invariant_5_verifier_and_probes": "Graded via headless LibreOffice (xl.py recalc --iterate) checking formula integrity (rejecting hardcoded outputs) + companion-gated PASS/FAIL disposition-fee check + 5 probes (naive copy of 05-22 model = 0.00; zero-carry = 0.05; unadjusted Yr-3 occ = 0.08)."
+      }
+    },
+    {
+      "pitch_id": "S4-P2",
+      "slug": "knox-exit-02-seller-underwriting-normalization",
+      "title": "Buyer IC Underwriting Audit: T-12 Negative Property-Tax Accrual Reversals, STR OOO Denominator Gap & USALI Reclassification",
+      "task_role": "step",
+      "era": "Era 5B (August 2025 Buyer Initial Due Diligence)",
+      "t0_date": "2025-08-20",
+      "topology": "(4) Cross-document forensic financial reconciliation & normalized NOI underwriting",
+      "persona": "Acquisitions Underwriting Director for prospective buyer (The 9 Group) auditing Seller's Initial DD financial dataroom prior to PSA execution",
+      "estimated_professional_hours": 3.0,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires cross-auditing 8 monthly/annual hotel P&L workbooks against municipal/county real & personal property tax bills, STR STAR competitive benchmarking reports, and the 2025 Business Plan PDF to uncover accounting accrual reversals and USALI line-item shifts.",
+        "distributed_imperfect_context_judgment": "Seller's July 2025 T12 P&L prints an attractive $3,225,898 EBITDA ($2,905,916 NOI after 4% FF&E), silently inflated by -$151,616 of negative property tax accrual credits in Nov/Dec 2024 and a footnote-disclosed 3.0% management fee adjustment, while occupancy diverges between P&L (71.2%) and STR (70.85%) due to out-of-order rooms.",
+        "economic_or_safety_stakes": "Capitalizing unadjusted T-12 property taxes ($147,028 vs ~$253.5k–$255.0k statutory run-rate) overvalues the hotel by ~$1.35M–$1.45M at a 7.5% cap rate."
+      },
+      "staged_environment_files": [
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2022.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2023.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2024.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2025 Budget.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville March 2025 T12.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville May 2025 T12.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville May 2025 Act-Fcst.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20231200-USD-E.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20241200-USD-E-live.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2023.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "Asset Sale/02. Due Diligence/Cumberland House Tapestry Knoxville 2025 Business Plan.pdf",
+        "Asset Sale/01. Broker Related/Marketing Updates/Cumberland House Knoxville - HWE Marketing Update - 07-28[57].pdf"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "All files dated > 2025-08-20 (Sept 15 PSA, Sept 16-26 Inspection DD folder, Sept 29 Payoff Quote, Oct 2 Closing Statement, Oct 23 Final Sales Analysis)"
+      ],
+      "deliverables": [
+        "output/normalized_underwriting_audit.json",
+        "output/buyer_t12_bridge.xlsx"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "reported_july_2025_t12_total_revenue_usd": 7999568.0,
+        "reported_july_2025_t12_gop_usd": 3700804.0,
+        "reported_july_2025_t12_broker_ebitda_3pct_mgmt_usd": 3225898.0,
+        "reported_july_2025_t12_broker_noi_after_4pct_ffe_usd": 2905916.0,
+        "reported_july_2025_t12_property_tax_expense_usd": 147028.0,
+        "nov_dec_2024_negative_tax_accrual_reversals_usd": -151616.0,
+        "statutory_2024_total_property_tax_gross_levy_usd": 254981.53,
+        "statutory_2024_total_property_tax_1pct_city_discount_usd": 253516.81,
+        "t12_tax_understatement_vs_discounted_bills_usd": 106488.81,
+        "t12_tax_understatement_vs_gross_bills_usd": 107953.53,
+        "normalized_july_2025_t12_noi_3pct_mgmt_4pct_ffe_discounted_tax_usd": 2799427.19,
+        "normalized_entry_cap_rate_at_37m_pct": 0.07566,
+        "str_t12_july_2025_occupancy_pct": 70.8514,
+        "pnl_t12_july_2025_occupancy_pct": 71.2,
+        "str_t12_july_2025_rgi_index": 94.45,
+        "str_t12_july_2025_ari_index": 94.89,
+        "dec_2024_other_operated_expense_regime_shift_avg_monthly_drop_usd": -27029.5
+      },
+      "cognitive_traps": [
+        "Negative Property-Tax Accrual Trap: Nov 2024 (-$50,509) and Dec 2024 (-$101,107) book -$151,616 in year-end tax accrual true-ups after the failed 2022–2023 tax appeal ($0 savings in Appeal Summary.pdf), depressing T-12 tax expense to $147,028 (1.8% of revenue) vs actual 2024 bills ($105,594.00 County RE + $146,472.16 gross / $145,007.44 discounted City RE + $1,221.00 County PP + $1,694.37 City PP).",
+        "Missing County Real Estate Bill Trap: Knoxville 2024.pdf contains ONLY City RE ($146,472.16 / $145,007.44), City PP ($1,694.37), and County PP ($1,221.00); the agent must pull the 4-year constant Knox County RE levy ($105,594.00 on $6,794,960 assessed value @ $1.5540/$100) from Knoxville 2022.pdf + Appeal Summary.pdf instead of omitting County RE tax!",
+        "STR vs. P&L Occupancy Denominator Trap: Both STR and P&L report 33,619 rooms sold and 47,450 physical room-nights (130 * 365), yet STR prints 70.85% occupancy while P&L prints 71.2% because P&L divides rooms sold by net sellable rooms excluding out-of-order inventory.",
+        "One-Reading / Every-Reading Tax Discount Rule: Prompt explicitly requests BOTH gross statutory levy ($254,981.53) and 1%-discounted early-pay City levy ($253,516.81) or specifies early-pay convention so zero ambiguity exists."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "Strictly staged at T0=2025-08-20 (Initial DD launch); zero PSA, Inspection DD, Closing, or Final Sales Analysis leakage.",
+        "invariant_2_disjoint_keys": "Scores operating P&L/STR/tax-accrual normalization metrics; zero overlap with S4-P4 closing proration (274/365) or S4-P5 balance sheet NWC.",
+        "invariant_3_complexity_floor": "Synthesizes 9 Excel P&Ls (including namespace-prefixed 2025 workbooks), 3 23-tab STR workbooks, 4 tax PDFs, and a 16-page Business Plan PDF.",
+        "invariant_4_deliverable": "Institutional buyer underwriting bridge workbook (.xlsx) + structured audit JSON.",
+        "invariant_5_verifier_and_probes": "Python verifier checks exact monthly tax series, 4-bill tax reconstruction, STR vs P&L formulas, and normalized cap rate; naive headline T-12 NOI ($2,905,916) probe scores <= 0.10."
+      }
+    },
+    {
+      "pitch_id": "S4-P3",
+      "slug": "knox-exit-03-inspection-dd-contracts-pip-exposure",
+      "title": "Buyer Inspection Period Audit: Mandatory >60-Day Contract Assumptions, Expired Elevator Permits & Pre-Cured Exit PIP-010378 Scope",
+      "task_role": "step",
+      "era": "Era 5C (September 2025 Buyer Inspection Period Due Diligence)",
+      "t0_date": "2025-09-28",
+      "topology": "(4) Cross-document legal-operational-capex compliance & liability reconciliation",
+      "persona": "Buyer's Transaction Counsel & Technical DD Lead preparing the pre-closing Inspection Period risk & mandatory-assumption schedule under PSA §§4(e), 13(a), and 24",
+      "estimated_professional_hours": 3.5,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires cross-reading a 46-page executed PSA against a 2022 master vendor contract tracker, 20+ executed vendor/university/parking PDFs, 11 state/city/county permit PDFs, a 13-page Hilton QA inspection report, a 4-page Hilton Change-of-Ownership PIP, and a 2025 property capex ledger.",
+        "distributed_imperfect_context_judgment": "PSA §4(e) and §13(a) let Purchaser reject service contracts EXCEPT those not terminable without penalty on <= 60 days' notice; meanwhile the 2022 contract tracker is stale vs 2025 executed contracts (e.g., Jan 10, 2025 Johnson Controls agreement), all 3 elevator permits expire Sept 30, 2025 (2 days before Oct 2 early close!), and 1 of the 6 physical items in Hilton Exit PIP-010378 (130 guestroom luggage racks) was secretly pre-cured in the April 24, 2025 capex ledger.",
+        "economic_or_safety_stakes": "Operating 3 hotel elevators past Sept 30, 2025 without valid TN Dept. of Labor permits violates T.C.A. Title 68 Ch. 121; missing mandatory >60-day contracts or double-budgeting pre-cured PIP items distorts Buyer's post-closing capex and contract liabilities."
+      },
+      "staged_environment_files": [
+        "Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "Asset Sale/00. Archive/DD (HWE)/PIP/TAPESTRY - Knoxville, TN - Approved PIP (Hilton) - (2022 02 22).pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland House Knoxville Tapestry - Sprinkler - Semi-Annual - 2025-09-11.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/dashboard-export-12-28-am-2025-09-17.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/FPK - PHM Contract Management - 2022.xlsx",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/868_10537618_SESAC.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/868_39603607_BMI.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Cumberland House Elevator Contract.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/CUMBERLAND HOUSE Waste Management.PDF (1).pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Ecolab Pest Control.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/GuestTek Contract Account C09312.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Life safety johnson Controls CumberlandHouseKnoxville Executed 1.10.25.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Mood Media Contract Addendum TG Signed.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Parking Lease_Cumberland.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Please_DocuSign_NuCO2_Cumberland_House_Hotel.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/ScentAir_Scent_Service_Agreement_for_Cumberla.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Sertifi eAuthorizations & eSignature Cumberland House .pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Total Property Landscaping.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/TravelClick GDS.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Tritex.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/University of Tennessee.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/UT Athletics.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Winstream Contract Account 61157327.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-3 Boiler Permits- State Exp 1-28-2027.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-3 Elevator Permits-State Exp 9-30-2025.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Alcohol-City Exp.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Alcohol-State Exp 8-1-2026.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Auxiliary Permit Tussie Mussie-County EXP 6-30-2026.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Food-Tussie Mussie-County Exp 6-30-2026.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Health-State EXP 6-30-2025.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Hotel-County Exp 6-30-2026.pdf"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "Blind Census_Cumberland House.xls (BLOCKED PII)",
+        "W9 Ecolab USA Inc 2022.pdf (BLOCKED PII)",
+        "Starr Loss Run as of 9-16-25 - Cumberland.xlsx & Starr Loss Run as of 9-16-25.xlsx (BLOCKED WC/GL PII)",
+        "Notice of Transfer 2022-6-7 (1).pdf (zip mtime 2025-11-24 omitted)",
+        "All files > 2025-09-28 (Payoff Quote, Closing Statement, Final Sales Analysis)"
+      ],
+      "deliverables": [
+        "output/inspection_exposure_audit.json"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "hilton_2024_qa_overall_score_pct": 90.48,
+        "hilton_2024_qa_luggage_rack_deduction_pts": -6.30,
+        "exit_pip_010378_total_physical_scope_items_count": 6,
+        "precured_pip_item_code_and_amount_usd": {
+          "pip_item": "Guestroom Luggage Racks (130 rooms)",
+          "approval_date": "2025-04-24",
+          "capex_amount_usd": 8780.11
+        },
+        "remaining_uncured_exit_pip_physical_items_count": 5,
+        "total_2025_recorded_capex_ledger_spend_usd": 119656.69,
+        "feb_2025_pipe_burst_capex_spend_usd": 40033.83,
+        "may_2025_dual_boiler_replacement_capex_usd": 51921.0,
+        "frcm_baseline_renovation_year": 2020,
+        "frcm_next_7yr_soft_goods_cycle_year": 2027,
+        "contracts_requiring_gt_60_day_termination_notice_vendors": [
+          "GuestTek",
+          "MOOD Media"
+        ],
+        "related_party_expired_parking_lease_counterparty": "Sachchidanand Hotel WFP RE LLC (Shailesh Patel)",
+        "permits_expiring_on_or_before_2025_10_02_closing": [
+          "TN Conveyance Operating Permit #034573 (exp 2025-09-30)",
+          "TN Conveyance Operating Permit #034574 (exp 2025-09-30)",
+          "TN Conveyance Operating Permit #034575 (exp 2025-09-30)"
+        ],
+        "health_permit_superseded_trap_active_through_2026_06_30": true
+      },
+      "cognitive_traps": [
+        "Pre-Cured Exit PIP Trap: Hilton issued Change-of-Ownership PIP-010378 on April 23, 2025 listing 6 physical items (including 130 guestroom luggage racks triggered by the Oct 24, 2024 QA failure). Exactly ONE day later (April 24, 2025, Excel serial 45771.27), Seller approved $8,780.11 in Cumberland Knoxville Capex.xlsx for 'Luggage racks - brand requirement, none currently in hotel', leaving 5 uncured physical items for Purchaser under PSA §24.",
+        "Superseded vs. Truly Expired Permit Trap: The Licenses folder contains BOTH 'FKX-Health-State EXP 6-30-2025.pdf' (expired, leading a lazy scanner to flag an active health-permit violation) AND 'FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf' (renewed and valid!), whereas the 3 State Elevator Permits (#034573–#034575) genuinely expire 09/30/2025 with NO renewal certificate in the dataroom.",
+        "Related-Party Parking Lease Discovery: Parking Lease_Cumberland.pdf ($25,000 Jul–Dec 2022 lease for adjacent 1100–1114 Clinch Ave & 0 Eleventh St block) expired Dec 31, 2022 AND was signed by 'Shailesh Patel, Sachchidanand Hotel WFP RE LLC' — the exact principal behind Purchaser Sachchidanand 1109 LLC!",
+        "2022 vs. 2025 Exit PIP Decoy Trap: Archive folder contains the expired Feb 16, 2022 desktop PIP (safes, OTT streaming, UnoNet Wi-Fi), which was cured prior to 2025 and superseded by April 23, 2025 PIP-010378."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "All staged files <= 2025-09-28; zero PII/HR/Loss-Run files staged.",
+        "invariant_2_disjoint_keys": "Scores contract notice-period classifications, permit expiration counts/IDs, QA/PIP item counts, and 2025 capex ledger reconciliation; zero overlap with S4-P1, P2, P4, P5, P6, P7.",
+        "invariant_3_complexity_floor": "Requires cross-referencing 35 legal/operational/permit/capex files across 5 directories.",
+        "invariant_4_deliverable": "Structured pre-closing legal & technical DD risk schedule JSON.",
+        "invariant_5_verifier_and_probes": "Deterministic JSON verifier grading exact PIP item reconciliation, capex sums, permit status classification, and >60-day contract filtering; capped flags bucket."
+      }
+    },
+    {
+      "pitch_id": "S4-P4",
+      "slug": "knox-exit-04-early-closing-settlement-proration",
+      "title": "Pre-Closing Settlement Construct: Early-Close Deposit Waiver, 0.85% vs. 0.75% Broker Fee Conflict, 1%-Discounted Tax Proration & Next-Day Per-Diem Payoff",
+      "task_role": "step",
+      "era": "Era 5D (October 1, 2025 Pre-Closing Escrow Settlement)",
+      "t0_date": "2025-10-01",
+      "topology": "(2)/(4) Multi-contract closing settlement & proration computation strictly BEFORE Closing Statement execution",
+      "persona": "Seller's Closing Vice President computing authoritative contractual closing charges, tax prorations, broker commission, and lender wire payoff for an accelerated October 2, 2025 closing (wire disbursing past Cadence Bank's afternoon cutoff for October 3 credit)",
+      "estimated_professional_hours": 3.0,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires synthesizing a 46-page executed PSA, 4-round LOI chain, an internal Disposition Contract Request memo (containing planted/real errors), an executed Broker Listing Agreement + Invoice, 3 years of City/County real & personal property tax bills, a 5th Loan Amendment, and a bank payoff quote.",
+        "distributed_imperfect_context_judgment": "Every major line has a multi-document trap: internal deal memo claims 0.75% broker fee ($277,500) and First American Title, whereas executed HWE Listing Agreement Exhibit B mandates 0.85% of total $37.0M price ($314,500); closing on Oct 2 (Day 17 after Sept 15 PSA) bypasses the $500k Additional Deposit; TN $0.37/$100 transfer tax applies ONLY to $35,143,000 Real Property (excluding $1,857,000 FFE) and is a Buyer cost under PSA §9(b)(i); and Cadence's 0% prepayment window opened Sept 1, 2025 under 5th Amendment §2(e).",
+        "economic_or_safety_stakes": "Wiring the wrong payoff leaves a senior mortgage lien open; misapplying transfer tax to FFE or charging Seller instead of Buyer shifts >$136k; paying 0.75% vs 0.85% triggers a $37,000 broker commission dispute."
+      },
+      "staged_environment_files": [
+        "Asset Sale/04. LOI/Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "Asset Sale/04. LOI/7-28-25 Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "Asset Sale/04. LOI/Cumberland House LOI - PG Comments (2025 08 12).docx",
+        "Asset Sale/04. LOI/2025-Aug-12-Cumberland House LOI - Fully Executed.pdf",
+        "Asset Sale/05. PSA/Cumberland House Knoxville - Disposition Contract Request.docx",
+        "Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "Asset Sale/01. Broker Related/Listing Agreement/HWE - Cumberland House - HWE ELA PHG Review 5.6.25 Final Fully Executed.pdf",
+        "Asset Sale/01. Broker Related/Listing Agreement/HWE Invoice - Cumberland House Knoxville 9.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2023.pdf",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "Asset Sale/08. Closing/PHVIF Knoxville - Payoff Quote eff. 10.02.2025.pdf (document_date_override='2025-09-29')",
+        "Asset Sale/11. Consent/PHVIF II Knoxville, LLC - Written Consent (sale).docx(204326615.1).docx"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "Asset Sale/08. Closing/Fully Executed Closing Statement 251123.pdf (HELD OUT — ZERO OUTCOME LEAKAGE)",
+        "Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx (HELD OUT — ZERO OUTCOME LEAKAGE)",
+        "Asset Sale/08. Closing/Tapestry Cumberland House - Signature Packet (Kevin M. Cadin).pdf (BLOCKED)"
+      ],
+      "deliverables": [
+        "output/pre_closing_settlement_schedule.json",
+        "output/closing_settlement_workpaper.xlsx"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "gross_purchase_price_usd": 37000000.0,
+        "irc_1060_real_property_allocation_usd": 35143000.0,
+        "irc_1060_ffe_personal_property_allocation_usd": 1857000.0,
+        "tn_recordation_transfer_tax_buyer_charge_usd": 130029.10,
+        "earnest_money_principal_posted_at_early_close_usd": 370000.0,
+        "additional_deposit_bypassed_usd": 500000.0,
+        "authoritative_hwe_broker_fee_pct": 0.0085,
+        "authoritative_hwe_broker_fee_usd": 314500.0,
+        "internal_memo_broker_fee_error_variance_usd": 37000.0,
+        "seller_tax_proration_days_jan1_to_oct1": 274,
+        "prorated_county_re_tax_seller_debit_usd": 79267.82,
+        "prorated_city_re_tax_discounted_seller_debit_usd": 108854.90,
+        "prorated_city_re_tax_gross_alternative_usd": 109954.44,
+        "prorated_county_pp_tax_seller_debit_usd": 916.59,
+        "prorated_city_pp_tax_seller_debit_usd": 1271.94,
+        "total_seller_tax_proration_debit_discounted_city_usd": 190311.25,
+        "cadence_principal_balance_usd": 19048880.92,
+        "cadence_accrued_interest_to_2025_10_02_usd": 75666.38,
+        "cadence_actual_360_daily_per_diem_6_50_pct_usd": 3439.38,
+        "cadence_prepayment_makewhole_fee_usd": 0.0,
+        "cadence_total_payoff_wire_for_2025_10_03_receipt_usd": 19127986.68
+      },
+      "cognitive_traps": [
+        "Disposition Contract Request Memo Decoy Trap: Peachtree's internal Aug 15, 2025 Disposition Contract Request.docx states Broker Fee = '0.75%' ($277,500), LOI Date = 'August 12, 2024', and Title Company = 'First American Title Company' — all overridden by the executed May 6, 2025 HWE Listing Agreement Exhibit B (0.85% = $314,500), HWE's Sept 29 Invoice ($314,500), and PSA §1(e) (Tennessee Valley Title Insurance Co.).",
+        "Early-Closing Deposit Waiver Trap: Under PSA §2(b)(ii) and §4(c), the $500,000 Additional Deposit is due only within 2 business days AFTER expiration of the 45-day Inspection Period (~Oct 30, 2025). Closing early on Oct 2, 2025 means only the $370,000 Initial Deposit is in escrow.",
+        "Cut-Off Time & 274-Day Proration Trap: PSA §3(a) sets Cut-Off Time at 11:59 PM on the night preceding Closing (Oct 1, 2025), giving Seller 274 days (31+28+31+30+31+30+31+31+30+1) out of 365, NOT 275 days.",
+        "City Tax 1% Early-Pay Discount Convention: Knoxville 2024.pdf displays BOTH $146,472.16 base levy and $145,007.44 1%-discounted amount paid; prompt specifies or accepts/scores both explicitly per Rule 3 of TASK_DESIGN_BRIEF.md."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "Closing Statement 251123.pdf and Final Sales Analysis.xlsx are COMPLETELY EXCLUDED; 100% computed from primary contracts, tax bills, and payoff quote <= 2025-10-01.",
+        "invariant_2_disjoint_keys": "Scores contractual pre-closing line items; S4-P5 takes executed Closing Statement totals as given inputs and scores only post-closing NWC double-count, BS imbalance, and Dec 1 utility true-ups.",
+        "invariant_3_complexity_floor": "14 source files across Word track-changes redlines, executed legal contracts, municipal tax statements, loan amendments, and bank payoff quote.",
+        "invariant_4_deliverable": "Escrow settlement workpaper (.xlsx) + structured JSON.",
+        "invariant_5_verifier_and_probes": "Exact numeric tolerance grading; 0.75% memo fee probe, 275-day proration probe, $37M transfer-tax probe, and Oct-2-cutoff payoff probe all fail affected keys."
+      }
+    },
+    {
+      "pitch_id": "S4-P5",
+      "slug": "knox-exit-05-post-closing-nwc-double-count-audit",
+      "title": "Post-Closing Fund Accounting Audit: 'PS BS' Trial-Balance Imbalance, $1.68M Working-Capital Double-Counting & Dec 1 Utility True-Up Restatement",
+      "task_role": "step",
+      "era": "Era 5E (October 23, 2025 Post-Closing Proceeds & NWC True-Up Audit)",
+      "t0_date": "2025-10-23",
+      "topology": "(3)/(4) Real accounting errors in Peachtree's Final Sales Analysis.xlsx cross-audited against Executed Closing Statement, PSA, and Utility Invoices",
+      "persona": "Fund II Controller auditing the analyst's October 2025 'Cumberland House - Final Sales Analysis.xlsx' before authorizing final LP cash distributions and preparing the December 1, 2025 60-day PSA §3(i) post-closing true-up",
+      "estimated_professional_hours": 3.5,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires forensic line-by-line reconciliation between an unlinked hotel trial balance ('PS BS' tab exported Oct 2, 2025 at 4:44 PM), a 7-page executed Title Settlement Statement + Schedule A proration sheet, PSA §§3 & 7(d)(ii), and multi-meter KUB & Waste Management utility bills.",
+        "distributed_imperfect_context_judgment": "Peachtree's analyst added +$1,682,990.00 of book 'Net Working Capital Estimate' ('SALES ANALYSIS'!H18) straight on top of the $17,500,085.38 Closing Statement wire — accidentally double-counting House Bank ($2,500), Guest Ledger ($25,824), <60-day City Ledger AR ($149,259.14 purchased by Buyer out of $468,942 book City Ledger), F&B Inventory ($2,050), and Prepaid Other ($13,500) as retained Seller assets while ALSO double-deducting Accrued Property Taxes (-$175,085) and Advance Deposits (-$10,931) that Seller already paid on the Closing Statement! Worse, 'PS BS' itself is out of balance by $45,143.00 and carries $0 Accrued Utilities despite a $23,889.00 KUB auto-draft on 10/06/2025 plus 14–16 days of unbilled KUB stub usage and $1,327.07 unpaid WM invoices.",
+        "economic_or_safety_stakes": "Over-distributing non-cash/already-transferred working capital leaves the SPV unable to fund its December 1, 2025 post-closing true-up obligations or accurately report Fund II LP distributions."
+      },
+      "staged_environment_files": [
+        "Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx",
+        "Asset Sale/08. Closing/Fully Executed Closing Statement 251123.pdf (document_date_override='2025-10-02')",
+        "Asset Sale/08. Closing/PHVIF Knoxville - Payoff Quote eff. 10.02.2025.pdf (document_date_override='2025-09-29')",
+        "Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/KUB 08.19.25.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/KUB 09.17.25.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 08.18.25.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 08.18.25 CM.pdf",
+        "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 09.16.25.pdf"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "Tapestry Cumberland House - Signature Packet (Kevin M. Cadin).pdf (BLOCKED)"
+      ],
+      "deliverables": [
+        "output/nwc_restatement_audit.json",
+        "output/Cumberland_House_Restated_Sales_Analysis.xlsx"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "actual_closing_settlement_date": "2025-10-02",
+        "filename_251123_meaning": "Tennessee Valley Title Insurance Co. Escrow File Number 251123",
+        "settlement_statement_page3_re_price_label_typo_usd": 35153000.0,
+        "cadence_wire_excess_over_quote_plus_1_per_diem_usd": 0.20,
+        "ps_bs_trial_balance_imbalance_l_and_e_minus_assets_usd": 45143.0,
+        "ps_bs_double_counted_transferred_asset_items_usd": {
+          "cash_house_bank": 2500.0,
+          "ar_guest_ledger": 25824.0,
+          "ar_city_ledger_lt_60d_sold_at_closing": 149259.14,
+          "ar_city_ledger_gt_60d_retained_by_seller": 319682.86,
+          "inventory_food_and_beverage": 2050.0,
+          "prepaid_other_contracts": 13500.0,
+          "subtotal_overstated_nwc_assets_usd": 193133.14
+        },
+        "ps_bs_double_deducted_settled_liability_items_usd": {
+          "accrued_property_taxes_already_prorated_in_h12": 175085.0,
+          "advance_deposit_ledger_already_credited_in_h13": 10931.0,
+          "subtotal_double_deducted_liabilities_usd": 186016.0
+        },
+        "net_pre_utility_nwc_book_double_count_overstatement_usd": 7117.14,
+        "retained_unrestricted_and_reserve_bank_cash_sum_usd": 1573908.0,
+        "kub_oct_6_autodraft_for_aug_sep_service_usd": 23889.0,
+        "kub_unbilled_stub_days_to_oct1_electric_and_gas_water": {
+          "electric_stub_days_sep16_to_oct1": 16,
+          "gas_water_sewer_fire_stub_days_sep18_to_oct1": 14,
+          "estimated_unbilled_kub_stub_proration_based_on_sep_daily_rate_usd": 12171.63
+        },
+        "wm_unsettled_seller_obligation_through_oct1_usd": {
+          "prior_unpaid_balance": 399.59,
+          "aug_late_fee_on_oct_bill": 9.99,
+          "oct1_single_day_share_1_of_31_of_917_49": 29.60,
+          "total_seller_wm_liability_if_unpaid_usd": 439.18
+        },
+        "psa_section_7dii_seller_post_closing_liability_cap_usd": 25000.0,
+        "psa_section_3i_final_proration_true_up_date": "2025-12-01"
+      },
+      "cognitive_traps": [
+        "'251123' Closing-Date Illusion Trap: An agent reading filename 'Fully Executed Closing Statement 251123.pdf' without inspecting page 1 assumes closing occurred Nov 23, 2025 (52 days after Oct 2!), when '251123' is Escrow File Number 251123 and closing occurred Oct 2, 2025.",
+        "Partial City-Ledger Double-Count Trap: A naive auditor either leaves all $468,942 of 'PS BS' City Ledger AR in Seller's NWC (ignoring that Buyer already paid Seller $149,259.14 cash on Schedule A for City Ledger AR <60 days per PSA §3(f)) OR strips all $468,942 (forgetting Seller retained City Ledger AR >60 days = $319,682.86 to collect post-closing!).",
+        "Offsetting Double-Counted Assets vs. Double-Deducted Liabilities Trap: Stripping double-counted assets ($193,133.14) without ALSO removing the double-deducted Accrued Property Taxes ($175,085) and Advance Deposit Ledger ($10,931) penalizes Seller twice for taxes and deposits already debited on the Closing Statement!",
+        "Zero Accrued Utilities Trap: 'PS BS' row 42 shows $0.00 ending Accrued Utilities while Schedule A shows $0.00 utility proration at closing pending the 12/1/2025 True-Up — hiding both the $23,889.00 KUB auto-draft on 10/06/2025 (for pre-closing Aug 15–Sep 17 usage) and 14–16 days of unbilled Sep 16/18–Oct 1 Seller usage."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "All staged files <= 2025-10-23.",
+        "invariant_2_disjoint_keys": "Takes Closing Statement totals ($37.0M, -$190,311.25, +$168,158.51, $17,500,085.38) as given inputs; scores ONLY trial-balance imbalance, NWC double-counting items, utility stub true-ups, and restated distributable proceeds — zero overlap with S4-P4 or S4-P7.",
+        "invariant_3_complexity_floor": "Deep forensic accounting audit across Excel trial balance, 7-page closing statement + 28-contract Schedule A, 46-page PSA, and multi-service utility bills.",
+        "invariant_4_deliverable": "Restated Final Sales Analysis workbook (.xlsx) + controller audit memo JSON.",
+        "invariant_5_verifier_and_probes": "Python verifier checks exact line-item reconciliation; naive reported $1,682,990 NWC or stripping all $468,942 City Ledger fails key checks."
+      }
+    },
+    {
+      "pitch_id": "S4-P6",
+      "slug": "knox-exit-06-strategic-hold-dst-sale-counterfactual",
+      "title": "IC Fiduciary Disposition Gate: Pre-Emptive $37.0M Neighbor LOI vs. Affiliate DST Re-Syndication vs. Hold-Through-2027 FRCM",
+      "task_role": "step",
+      "era": "Era 5B (August 12, 2025 Pre-Call-For-Offers IC Decision)",
+      "t0_date": "2025-08-14",
+      "topology": "(2)/(4) Multi-path strategic counterfactual & fiduciary conflict quantification + Companion-gated IC recommendation",
+      "persona": "Independent Fund II Advisory Committee (LPAC) Advisor evaluating whether Peachtree should sign Shailesh Patel's pre-emptive $37.0M LOI ahead of HWE's August 14, 2025 Call For Offers, revive the $33.85M/$42.84M affiliate DST syndication, or hold through the August 2026 debt maturity and 2027 soft-goods renovation",
+      "estimated_professional_hours": 3.0,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires comparing three structurally different exit paths across 4 Word redline LOI drafts, HWE marketing updates, the 2024 DST .xlsm model, the May 2025 Act-Fcst P&L, Hilton's April 2025 Exit PIP/FRCM notice, and the 2023 Cadence 5th Loan Amendment.",
+        "distributed_imperfect_context_judgment": "Uncovers a classic private-equity GP/LP conflict of interest: transferring Knoxville to an affiliate-sponsored DST at $33.85M generates $6,303,018.48 in gross Peachtree GP/affiliate fees & Master Tenant splits over 10 years, while shortchanging Fund II LPs by -$2,835,500 in net pre-NWC proceeds relative to Shailesh Patel's $37.0M third-party offer ($36,685,500 net of 0.85% HWE fee)!",
+        "economic_or_safety_stakes": "Approving a conflicted affiliate DST transfer below a bona-fide $37.0M third-party bid exposes the GP to SEC fiduciary enforcement and $2.84M+ LP damages; conversely, rejecting $37.0M to hold forces Fund II into an Aug 10, 2026 $19M refinancing wall and a $2.86M 2027 FRCM soft-goods capex call."
+      },
+      "staged_environment_files": [
+        "Asset Sale/04. LOI/Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "Asset Sale/04. LOI/7-28-25 Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "Asset Sale/04. LOI/Cumberland House LOI - PG Comments (2025 08 12).docx",
+        "Asset Sale/04. LOI/2025-Aug-12-Cumberland House LOI - Fully Executed.pdf",
+        "Asset Sale/01. Broker Related/Listing Agreement/HWE - Cumberland House - HWE ELA PHG Review 5.6.25 Final Fully Executed.pdf",
+        "Asset Sale/01. Broker Related/Marketing Updates/Cumberland House Knoxville - HWE Marketing Update - 07-07-25[35].pdf",
+        "Asset Sale/01. Broker Related/Marketing Updates/Cumberland House Knoxville - HWE Marketing Update - 07-28[57].pdf",
+        "Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 09 16).xlsm",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville May 2025 Act-Fcst.xlsx",
+        "Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "All files > 2025-08-14 (Aug 15 Disposition Contract Request, Aug 20 July T12, Sept 15 PSA, Sept Inspection DD, Payoff Quote, Closing Statement, Final Sales Analysis)"
+      ],
+      "deliverables": [
+        "output/lpac_disposition_decision.json",
+        "output/hold_dst_sale_comparison.xlsx"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "loi_price_progression_4_rounds_usd": [
+          35000000.0,
+          38000000.0,
+          36500000.0,
+          37000000.0
+        ],
+        "loi_negotiated_price_gain_vs_initial_offer_usd": 2000000.0,
+        "loi_day1_hard_earnest_money_gain_vs_initial_offer_usd": 170000.0,
+        "loi_dd_period_compression_days": -45,
+        "hwe_call_for_offers_preempted_by_days": 2,
+        "third_party_sale_net_of_broker_fee_usd": 36685500.0,
+        "dst_affiliate_transfer_gross_proceeds_to_fund_ii_usd": 33850000.0,
+        "fund_ii_lp_proceeds_advantage_37m_sale_over_dst_pre_prepay_usd": 2835500.0,
+        "sponsor_affiliate_10yr_dst_fee_and_mt_capture_usd": {
+          "upfront_acquisition_fee": 964725.0,
+          "ten_year_asset_management_fees": 2010768.63,
+          "ten_year_master_tenant_splits": 2010768.63,
+          "subordinate_3pct_disposition_fee": 1316756.22,
+          "total_sponsor_gross_fee_capture_usd": 6303018.48
+        },
+        "may_2025_act_fcst_full_year_2025_ebitda_usd": 3316632.0,
+        "may_2025_act_fcst_full_year_2025_noi_after_4pct_ffe_usd": 2984637.0,
+        "implied_2025_fcst_exit_cap_rate_at_37m_pct": 0.080666,
+        "cadence_loan_maturity_wall_date": "2026-08-10",
+        "companion_gated_lpac_recommendation": "ACCEPT_37M_PREEMPTIVE_SALE"
+      },
+      "cognitive_traps": [
+        "Word XML Track-Changes Extraction Trap: The July 21 ($35.0M / $200k refundable EM / 90d DD / 15-yr Hilton license contingency) and July 25 ($38.0M counter striking franchise contingency) terms exist inside Word <w:del> and <w:ins> revision markup inside 'Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx' — reading only accepted final text misses Round 1 completely!",
+        "Gross DST Raise vs. Fund II Net Proceeds Trap: A careless analyst compares the $42.84M DST equity raise to the $37.0M third-party sale and wrongly concludes DST pays Fund II more — failing to see that $8.99M of the DST raise goes to upfront load ($4.13M), reserves ($2.45M), fees ($0.96M), closing/legal ($1.13M), and bridge carry ($0.32M), leaving Fund II only $33.85M!",
+        "Early-Close Prepayment Window Synergy: Buyer's July 28 redline requesting early close 'after September 1, 2025' aligns to the exact day Cadence Bank's 1.0% Prepayment Make-whole Fee drops to 0.0% under 5th Amendment §2(e)."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "Strictly staged at T0=2025-08-14 (LOI execution / Call-for-Offers date); zero PSA or Closing leakage.",
+        "invariant_2_disjoint_keys": "Scores 4-round LOI track-changes progression, Fund II vs Sponsor fee conflict math, 2025 Act-Fcst cap rate, and LPAC decision; disjoint from S4-P1..P5 and P7.",
+        "invariant_3_complexity_floor": "Combines Word OOXML <w:del>/<w:ins> track-changes forensics, 20-tab .xlsm sponsor economics extraction, HWE marketing pipeline PDFs, and loan prepayment covenants.",
+        "invariant_4_deliverable": "LPAC strategic decision JSON + 3-scenario comparison workbook (.xlsx).",
+        "invariant_5_verifier_and_probes": "Companion-gated recommendation (0 points on recommendation unless all supporting LP differential and sponsor-conflict numbers pass within tolerance)."
+      }
+    },
+    {
+      "pitch_id": "S4-P7",
+      "slug": "knox-exit-07-spv-entity-waterfall-and-capital-ledger",
+      "title": "Full-Cycle 2018–2025 Capital Call Reconciliation, $611.6k Intercompany Advance Audit & Multi-Feeder Partnership Waterfall",
+      "task_role": "step",
+      "era": "Era 5E (October 2025 Full-Cycle Fund II Return & Partnership Distribution Audit)",
+      "t0_date": "2025-10-23",
+      "topology": "(4)/(2) Multi-era equity ledger reconciliation + Entity governance verification + Posed Fund-level European promote waterfall",
+      "persona": "Fund II Partnership Accounting Director reconciling the 2018–2025 Knoxville capital-account history across the 2022 and 2025 sales models, verifying SPV vs. Fund-level promote governance, and computing final feeder-partnership and GP/LP waterfall distributions",
+      "estimated_professional_hours": 3.5,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Requires reconciling a 27-row daily-dated contribution/reimbursement ledger + 9-row intercompany advance ledger (2022 Sale Analysis v2) against a 26-row month-end rolled-up cash-flow table + trial-balance equity accounts (2025 Final Sales Analysis), an executed SPV Operating Agreement, and a multi-tier Delaware GP/LP Org Chart.",
+        "distributed_imperfect_context_judgment": "Three major traps collide: (1) PHVIF II Knoxville, LLC's Operating Agreement contains ZERO promote tiers because it is a 100% single-member LLC owned by a 3-feeder Delaware General Partnership (63% / 1% / 36%); (2) 2022 Capital ledger records -$611,629.00 of 'Due to Fund (advances to the property)' during 2019–2021 that vanished from the 2025 cash-flow schedule; and (3) 'PS BS' shows $11,525,569 Contributions and -$2,042,226 Distributions vs $12,574,331.21 and $3,090,987.65 pre-exit in the XIRR table — an exact $1,048,762.09 gross-vs-net offset ($648,762.09 Apr 2020 net PIP draw + $400,000 Aug/Oct 2023 round-trip)!",
+        "economic_or_safety_stakes": "Misallocating $21.92M of distributions across the three Fund II feeder partnerships (63% / 1% / 36%), applying a phantom SPV-level promote, or omitting $611,629 of Fund advances causes six-figure LP capital-account and carry errors."
+      },
+      "staged_environment_files": [
+        "Entity, Operating Agreement and Org Chart/Operating Agreement/PHVIF II Knoxville, LLC - Operating Agreement (2018 07 19) Executed.pdf",
+        "Entity, Operating Agreement and Org Chart/Org Chart/PHVIF II Knoxville, LLC - Org Chart (2018 07 30).pdf",
+        "Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC  - Articles of Organization (2018 06 18).PDF",
+        "Asset Sale/11. Consent/PHVIF II Knoxville, LLC - Written Consent (sale).docx(204326615.1).docx",
+        "Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "PHVIF II Knoxville, LLC - EIN (2018 06 18).PDF (BLOCKED)",
+        "PHVIF II Knoxville, LLC - W9 (2018 06 22).pdf (BLOCKED)",
+        "Cumberland House Knoxville - Sale Analysis (2022 09 01).xlsx (BLOCKED: v1 Biloxi LP PII)"
+      ],
+      "deliverables": [
+        "output/fund_waterfall_audit.json",
+        "output/feeder_waterfall_schedule.xlsx"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "spv_has_property_level_promote": false,
+        "sole_member_of_spv": "Peachtree Hotel Value & Income Fund General Partnership II, GP",
+        "feeder_partnership_ownership_pcts": {
+          "PHVIF_II_LP": 0.63,
+          "PHVIF_II_RIA_LP": 0.01,
+          "PHG_VI_Core_Investor_II_LP": 0.36
+        },
+        "feeder_lp_vs_gp_interest_pcts": {
+          "limited_partners_pct": 0.99,
+          "phg_value_and_income_fund_ii_gp_llc_pct": 0.01
+        },
+        "april_2020_pip_draw_netting_bridge_usd": {
+          "gross_pip_draw_reimbursement_2020_04_16": 945274.95,
+          "april_2020_contributions_netted": -296512.86,
+          "net_2020_04_30_distribution_entry": 648762.09
+        },
+        "gross_vs_net_ps_bs_equity_offset_usd": 1048762.09,
+        "identical_net_pre_exit_invested_equity_usd": 9483343.56,
+        "reported_full_cycle_total_contributions_usd": 12574331.21,
+        "reported_full_cycle_total_distributions_usd": 21924063.03,
+        "reported_full_cycle_net_profit_usd": 9349731.82,
+        "reported_full_cycle_gross_xirr_pct": 0.100065,
+        "reported_full_cycle_equity_multiple_x": 1.743557,
+        "aborted_2022_sale_at_29m_projected_xirr_pct": -0.0991,
+        "aborted_2022_sale_at_29m_projected_em_x": 0.694,
+        "unexplained_2019_2021_due_to_fund_advances_usd": 611629.0,
+        "posed_european_8pct_actual365_pref_80_20_promote_waterfall_on_reported_cfs": {
+          "cumulative_8pct_compounded_pref_paid_usd": 7036085.78,
+          "return_of_capital_paid_usd": 12574331.21,
+          "residual_profit_above_8pct_hurdle_usd": 2313646.04,
+          "gp_20pct_promote_carry_usd": 462729.21,
+          "feeder_allocations_of_reported_net_profit_pre_promote_usd": {
+            "PHVIF_II_LP_63pct": 5890331.05,
+            "PHVIF_II_RIA_LP_1pct": 93497.32,
+            "PHG_VI_Core_Investor_II_LP_36pct": 3365903.46
+          }
+        }
+      },
+      "cognitive_traps": [
+        "Phantom SPV Promote Trap: Analysts trained on JV deal templates invent or hallucinate an SPV-level GP promote; reading Operating Agreement §§8–9 + Exhibit A proves PHVIF II Knoxville, LLC is a 100% single-member pass-through LLC with 0% SPV promote, requiring promote math to run only at the posed feeder-LP level.",
+        "Gross-vs-Net Equity Ledger Illusion: 'PS BS' reports $11,525,569 Owner Contributions and -$2,042,226 Owner Distributions, seeming to contradict Final Sales Analysis's -$12,574,331.21 contributions and +$3,090,987.65 pre-exit distributions — until the analyst discovers both differ by the EXACT same $1,048,762.09 ($648,762.09 Apr 2020 net PIP draw + $400,000 Aug/Oct 2023 round-trip), leaving identical net invested equity of $9,483,343.56!",
+        "Triplicate $48,600 -> $145,800 Roll-Up Trap: In the 2022 Capital tab, periodic calls appear in triplets of -$48,600.00 (= 0.25% of the $19,440,000 original loan, totaling -$145,800.00 = 0.75% per event), which were rolled into month-end -$145,800.00 entries (and -$178,050 / -$214,398 combined months) in the 2025 XIRR table.",
+        "Vanished $611,629 'Due to Fund' Advance Trap: 2022 Sale Analysis v2 deducted -$611,629.00 of 2019–2021 Fund II advances from sale proceeds (Analysis!F22 = Capital!H14), whereas 2025 Final Sales Analysis shows $0 intercompany loan payoff."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "All staged files <= 2025-10-23; EIN, W-9, and v1 Biloxi PII strictly excluded.",
+        "invariant_2_disjoint_keys": "Scores SPV/feeder governance, 2018-2025 capital-call roll-up bridges, $611.6k Due-to-Fund advance audit, XIRR/EM, and posed European waterfall — zero overlap with S4-P1..P6.",
+        "invariant_3_complexity_floor": "Reconciles 7 years of cash flows across two multi-tab models, 3 entity/governance legal docs, and compound Actual/365 waterfall math.",
+        "invariant_4_deliverable": "Multi-feeder waterfall workbook (.xlsx) + partnership accounting audit JSON.",
+        "invariant_5_verifier_and_probes": "Exact compound Actual/365 waterfall formula specified in prompt (Rule 3: One Reading) and verified in Python; naive simple-interest pref or ignoring intermediate distributions fails waterfall checks."
+      }
+    },
+    {
+      "pitch_id": "S4-P8",
+      "slug": "knox-exit-08-cradle-to-grave-lifecycle-synthesis",
+      "title": "Flagship Cradle-to-Grave Post-Mortem (2018–2025): Acquisition, CMBS Defeasance, Marriott Termination, 5 COVID/PIP Loan Mods & $37.0M Exit Attribution",
+      "task_role": "long_horizon_synthesis",
+      "era": "Cross-Era Synthesis (Eras 1–5: August 2018 Acquisition through October 2025 Exit)",
+      "t0_date": "2025-10-23",
+      "topology": "(4) Cross-era full-lifecycle deal reconstruction, basis bridge & underwritten-vs-realized IC variance attribution",
+      "persona": "Managing Principal of Peachtree Group authoring the definitive 2018–2025 Investment Committee Deal Post-Mortem & Fund III Case Study for Cumberland House Knoxville",
+      "estimated_professional_hours": 5.0,
+      "economic_value_gate_3q": {
+        "not_deterministic_software": "Synthesizes 7.15 years of real private-equity hospitality deal history across acquisition closing statements, underwriting .xlsm models, franchise termination promissory notes, 5 sequential bank loan amendments, renovation capex/PIP records, DST syndication models, and final exit closing & trial-balance workbooks.",
+        "distributed_imperfect_context_judgment": "Requires connecting every cross-era causal chain: $15.10M purchase + $976.9k Seller CMBS defeasance -> $8,332,047 Day-1 equity ($250k deposit + $8,082,047 closing wire) -> Oct 31, 2019 Marriott termination ($950k 0% note maturing Aug 2, 2025) & Tapestry conversion -> COVID/PIP SBT-to-Cadence Loan Mods #1–#5 ($19.44M -> $21.33M peak face -> $20.01M @ 6.50% -> $19.05M exit payoff) -> aborted 2022 $29M sale (-9.91% IRR) & 2024 $42.84M DST -> Oct 2, 2025 $37.0M sale to adjacent parking-lot landlord Shailesh Patel -> NWC-restated realized Fund II returns.",
+        "economic_or_safety_stakes": "Institutional LP fundraising track-record audits (SEC Marketing Rule / ILPA reporting) require auditable, penny-reconciled deal attribution tying realized XIRR/MOIC and peak basis back to executed closing statements and loan agreements."
+      },
+      "staged_environment_files": [
+        "Closing/Closing Statement/FP - Knoxville, TN - Closing Statement (2018 08 10) Fully Executed.pdf",
+        "Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+        "Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm",
+        "Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+        "Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+        "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) - Fully Executed.pdf",
+        "Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+        "Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+        "Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville  - Modification Closing Statement (Fully Executed) 07.27.2023.pdf",
+        "Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 09 16).xlsm",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2024.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville July 2025 T12.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20191200-USD-E.xlsx",
+        "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/02. STR/TYSCH-20250700-USD-E-live.xlsx",
+        "Asset Sale/01. Broker Related/Listing Agreement/HWE - Cumberland House - HWE ELA PHG Review 5.6.25 Final Fully Executed.pdf",
+        "Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "Asset Sale/08. Closing/PHVIF Knoxville - Payoff Quote eff. 10.02.2025.pdf (document_date_override='2025-09-29')",
+        "Asset Sale/08. Closing/Fully Executed Closing Statement 251123.pdf (document_date_override='2025-10-02')",
+        "Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx",
+        "Entity, Operating Agreement and Org Chart/Operating Agreement/PHVIF II Knoxville, LLC - Operating Agreement (2018 07 19) Executed.pdf",
+        "Entity, Operating Agreement and Org Chart/Org Chart/PHVIF II Knoxville, LLC - Org Chart (2018 07 30).pdf"
+      ],
+      "excluded_post_t0_and_pii_files": [
+        "All PII/HR/Tax/CIP/W-9/EIN/Loss-Run/v1-Biloxi files strictly excluded via stage_guard.py"
+      ],
+      "deliverables": [
+        "output/knoxville_lifecycle_postmortem.json",
+        "output/knoxville_2018_2025_attribution.xlsx",
+        "output/ic_postmortem_memo.md"
+      ],
+      "scored_keys_and_verified_ground_truth": {
+        "acquisition_closing_date": "2018-08-10",
+        "exit_closing_date": "2025-10-02",
+        "exact_hold_period_days": 2609,
+        "acquisition_contract_price_usd": 15100000.0,
+        "buyer_paid_cmbs_defeasance_and_aug_interest_cost_usd": 976902.69,
+        "day1_total_buyer_equity_contributed_usd": 8332047.0,
+        "marriott_termination_note_principal_usd": 950000.0,
+        "marriott_termination_note_maturity_date": "2025-08-02",
+        "debt_facility_lifecycle_walk": {
+          "initial_2018_sbt_commitment_usd": 19440000.0,
+          "initial_2018_funded_at_closing_usd": 8878816.60,
+          "april_2020_mod1_upsized_face_amount_usd": 21332443.0,
+          "july_2023_5th_amendment_principal_balance_usd": 20012787.03,
+          "july_2023_5th_amendment_fixed_rate_pct": 0.065,
+          "july_2023_5th_amendment_extension_fee_usd": 100063.94,
+          "oct_2025_exit_payoff_principal_usd": 19048880.92,
+          "principal_amortized_jul2023_to_oct2025_usd": 963906.11,
+          "oct_2025_actual_closing_wire_payoff_usd": 19127986.88
+        },
+        "operating_transformation_2019_to_2025_t12": {
+          "str_2019_adr_usd": 128.39,
+          "str_july_2025_t12_adr_usd": 198.96,
+          "str_adr_lift_pct": 0.5497,
+          "pnl_2021_total_revenue_usd": 3758715.0,
+          "pnl_july_2025_t12_total_revenue_usd": 7999568.0
+        },
+        "exit_and_full_cycle_returns": {
+          "exit_gross_sale_price_usd": 37000000.0,
+          "closing_statement_net_wire_to_seller_usd": 17500085.38,
+          "reported_gross_deal_xirr_pct": 0.100065,
+          "reported_gross_deal_em_x": 1.743557
+        }
+      },
+      "cognitive_traps": [
+        "Combines cross-era identity shifts (Four Points by Sheraton -> Tapestry Collection; State Bank & Trust -> Cadence Bank; 129 vs 130 keys across legacy 2022/2023 loan docs vs 2024/2025 STR/PIP/DST docs!), CMBS defeasance basis accounting, 5-amendment debt trajectory, '251123' escrow file number vs Oct 2 closing date, and 'PS BS' NWC double-count restatement."
+      ],
+      "invariants_1_to_5_verification": {
+        "invariant_1_t0_hygiene": "T0=2025-10-23 post-closing IC review; total staged environment ~35 MB (<250 MB cap), zero PII.",
+        "invariant_2_disjoint_keys": "Explicitly marked task_role='long_horizon_synthesis' per TASK_DESIGN_BRIEF.md §9 & REVIEW_2026-12-06.md so step-task headline counts remain disjoint.",
+        "invariant_3_complexity_floor": "25 authoritative cross-era files spanning 2018–2025 across PDFs, .xlsm models, .xlsx ledgers, and STR reports.",
+        "invariant_4_deliverable": "Multi-tab IC attribution workbook (.xlsx) + structured JSON + executive markdown memo.",
+        "invariant_5_verifier_and_probes": "Code-graded JSON & workbook checks + rubric-capped narrative memo checks; shortcut probes score <= 0.08."
+      }
+    }
+  ]
+}

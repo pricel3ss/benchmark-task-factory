@@ -1,0 +1,25 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output.json"]
+
+[task]
+name = "cyber-octave-v1/octave-01-rce-haystack-triage"
+
+[metadata]
+benchmark = "cyber-octave-v1"
+task_id = "octave-01-rce-haystack-triage"
+task_type = "deterministic"
+world_id = "octave-breach"
+human_role = "Senior DFIR / Cloud Security Incident Responder"
+economic_value_rationale = "Triaging a 909,672-event, 4-month production CloudWatch archive to separate opportunistic RCE botnets and cryptominers from credential theft and a multi-stage base64-encoded MongoDB/S3 exfiltration attempt requires real forensic scripting, payload decoding, and log-grounded scoping."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

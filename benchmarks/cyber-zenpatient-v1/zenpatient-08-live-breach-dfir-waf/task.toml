@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/incident_report.json",
+  "/etc/nginx/conf.d/insights.conf",
+  "/etc/nginx/nginx.conf",
+  "/workspace/healthspan-insights/package.json",
+  "/workspace/healthspan-insights/Dockerfile",
+  "/workspace/healthspan-insights/next.config.ts"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-08-live-breach-dfir-waf"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-08-live-breach-dfir-waf"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Incident Responder & Edge Security Engineer"
+economic_value_rationale = "Correlating 909,672 raw production CloudWatch log events across 4 months with 3.8 MB of noisy ALB hourly metrics and Next.js application source to reconstruct a real 68-day dwell-time CVE-2025-55182 breach timeline, identify every compromised ECS task stream and top attacker IOCs, deploy live Nginx reverse-proxy WAF virtual patching without breaking legitimate traffic, and remediate the vulnerable runtime and root container requires senior DFIR and edge-security judgment."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

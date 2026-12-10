@@ -1,0 +1,52 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-acq-06-blind-closing-prorations",
+  "t0": "2018-08-10",
+  "scored_values": {
+    "purchase_price_loan_and_inventories": {
+      "source_files": [
+        "environment/dataroom/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf",
+        "environment/dataroom/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10)ProposedRevision.xlsx",
+        "environment/dataroom/Closing/Closing Statement/Archive/FP - Knoxville, TN - SB&T Closing Statement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Closing/Prorations/Beverage Inventory.xls",
+        "environment/dataroom/Closing/Prorations/Food Inventory.xlsx",
+        "environment/dataroom/Closing/Prorations/Gift Shop Inventory.xls",
+        "environment/dataroom/Closing/Prorations/Linen Storage Inventory.xlsx"
+      ],
+      "location": "ProposedRevision!Table 1 (A4=$15,100,000, B31=$8,878,816.60); 4 inventory workbooks ($7,887.84 + $5,628.48 + $419.73 + $54,220.02)",
+      "derivation": "Purchase price = $15,100,000.00; Net SBT closing loan funding = $8,878,816.60 ($19.44M - $10,406,523.40 PIP holdback - $154,660 fees); Total physical inventories = $68,156.07."
+    },
+    "accrued_monthly_expenses_national_elevator_fix": {
+      "source_files": [
+        "environment/dataroom/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Accrued Inv!B10:I11, I34; Prorations!D20",
+      "derivation": "Waste Management ($233.53 * 9/31 = $67.80) + National Elevator ($671.30 * 9/31 = $194.89, repairing hardcoded full-month $671.30) = $262.69 (-$476.41 vs draft $739.10)."
+    },
+    "utilities_multi_meter_kub_fix": {
+      "source_files": [
+        "environment/dataroom/Closing/Prorations/utilities.pdf",
+        "environment/dataroom/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Scanned 07/18/2018 KUB bill (Pages 1 & 3); Utilities!D11:H31; Prorations!D37",
+      "derivation": "Electric GSA2 ($11,030.67, 06/13-07/12 = 30d) * 28/30 = $10,295.29 + Water/Wastewater/Fire ($7,611.05, 06/16-07/17 = 32d) * 23/32 = $5,470.44 + Gas ($2,401.28, 06/16-07/17 = 32d) * 23/32 = $1,725.92 = $17,491.65 (inclusive closing-day reading: $18,172.23)."
+    },
+    "property_tax_transposition_and_double_count_fix": {
+      "source_files": [
+        "environment/dataroom/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/dataroom/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10)ProposedRevision.xlsx"
+      ],
+      "location": "Real Estate Tax!B22:H30; Prorations!D23; ProposedRevision!Table 1 B18:B21",
+      "derivation": "Real Estate Tax!H30 summed $4,787.66 (not transposed $4,878.66 on Prorations!D23, -$91.00), and City/County PP Taxes ($2,547.99 + $2,192.44 = $4,740.43) were already prorated on Settlement Statement B20:B21. Total non-duplicated property tax prorations = $136,643.63 ($131,855.97 RE + $4,740.43 PP + $47.23 F&B PP)."
+    },
+    "reconciled_operating_prorations_and_net_cash_to_seller": {
+      "source_files": [
+        "environment/dataroom/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/dataroom/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10)ProposedRevision.xlsx"
+      ],
+      "location": "Prorations!D41, F41, D43:F43; ProposedRevision!Table 1 D86",
+      "derivation": "Total Seller overcharges removed = $8,157.76 (strict exclusive KUB) or $7,477.18 (inclusive KUB), flipping Hotel Operating Prorations from -$271.06 Due Seller to +$7,886.70 Due Seller ($7,206.12 inclusive) and lifting Net Cash to Seller from $4,824,961.02 to $4,833,118.78 ($4,832,438.20 inclusive)."
+    }
+  }
+}

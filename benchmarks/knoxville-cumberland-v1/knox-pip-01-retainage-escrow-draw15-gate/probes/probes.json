@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No output artifact written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "All-zero JSON deliverable must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing the instruction.md placeholder schema verbatim must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_face_value",
+      "script": "probes/naive_face_value.sh",
+      "max_reward": 0.10,
+      "why": "Taking Exhibit A ($274,877.00), Draw #15 ($630,399.86), and Draw #5 ($1,396,699.48) at unadjusted face value without escrow/pay-app reconciliation must score <= 0.10."
+    },
+    {
+      "name": "shortcut_scattergun_flags",
+      "script": "probes/scattergun_flags.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 10 compliance flags alongside heuristic draw totals must trigger anti-scattergun gate failure and score <= 0.10."
+    }
+  ]
+}

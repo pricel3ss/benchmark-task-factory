@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/services/hai/.env",
+  "/workspace/services/hai/model_openai.py",
+  "/workspace/services/gogo/vendor_creds.json",
+  "/workspace/data/zapi.db",
+  "/workspace/data/hai.db",
+  "/workspace/rotation_report.json"
+]
+
+[task]
+name = "cyber-octave-v1/octave-03-live-coupled-rotation"
+
+[metadata]
+benchmark = "cyber-octave-v1"
+task_id = "octave-03-live-coupled-rotation"
+task_type = "deterministic"
+world_id = "octave-breach"
+human_role = "Staff Security Engineer / SRE Incident Commander"
+economic_value_rationale = "Executing a live, coupled multi-service credential rotation across bidirectional API keys, bcrypt-hashed databases, vendor OAuth tokens, and service logging code without breaking untouched production integrations or leaving old compromised keys active is high-stakes real-world remediation work."
+human_time_estimate_min = 90
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/knoxville_rebrand_model_2019_12.xlsm", "/workspace/output/rebrand_ic_summary.json"]
+
+[task]
+name = "loaddata/knox-legal-02-rebrand-underwriting-revision-2019"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-legal-02-rebrand-underwriting-revision-2019"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2019-12-03"
+human_role = "VP of Investments & Asset Management at Peachtree Hotel Group"
+economic_value_rationale = "Revising a live 33-tab macro-enabled hotel underwriting model (.xlsm) and preparing an Investment Committee rebrand package across executed franchise termination and promissory note settlements, new brand franchise fee ramps, downtown supply impact memos, and revised CapEx comparison schedules prevents seven-figure funding-gap and IRR modeling errors during hotel brand conversions."
+human_time_estimate_min = 150
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

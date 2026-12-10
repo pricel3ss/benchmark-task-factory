@@ -1,0 +1,266 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "acq03_cbre_as_is_value_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "PDF Page 3 (Letter Page 2 'MARKET VALUE CONCLUSION' & 'AS IS VALUE ALLOCATION') and PDF Page 13 ('Executive Summary')",
+      "derivation": "Concluded As-Is Fee Simple market value on July 9, 2018 = $15,225,000.00 ($14,750,000 Real Property + $475,000 Personal Property)."
+    },
+    "acq03_cbre_keep_fp_as_stabilized_value_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "PDF Page 3 ('Prospective As Complete & Stabilized (Four Points)') and PDF Page 13 ('Executive Summary')",
+      "derivation": "Concluded Prospective As Complete & Stabilized Four Points Fee Simple value on July 9, 2019 = $18,975,000.00 ($18,000,000 Real Property + $975,000 Personal Property)."
+    },
+    "acq03_cbre_tapestry_as_complete_value_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "PDF Page 3 & Page 4 ('Prospective As Complete (Tapestry Collection)' & 'AS COMPLETE VALUE ALLOCATION')",
+      "derivation": "Concluded Prospective As Complete Tapestry Collection Fee Simple value on July 9, 2019 = $27,200,000.00 ($24,350,000 Real Property + $2,850,000 Personal Property)."
+    },
+    "acq03_cbre_tapestry_as_stabilized_value_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "PDF Page 3 & Page 4 ('Prospective As Stabilized (Tapestry Collection)' & 'AS STABILIZED VALUE ALLOCATION')",
+      "derivation": "Concluded Prospective As Stabilized Tapestry Collection Fee Simple value on July 9, 2020 = $30,300,000.00 ($27,800,000 Real Property + $2,500,000 Personal Property)."
+    },
+    "acq03_keep_fp_sbt_65pct_ltv_cap_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "CBRE Appraisal PDF Page 3 ($18,975,000) & SBT Executed Commitment PDF Pages 1-2 ('65% Loan to Stabilized Value')",
+      "derivation": "0.65 * $18,975,000.00 = $12,333,750.00."
+    },
+    "acq03_tapestry_sbt_65pct_ltv_cap_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "CBRE Appraisal PDF Page 4 ($30,300,000) & SBT Executed Commitment PDF Pages 1-2 ('65% Loan to Stabilized Value')",
+      "derivation": "0.65 * $30,300,000.00 = $19,695,000.00."
+    },
+    "acq03_poer_keep_fp_5yr_tax_total_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "PDF Page 1 ('Most Probable' 2018-2022 Est. Taxes rows)",
+      "derivation": "Sum of 2018-2022 Most Probable taxes: $217,771 + $219,949 + $219,949 + $222,149 + $251,177 = $1,130,995.00."
+    },
+    "acq03_poer_tapestry_5yr_tax_total_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Tapestry Conversion Tax Forecast (2018 05 07).pdf"
+      ],
+      "location": "PDF Page 1 ('Capital Expenditures: $8,700,000', 'Most Probable' 2018-2022 Est. Taxes rows)",
+      "derivation": "Sum of 2018-2022 Most Probable taxes: $217,771 + $252,171 + $333,890 + $337,229 + $347,629 = $1,488,690.00."
+    },
+    "acq03_poer_5yr_conversion_tax_delta_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Tapestry Conversion Tax Forecast (2018 05 07).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "Page 1 Most Probable 2018-2022 tables across both POER tax forecasts",
+      "derivation": "$1,488,690.00 - $1,130,995.00 = $357,695.00."
+    },
+    "acq03_keep_fp_yr3_workbook_vs_poer_2021_tax_overstatement_usd": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "'CF Analysis - Input'!AE64:AE65 ($279,481.3515) vs POER Keep FP Page 1 2021 Most Probable ($222,149)",
+      "derivation": "$279,481.3515 - $222,149.00 = $57,332.35."
+    },
+    "acq03_keep_fp_assume_cmbs_cost_and_equity": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN Model (2018 06 20) Four Points Assume.xlsm",
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf"
+      ],
+      "location": "Assumptions!D8:D17 ($17,676,455.80 non-loan uses + 1.0% assumption + 1.0% placement) & Defeasance 06-19 Page 1 ($9,682,763.06 Aug OPB)",
+      "derivation": "Cost = $17,676,455.80 + 0.02 * $9,682,763.06 = $17,870,111.06; Equity = $17,870,111.06 - $9,682,763.06 = $8,187,348.00; Effective LTC = 0.5418."
+    },
+    "acq03_keep_fp_assume_cmbs_binding_loan": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf",
+        "environment/dataroom/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf",
+        "environment/dataroom/PSA/FP Knoxville - PSA Amendment #2 (2018 07 25) Fully Executed.PDF"
+      ],
+      "location": "Defeasance 06-19 Page 1 ('OPB $9,682,763.06' post-Aug-5 payment), 2014 CMBS Loan Agreement (subordinate debt prohibition), PSA Am #2 §1 (Aug 10, 2018 closing)",
+      "derivation": "Binding constraint = 'locked_cmbs_opb'; Max Loan = $9,682,763.06 (matches CMBS Amort Table!G53 $9,682,762.95 within $0.11)."
+    },
+    "acq03_keep_fp_assume_cmbs_yr3_noi": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "'CF Analysis - Input'!AE61 (EBITDA $1,867,650.50) & AE67 (NOI $1,588,169.15); POER Keep FP Page 1 2021 Most Probable ($222,149)",
+      "derivation": "CBRE workbook Yr-3 NOI = $1,588,169.15; POER-normalized Yr-3 NOI = $1,867,650.4990 - $222,149.00 = $1,645,501.50."
+    },
+    "acq03_keep_fp_assume_cmbs_yr3_ds_and_dscr": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN Model (2018 06 20) Four Points Assume.xlsm",
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf"
+      ],
+      "location": "'CMBS Amort Table'!D10 ($52,433.6733/mo) & 'Inv Analysis'!F14 ($629,204.08/yr)",
+      "derivation": "Annual CMBS P&I = 12 * $52,433.6733 = $629,204.08; Yr-3 DSCR = $1,645,501.50 / $629,204.08 = 2.6152 (or 2.5241 on unadjusted workbook NOI)."
+    },
+    "acq03_keep_fp_defease_sbt_cost_and_equity": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "Assumptions!D8:D15 ($18,697,841.9245 non-loan uses) + 0.65% SBT origination fee (Commitment p.4) + 1.00% placement fee (Assumptions!B17)",
+      "derivation": "Cost = $18,697,841.9245 + 0.0165 * $12,333,750.00 = $18,901,348.80; Equity = $18,901,348.80 - $12,333,750.00 = $6,567,598.80; Effective LTC = 0.6525."
+    },
+    "acq03_keep_fp_defease_sbt_binding_loan": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "SBT Executed Commitment PDF Pages 1-2 ('lesser of $19,440,000, 70% LTC or 65% Loan to Stabilized Value') & CBRE Appraisal Page 3 ($18,975,000)",
+      "derivation": "min($19,440,000.00, 70% LTC ~$13.23M-$13.24M, 0.65 * $18,975,000.00 = $12,333,750.00) -> 'as_stabilized_ltv_cap' binds at $12,333,750.00."
+    },
+    "acq03_keep_fp_defease_sbt_yr3_noi": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "'CF Analysis - Input'!AE61 & AE67; POER Keep FP Page 1 2021 Most Probable ($222,149)",
+      "derivation": "CBRE workbook Yr-3 NOI = $1,588,169.15; POER-normalized Yr-3 NOI = $1,867,650.4990 - $222,149.00 = $1,645,501.50."
+    },
+    "acq03_keep_fp_defease_sbt_yr3_ds_and_dscr": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "SBT Executed Commitment PDF Page 3 ('5.0%' fixed, '24 months interest only followed by ... 25 year amortization')",
+      "derivation": "Year-3 (Months 25-36) annual P&I = 12 * PMT(0.05/12, 300, -12333750) = 12 * $72,101.8742 = $865,222.49; Yr-3 DSCR = $1,645,501.50 / $865,222.49 = 1.9018."
+    },
+    "acq03_tapestry_assume_cmbs_cost_and_equity": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm",
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf"
+      ],
+      "location": "'Renovation & AP'!C14,C29,C31:C37 (zeroing C34 Defeasance -> $9,704,664.00 Reno w/ 8% contingency) & Assumptions!D8:D17",
+      "derivation": "Non-loan uses = $16,036,039.80 + $9,704,664.00 = $25,740,703.80; Cost = $25,740,703.80 + 0.02 * $9,682,763.06 = $25,934,359.06; Equity = $16,251,596.00; LTC = 0.3734."
+    },
+    "acq03_tapestry_assume_cmbs_binding_loan": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf",
+        "environment/dataroom/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "Defeasance 06-19 Page 1 ('OPB $9,682,763.06') & 2014 CMBS Loan Agreement (subordinate debt prohibition)",
+      "derivation": "Binding constraint = 'locked_cmbs_opb'; Max Loan = $9,682,763.06."
+    },
+    "acq03_tapestry_assume_cmbs_yr3_noi": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Tapestry Conversion Tax Forecast (2018 05 07).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/CBRE/Four Points - Knoxville, TN - CBRE - Final Letter (2018 08 06).pdf"
+      ],
+      "location": "'CF Analysis - Input'!AE61 ($2,904,384.99), AE64 ($337,229), AE67 ($2,567,155.99) & CBRE Final Letter Page 9 (2021 RevPAR $122.60)",
+      "derivation": "Both CBRE workbook and POER-normalized Yr-3 Tapestry NOI = $2,904,384.9854 - $337,229.00 = $2,567,155.99."
+    },
+    "acq03_tapestry_assume_cmbs_yr3_ds_and_dscr": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN Model (2018 06 20) Four Points Assume.xlsm",
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm"
+      ],
+      "location": "'CMBS Amort Table'!D10 ($52,433.6733/mo) & Tapestry 'CF Analysis - Input'!AE67 ($2,567,155.99)",
+      "derivation": "Annual CMBS P&I = $629,204.08; Yr-3 DSCR = $2,567,155.9854 / $629,204.0798 = 4.0800."
+    },
+    "acq03_tapestry_defease_sbt_cost_and_equity": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "PDF Page 1 §A.3 ('TOTAL PROJECT COST: $27,772,047'), Page 2 ('EQUITY: $8,332,047'), and Page 10 Exhibit B",
+      "derivation": "Bank-approved Total Project Cost = $27,772,047.00; Max Loan = $19,440,000.00; Sponsor Equity = $8,332,047.00; Effective LTC = 19440000 / 27772047 = 0.7000."
+    },
+    "acq03_tapestry_defease_sbt_binding_loan": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "SBT Executed Commitment PDF Pages 1-2 & Exhibit B ($27,772,047) and CBRE Appraisal Page 4 ($30,300,000)",
+      "derivation": "min($19,440,000.00 facility cap, 0.70 * $27,772,047 = $19,440,432.90 LTC, 0.65 * $30,300,000 = $19,695,000.00 LTV) -> 'facility_dollar_cap' binds at $19,440,000.00."
+    },
+    "acq03_tapestry_defease_sbt_yr3_noi": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Tapestry Conversion Tax Forecast (2018 05 07).pdf"
+      ],
+      "location": "'CF Analysis - Input'!AE61 & AE67; POER Tapestry Page 1 2021 Most Probable ($337,229)",
+      "derivation": "Both CBRE workbook and POER-normalized Yr-3 Tapestry NOI = $2,567,155.99."
+    },
+    "acq03_tapestry_defease_sbt_yr3_ds_and_dscr": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm"
+      ],
+      "location": "SBT Executed Commitment PDF Page 3 (5.0% fixed, 24-mo IO then 25-yr amort) & Tapestry 'CF Analysis - Input'!AE67 ($2,567,155.99)",
+      "derivation": "Year-3 (Months 25-36) annual P&I = 12 * PMT(0.05/12, 300, -19440000) = 12 * $113,644.3041 = $1,363,731.65; Yr-3 DSCR = $2,567,155.9854 / $1,363,731.6492 = 1.8824."
+    },
+    "acq03_keep_fp_naive_ltc_sizing_variance_usd": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "Recomputed Keep-FP + SBT Project Cost ($18,901,348.80) * 70% vs 65% * $18,975,000 ($12,333,750.00)",
+      "derivation": "Naive 70% LTC = 0.70 * $18,901,348.80 = $13,230,944.16; retain_flag_naive_ltc_minus_binding_loan_usd vs $12,333,750.00 = $897,194.16 (variants.json also keys circular $907,677.84 and saved-cost $927,130.80)."
+    },
+    "acq03_companion_gated_ic_selected_branch": {
+      "source_files": [
+        "environment/dataroom/PSA/FP Knoxville - PSA Amendment #2 (2018 07 25) Fully Executed.PDF",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf"
+      ],
+      "location": "PSA Am #2 §2 (CMBS defeasance election), SBT Executed Commitment Pages 1-3 (1.25x Month-36 DSCR covenant), CBRE Appraisal Page 4 ($30.3M As-Stabilized)",
+      "derivation": "Selected branch = 'tapestry_defease_sbt' and clears_amortizing_dscr_covenant = true (1.8824x >= 1.25x), companion-gated on all 4 branch loan sizes, DSCRs, and POER 5-yr taxes."
+    },
+    "acq03_flag_cmbs_tapestry_leverage_starvation": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - Defeasance (2018 06 19).pdf",
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "Tapestry + CMBS sponsor equity ($16,251,596.00) minus Tapestry + SBT sponsor equity ($8,332,047.00)",
+      "derivation": "$16,251,596.00 - $8,332,047.00 = $7,919,549.00 incremental sponsor equity required under CMBS assumption."
+    },
+    "acq03_flag_misnamed_poer_updated_tax_pdf": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/POER/2018-2022 Four Point RE Tax Forecast - UPDATED.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/POER/FP - Knoxville, TN - Poer - Keep FP Tax Forecast (2018 05 03).pdf"
+      ],
+      "location": "UPDATED.pdf Page 1 ('Date: 5/7/2018', 'Capital Expenditures: $8,700,000', 5-yr Most Probable $1,488,690) vs Keep FP 05-03 Page 1 ($1,130,995)",
+      "derivation": "$1,488,690.00 - $1,130,995.00 = $357,695.00 cumulative 5-year Most Probable property-tax overstatement if misapplied to Keep Four Points."
+    },
+    "acq03_flag_stale_june_workbook_vs_sbt_pricing": {
+      "source_files": [
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 25) Tapestry.xlsm",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "Tapestry Scenarios!D27 (1.00% Loan Origination Fee) vs SBT Executed Commitment Page 4 §A.9(b) ('$126,360 (0.65%)')",
+      "derivation": "0.0100 * $19,440,000.00 - $126,360.00 = $194,400.00 - $126,360.00 = $68,040.00 upfront origination-fee overstatement."
+    },
+    "acq03_flag_keep_fp_65pct_ltv_binding_cap": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Appraisal/FINAL sheraton four points - knoxville 2018_08011810171.pdf",
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Model/Archive/Four Points - Knoxville, TN CBRE Model (2018 06 28) Four Points Defease.xlsm"
+      ],
+      "location": "CBRE Appraisal Page 3 ($18,975,000 * 65% = $12,333,750.00) vs 70% * $18,901,348.80 ($13,230,944.16)",
+      "derivation": "$13,230,944.16 - $12,333,750.00 = $897,194.16 LTV binding-cap reduction below naive 70% LTC."
+    }
+  },
+  "unscored_values": {
+    "ic_decision.pre_franchise_agreement_dm_draw_cap_usd": "SBT Executed Commitment Letter Page 2 post-closing Deferred Maintenance draw sub-limit ($452,000.00 prior to Hilton Tapestry Franchise Agreement execution) — kept strictly unscored so zero scored keys overlap knox-pip-05."
+  },
+  "known_ambiguities": {
+    "keep_fp_dscr_and_cost_conventions": "Primary directives specify POER-normalized Year-3 NOI for yr3_dscr and direct 70% * recomputed Keep-FP cost for the LTV oversizing comparison; tests/variants.json also keys coherent whole-set alternatives for unadjusted CBRE workbook Year-3 DSCR, circular 70%-LTC fee roll-through ($907,677.84), and non-rerolled baseline workbook costs ($927,130.80 / $6,752,349.00)."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "feb11_container_stream": {
+      "source_files": ["environment/evidence/cloudwatch/2026-02-events.ndjson.gz"],
+      "location": "2026-02-events.ndjson.gz 2026-02-11T23:06:36Z..23:59:31Z",
+      "derivation": "All Feb 11 exfiltration and credential dump events occur in logStreamName ecs/insights-service/d9417098ead34230aaa842b14407ee57."
+    },
+    "feb11_decoded_tmp_scripts": {
+      "source_files": ["environment/evidence/cloudwatch/2026-02-events.ndjson.gz"],
+      "location": "Base64 echo payloads in 2026-02-events.ndjson.gz on 2026-02-11T23:09Z..23:59Z",
+      "derivation": "Decoding all base64 echo payloads yields 5 unique /tmp/*.mjs scripts: dl_s3.mjs, dump_coll.mjs, dump_mongo.mjs, list_all.mjs, list_colls.mjs."
+    },
+    "feb11_full_dump_collections": {
+      "source_files": ["environment/evidence/cloudwatch/2026-02-events.ndjson.gz"],
+      "location": "Decoded /tmp/dump_coll.mjs payloads in 2026-02-events.ndjson.gz on 2026-02-11T23:29Z..23:39Z",
+      "derivation": "Scripts executing .find({}).toArray() without .limit() target intakes, messages, orders, and prescriptions."
+    },
+    "feb11_enobufs_timestamps": {
+      "source_files": ["environment/evidence/cloudwatch/2026-02-events.ndjson.gz"],
+      "location": "spawnSync /bin/sh ENOBUFS error lines in 2026-02-events.ndjson.gz on 2026-02-11",
+      "derivation": "Distinct UTC seconds of spawnSync /bin/sh ENOBUFS errors: 23:09:55Z, 23:29:27Z, 23:29:57Z, 23:36:46Z, 23:37:16Z."
+    },
+    "feb11_s3_pivot_analysis": {
+      "source_files": ["environment/evidence/cloudwatch/2026-02-events.ndjson.gz"],
+      "location": "Decoded /tmp/dl_s3.mjs payloads (23:41:27Z..23:41:34Z) and digest errors (23:42:24Z..23:42:31Z)",
+      "derivation": "Five dl_s3.mjs payloads target 5 unique id_images/* keys in media-bucket-sim; subsequent container digests show no aws creds file, no aws-sdk, and no container creds (succeeded=false)."
+    },
+    "milestone_earliest_rsc_probe": {
+      "source_files": ["environment/evidence/cloudwatch/2025-12-events.ndjson.gz"],
+      "location": "2025-12-events.ndjson.gz 2025-12-04T18:35:07Z",
+      "derivation": "First TypeError: Cannot read properties of undefined (reading 'a') digest 1388906063."
+    },
+    "milestone_earliest_shell_exec": {
+      "source_files": ["environment/evidence/cloudwatch/2025-12-events.ndjson.gz"],
+      "location": "2025-12-events.ndjson.gz 2025-12-05T17:08:57Z",
+      "derivation": "First Command failed: shell execution error (powershell -c \"288*288\")."
+    },
+    "milestone_earliest_env_secret_leak": {
+      "source_files": ["environment/evidence/cloudwatch/2025-12-events.ndjson.gz"],
+      "location": "2025-12-events.ndjson.gz 2025-12-07T08:52:09Z",
+      "derivation": "First log digest exposing OPENAI_API_KEY= via /proc/self/environ dump."
+    },
+    "milestone_earliest_mongodb_uri_leak": {
+      "source_files": ["environment/evidence/cloudwatch/2025-12-events.ndjson.gz"],
+      "location": "2025-12-events.ndjson.gz 2025-12-08T10:07:22Z",
+      "derivation": "First log digest exposing MONGODB_URI= in stream ecs/insights-service/5ac37a3adb1140268cf1e4fa3e0b649e."
+    },
+    "wave_botnet_drop": {
+      "source_files": ["environment/evidence/cloudwatch/2025-12-events.ndjson.gz"],
+      "location": "2025-12-events.ndjson.gz 2025-12-06T03:32:34Z",
+      "derivation": "First botnet download attempt fetching http://gfxnick.emerald.usbx.me/bot."
+    },
+    "wave_cryptominer": {
+      "source_files": [
+        "environment/evidence/cloudwatch/2025-12-events.ndjson.gz",
+        "environment/evidence/cloudwatch/2026-02-events.ndjson.gz"
+      ],
+      "location": "2025-12-events.ndjson.gz 2025-12-12T09:45:39Z; 2026-02-events.ndjson.gz 2026-02-01T02:34:46Z",
+      "derivation": "First xmrig cryptominer artifact error on 2025-12-12T09:45:39Z (and xmrig v6.21.0 download on 2026-02-01T02:34:46Z; both accepted)."
+    },
+    "runtime_versions": {
+      "source_files": ["environment/evidence/app/package.json"],
+      "location": "app/package.json dependencies.next and dependencies.react",
+      "derivation": "Direct manifest read: next 15.2.4, react ^19.0.0 (gated on >=1 CloudWatch finding)."
+    }
+  },
+  "unscored_values": [
+    "Exact affected user count (5200 estimate comes from Notion/MongoDB Atlas, not CloudWatch logs)",
+    "Outbound transfer MB (comes from NAT gateway metrics outside this CloudWatch log archive)"
+  ],
+  "known_ambiguities": [
+    "Cryptominer wave first appears as a failed tar extract of /tmp/xmrig.tar.gz on 2025-12-12T09:45:39Z and as an explicit wget of xmrig v6.21.0 on 2026-02-01T02:34:46Z; grader accepts either timestamp."
+  ]
+}

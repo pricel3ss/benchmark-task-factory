@@ -1,0 +1,23 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_template_defaults",
+      "script": "probes/guess_all_false.sh",
+      "max_reward": 0.10,
+      "why": "Submitting the blank null template from instruction.md must score 0.00."
+    },
+    {
+      "name": "shortcut_file_stats_no_joins",
+      "script": "probes/file_stats.sh",
+      "max_reward": 0.10,
+      "why": "A script using only line counts, grep for HasRole/IsStaff, and generic flags without joining DB events to gateway logs must score <= 0.10."
+    }
+  ]
+}

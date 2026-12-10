@@ -1,0 +1,622 @@
+{
+  "schema": "knoxville_task_pitches_v1",
+  "world_id": "knoxville-cumberland-house",
+  "shard_id": "shard1_acq_2018",
+  "author": "excavator-acq",
+  "era": "Era 1 — 2018 Acquisition, 57/61 .xlsm Underwriting Matrix, 411-File DD, Engineering/PCA/Appraisal/Tax Reports, PSA + 2 Amendments & August 10, 2018 Closing",
+  "files_inspected_summary": {
+    "shard1_total_files_audited": 741,
+    "xlsm_underwriting_models_tabulated": 57,
+    "pii_tax_hr_cip_files_accessed": 0,
+    "extra_guest_folio_pii_alerts_for_exclusion": [
+      "Closing/Prorations/AR & Advance Deposits.pdf (contains individual hotel guest names on OPERA Guest Ledger / Deposit folios printed 09-AUG-2018 04:27 AM — NEVER stage in environment/; freeze Guest Ledger=$35,643.96 and Advance Deposits=$90,519.66 from Night Audit Input tab)",
+      "Due Diligence/Financials/FP - Knoxville, TN - Advance Deposits (2018 06 04).pdf (contains guest reservation names — NEVER stage in environment/)"
+    ]
+  },
+  "t0_internal_metadata_audit_warnings": [
+    {
+      "path": "Committee Memo/Four Points - Knoxville, TN - Committee Memo (2018 08 14).docx",
+      "filename_date": "2018-08-14",
+      "internal_ooxml_modified": "2018-09-27T00:00:00Z",
+      "builder_rule": "Do NOT stage in tasks with T0 < 2018-09-27; stage_guard.py catches the 2018-09-27 internal dcterms:modified timestamp. Use Archive/Four Points - Knoxville, TN - Committee Memo (2018 08 14).pdf (2018-08-15) only if T0 >= 2018-08-15."
+    },
+    {
+      "path": "Closing/Invoices/Glankler Brown legal invoice.docx",
+      "filename_date": null,
+      "internal_ooxml_modified": "2018-08-10T16:27:00Z",
+      "builder_rule": "Safe at T0 >= 2018-08-10."
+    },
+    {
+      "path": "Due Diligence/Third Parties/CBRE/FP - Knoxville, TN - CBRE Appraisal (2018 08 01).pdf",
+      "filename_date": "2018-08-01",
+      "internal_pdf_creation_date": "2018-08-01",
+      "zip_entry_mtime": "2019-03-01",
+      "builder_rule": "Internal PDF metadata is 2018-08-01 (passes stage_guard.py at T0 >= 2018-08-01; reset OS filesystem mtime to 2018-08-01 when copying from unpacked archive)."
+    },
+    {
+      "path": "Due Diligence/Financials/Knoxville TT 0618.xls",
+      "filename_date": "2018-06",
+      "internal_print_footer_date": "2018-07-26T07:52:14",
+      "zip_entry_mtime": "2018-12-27",
+      "builder_rule": "Safe at T0 >= 2018-07-26; reset OS filesystem mtime to 2018-07-26 when staging."
+    }
+  ],
+  "portfolio_orthogonality_matrix": {
+    "description": "All 7 Shard 1 pitches are step/domain tasks with 100% mutually disjoint answer keys (zero shared scored cells or JSON fields).",
+    "disjoint_key_domains": {
+      "acq-closing-settlement-defeasance-audit": "Aug 10, 2018 Title master closing statement & AST 51-CUSIP CMBS defeasance / SBT-ACB dual-note wire settlement + 18 closing invoices.",
+      "acq-cutoff-prorations-trueup-audit": "PSA Art. I & VI 12:01 AM hotel operating prorations, KUB meter-cycle accruals, prepaid service invoices, and physical F&B/Linen/Gift Shop inventory 120-day true-up.",
+      "acq-debt-brand-counterfactual-matrix": "2x2 Capital-Structure (Assume 2014 CMBS vs Defease + Syndicated SBT/ACB) x Brand (Keep Four Points vs Convert to Hilton Tapestry) binding loan sizing, CBRE 4-premise LTV caps, POER tax regimes, and Mo-36 DSCR covenant matrix.",
+      "acq-mep-pca-capex-reconciliation": "Cross-modal ABB Mechanical vs Terracon PCA (Draft & Final) vs Partner ALTA/Zoning vs Knoxville Deferred Maintenance.xlsx vs SBT $452K pre-FA CapEx draw schedule & physical contradiction audit.",
+      "acq-xlsm-t12-roll-and-ic-audit": "Live 33-tab .xlsm surgical historical roll (YE 2016 / Restated YE 2017 / June 2018 T-12 + STR June 2018) and repair of the -$14,041 Telephone Expense sign-flip (+$28,566 T-12 NOI inflation) & $1,125 2017 restatement bugs.",
+      "acq-vendor-contracts-transition-liability": "July 12, 2018 Inspection-Period expiration contract assumption state machine across 3 assumption schedules and 75+ pages of underlying vendor agreements & noncancelable equipment leases.",
+      "acq-historical-pnl-gl-str-tax-tieout": "2015-2018 Dual-Entity (White Avenue + C-Twelve/MK's) Quality-of-Earnings tie-out across restated P&Ls, GL fixed-asset/CapEx Watkins Uiberall AJEs, STR #53785 TrevPOR reporting gap, and City/County RE vs Personal Property tax bills."
+    }
+  },
+  "pitches": [
+    {
+      "task_id": "acq-closing-settlement-defeasance-audit",
+      "title": "August 10, 2018 Master Closing Settlement, 51-CUSIP CMBS Defeasance & Dual-Note Wire Audit",
+      "persona": "Real Estate Private Equity Closing VP / Transaction Counsel",
+      "archetype": "closing_room_settlement_and_defeasance_audit",
+      "modality": "hybrid_pdf_xlsx_docx_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-08-10",
+      "estimated_env_mb": 48,
+      "staged_environment": {
+        "include_folders": [
+          "PSA/ (all May drafts/redlines + 05-29 Executed PSA + 06-27 First Amendment + 07-25 Second Amendment + 07-30 Assignment)",
+          "Closing/ (08-03..08-09 draft cost statements + morning draft 'FP - Knoxville, TN - Closing Statement (2018 08 10).pdf' + 'FP - Knoxville, TN - Loan Closing Statement (2018 08 10).pdf' + 'Escrow Holdback Agt.PDF' + 'Post-Closing Matters Agt.PDF' + 'Final Executed Portfolio - Four Points Sheraton Final.xlsx')",
+          "Closing/Invoices/ (all 18 vendor/legal/affiliate invoice PDFs/DOCs/DOCXs)",
+          "Due Diligence/Sellers Debt/ (2014 Bancorp/CGCMT 2015-GC27 CMBS Loan Agreement, 01. Promissory Note.pdf, Trepp/Bloomberg summaries)",
+          "Lender/CMBS Defeasance/ (05-14, 05-31, 06-19, 07-03 AST defeasance estimates + 08-09 Final Statement of Costs)",
+          "Lender/SBT Loan/ (06-18 draft & 07-18 Executed Commitment Letter, 08-10 Executed Loan Agreement, SBT $14.44M Note, ACB $5.00M Note, Friedman Completion Guaranty)"
+        ],
+        "withheld_files": [
+          "Closing/FP - Knoxville, TN - ProposedRevision.xlsx",
+          "Closing/FP - Knoxville, TN - Fully Executed Closing Statement (2018 08 10).pdf",
+          "Model/MA/Four Points - Knoxville, TN CBRE Model (2018 08 09).xlsm",
+          "Model/MA/Four Points - Knoxville, TN CBRE Model (2018 08 10)Closing.xlsm",
+          "Model/M/Four Points - Knoxville, TN CBRE Model (2018 08 10)FourPoints.xlsm",
+          "Model/MA/Four Points - Knoxville, TN CBRE Model (2018 09 19).xlsm",
+          "Model/M/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+          "Committee Memo/*"
+        ],
+        "pii_exclusions": [
+          "All knoxville_pii_blocklist.json rules (Lender/SBT Loan/CIP's & Beneficial Interest Forms/*, CMBS Assumption Borrower Info/005/006/REO/W-9s, Closing/Prorations/AR & Advance Deposits.pdf)"
+        ]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires cross-referencing a 4-document PSA amendment chain, a 2014 CMBS Promissory Note's Act/360 Payment-Date accrual mechanics, a 51-CUSIP Treasury defeasance portfolio cash-flow waterfall, a syndicated dual-note construction/bridge loan agreement, and 18 raw closing invoices to catch live closing-table errors.",
+        "q2_distributed_domain_judgment": "Synthesizes >= 14 authoritative files across 5 folders (PSA/, Closing/, Closing/Invoices/, Sellers Debt/, Lender/) with conflicting draft numbers, stale loan balances, wrong-property legal bills, and duplicate affiliate reimbursements.",
+        "q3_economic_stakes": "$399,119.92 in gross closing-statement corrections ($375,000 omitted Seller Escrow Holdback + $10,989.93 double-counted CMBS August interest + $5,150.99 wrong-hotel legal decoy + $179.00 duplicate affiliate charge + $19,696.72 split Seller/Buyer legal invoice + $28,500 Baker McKenzie invoice)."
+      },
+      "cognitive_traps": [
+        "1.Sequential Contract State-Machine: Base 05-29 PSA required Buyer to assume the 2014 CMBS loan ($15.1M price, $250K deposit, §4.12 $375K 9-month Escrow Holdback); 07-25 Second Amendment replaced CMBS assumption with Seller CMBS Defeasance at Purchaser's cost (reasonable fees + securities premium), while 07-30 Assignment transferred Buyer to PHVIF II Knoxville, LLC (with a recital date typo calling Second Amendment 'June 27, 2018').",
+        "2.Exact Cutover & Day-Count Accrual Math: Title's morning 08-10 draft charged Buyer $919,979.24 Defeasance Premium ($10,602,693.21 51-CUSIP securities cost minus $9,682,713.97 Aug 5 OPB) PLUS $26,864.29 for '22 remaining days of August interest (Aug 10-31 @ 4.54%/360 on stale $9,682,763.06 OPB)'. Because Final Executed Portfolio.xlsx funds the ENTIRE Sep 5, 2018 $52,433.67 CMBS payment (including Seller's pre-closing August interest), charging Buyer full $919,979.24 plus 22 days double-charged Buyer $10,989.93 (9 calendar days Aug 1-9 @ 4.54%/360; whereas under Note §1.1's actual 5th-to-4th Interest Period, Seller's pre-closing accrual Aug 5-9 was 5 days = $6,105.52 and Aug 5 OPB was $9,682,713.97 vs stale $9,682,763.06 leaving a $49.09 cash deposit / $0.02 22-day interest rounding diff).",
+        "3.Unfiltered Invoice Haystack + Wrong-Deal Decoy + Affiliate Double-Billing: Closing/Invoices/ contains 'FP - Knoxville, TN - Eckert Seamans Invoice (2018 08 07).pdf' ($5,150.99), which despite its Knoxville filename bills for 'FAIRFIELD INN CHARLOTTESVILLE ABC LICENSE' (Virginia ABC), AND 'Hospitality Softnet Intelligence Report ($179.00)' billed twice across PHC Reimbursement Invoice ($1,033.63) and PHVIF II Revised Invoice ($235,329.00 superseding $225,329.00 08-06 invoice after adding $10,000 Waller ABC trust deposit).",
+        "4.Syndicated Dual-Note Funding & Holdback Reconciliation: Title's morning draft omitted the mandatory §4.12 $375,000.00 Seller Escrow Holdback (Outside Claims Date May 13, 2019; 125% pending-claim reserve) and Glankler Brown's $19,696.72 split ($2,500.00 Buyer defeasance opinion per Am #2 / $17,196.72 Seller sale counsel); SBT's $19,440,000 facility ($14,440,000 SBT [74.279835%] + $5,000,000 Atlantic Capital Bank [25.720165%]) holds back $10,406,523.40 undistributed PIP proceeds and deducts $154,660.00 lender closing fees to wire exactly $8,878,816.60 net proceeds."
+      ],
+      "verified_ground_truth_and_sources": {
+        "purchase_price_usd": {"value": 15100000.00, "source": "PSA/FP - Knoxville, TN - PSA (2018 05 29)Executed.pdf §2.1"},
+        "earnest_money_deposit_usd": {"value": 250000.00, "source": "Executed PSA §2.2(a); Loan Closing Statement / Draft Closing Statement Receipt #200350805"},
+        "cmbs_actual_opb_aug5_2018_usd": {"value": 9682713.97, "source": "Lender/CMBS Defeasance/Statement of Costs (08-09 FINAL) & Final Executed Portfolio ($10,602,693.21 - $919,979.24)"},
+        "cmbs_stale_estimate_opb_usd": {"value": 9682763.06, "source": "Defeasance Cash Deposit $49.09 + $9,682,713.97; generates $26,864.29 for 22 days @ 4.54%/360"},
+        "defeasance_securities_cost_51_cusips_usd": {"value": 10602693.21, "source": "Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx SUMMARY!F2 ($10,529,964.36 principal + $72,728.85 accrued)"},
+        "defeasance_cash_deposit_usd": {"value": 49.09, "source": "Final Executed Portfolio SUMMARY!F3"},
+        "defeasance_gross_third_party_fees_and_cash_usd": {"value": 51049.09, "source": "AST $15,000 + Alston & Bird $15,000 + Wells/CTC Custodial $9,500 + K&L Gates $4,000 + Causey CPA $3,500 + Chatham $2,500 + Kanarfogel $1,500 + Cash $49.09 (plus $15,000 servicer fee retained from $25,000 deposit -> $10,000 deposit credit)"},
+        "double_counted_9day_cmbs_interest_credit_usd": {"value": 10989.93, "source": "9 days (Aug 1-9) * $9,682,763.06 * 0.0454 / 360 = $10,989.936 -> $10,989.93"},
+        "adjusted_buyer_defeasance_premium_usd": {"value": 908989.31, "source": "$919,979.24 - $10,989.93"},
+        "note_actual_5day_seller_accrual_aug5_to_aug9_usd": {"value": 6105.52, "source": "01. Promissory Note.pdf §1.1 Interest Period (5th to 4th): 5 days (Aug 5-9) * $9,682,713.97 * 0.0454 / 360"},
+        "omitted_seller_escrow_holdback_usd": {"value": 375000.00, "source": "Executed PSA §4.12 & Closing/FP - Knoxville, TN - Escrow Holdback Agt.PDF §2 (Outside Claims Date 2019-05-13)"},
+        "glankler_brown_split_usd": {"buyer_usd": 2500.00, "seller_usd": 17196.72, "total_usd": 19696.72, "source": "Closing/Invoices/Glankler Brown legal invoice.docx & Second Amendment §3"},
+        "excluded_wrong_property_invoice_usd": {"value": 5150.99, "vendor": "Eckert Seamans Cherin & Mellott, LLC", "source": "Closing/Invoices/FP - Knoxville, TN - Eckert Seamans Invoice (2018 08 07).pdf (Fairfield Inn Charlottesville VA ABC License)"},
+        "duplicate_affiliate_line_item_usd": {"value": 179.00, "item": "Hospitality Softnet Intelligence Report", "source": "Billed in both PHC Reimbursement Invoice 8.7.18 ($1,033.63) and PHVIF II Revised Invoice 2018-08-09 ($235,329.00)"},
+        "sbt_acb_loan_facility_breakdown": {
+          "total_commitment_usd": 19440000.00,
+          "sbt_note_a_usd": 14440000.00,
+          "acb_note_b_usd": 5000000.00,
+          "undistributed_pip_proceeds_usd": 10406523.40,
+          "gross_closing_advance_usd": 9033476.60,
+          "lender_closing_deductions_usd": 154660.00,
+          "net_wire_to_title_usd": 8878816.60,
+          "sbt_pro_rata_gross_advance_usd": 6709950.47,
+          "acb_pro_rata_gross_advance_usd": 2323526.13,
+          "source": "Loan Closing Statement (2018 08 10).pdf + SBT Loan Agreement (2018 08 10).pdf + SBT/ACB Promissory Notes"
+        },
+        "reconciled_settlement_totals": {
+          "buyer_equity_wire_at_closing_usd": 8082047.00,
+          "total_buyer_charges_and_credits_usd": 17357731.06,
+          "net_cash_disbursed_to_seller_usd": 4824961.02
+        }
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/closing_settlement_audit.json"],
+        "sections": [
+          "defeasance_reconciliation (portfolio_cost, actual_opb, unadjusted_premium, calendar_9day_overlap, note_5day_interest_period_accrual, adjusted_closing_premium)",
+          "syndicated_loan_funding (total_loan, sbt_share_pct, acb_share_pct, undistributed_pip_reserve, lender_fees_deducted, net_title_wire)",
+          "settlement_adjustments (escrow_holdback_seller_charge, glankler_brown_buyer_charge, glankler_brown_seller_charge, baker_mckenzie_buyer_charge, buyer_equity_wire, seller_net_cash)",
+          "invoice_exceptions_flags (capped at max_flags=5, keyed by normalized invoice filename + dollar_amount + exception_type: wrong_property_decoy, duplicate_billing, superseded_invoice)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "100% exact match (+/- $0.05) on adjusted_closing_premium ($908,989.31), net_title_wire ($8,878,816.60), escrow_holdback_seller_charge ($375,000.00), and seller_net_cash ($4,824,961.02).",
+        "companion_gates": "Each invoice flag scores 0 unless accompanied by its exact dollar amount ($5,150.99 Eckert Seamans, $179.00 Softnet duplicate, $225,329.00 superseded PHVIF II 08-06 invoice) and classification.",
+        "variants_pre_keyed": "Both calendar-month 9-day convention ($908,989.31 settled) and Note §1.1 5th-to-4th Interest Period 5-day convention ($6,105.52 Seller accrual) explicitly requested in separate schema fields so zero convention ambiguity exists.",
+        "mandatory_probes_cap_0_10": ["empty", "morning_draft_unmodified", "partial_defaults", "headline_corrupt_no_holdback", "flag_spam_all_18_invoices"]
+      }
+    },
+    {
+      "task_id": "acq-cutoff-prorations-trueup-audit",
+      "title": "PSA Section 6.1(m) 120-Day Hotel Operating Prorations, Utility Meter-Cycle & Physical Inventory True-Up Audit",
+      "persona": "Hospitality Asset Management Controller / Post-Closing Audit Director",
+      "archetype": "forensic_proration_and_inventory_trueup",
+      "modality": "hybrid_xls_xlsx_scanned_pdf_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-08-15",
+      "estimated_env_mb": 34,
+      "staged_environment": {
+        "include_folders": [
+          "PSA/ (Executed PSA 05-29 + First Amendment 06-27 + Second Amendment 07-25 + Assignment 07-30)",
+          "Closing/Fully Executed Closing Statement (2018 08 10).pdf & Post-Closing Matters Agt.PDF & Escrow Holdback Agt.PDF",
+          "Closing/Prorations/ (Proration Schedule Template 08 10 18.xls, Food Inventory.xlsx, Beverage Inventory.xls, Gift Shop Inventory.xls, Linen Storage Inventory.xlsx, Bank Counts.pdf, Prepaids.pdf, Pro Rata.pdf, Room Revenue Report.pdf, utilities.pdf — EXCLUDING AR & Advance Deposits.pdf!)",
+          "Due Diligence/Taxes/Real Estate Tax/ (City RE Tax 2017.pdf, County RE Tax 2017.pdf)",
+          "Due Diligence/Utilities/ (2017-2018 KUB historical bills)",
+          "Due Diligence/Contracts/ (Contracts Assumption 06-18, 07-10, 07-12 Final + underlying vendor agreements)"
+        ],
+        "withheld_files": [
+          "All post-2018-08-15 files across the archive",
+          "Committee Memo/Four Points - Knoxville, TN - Committee Memo (2018 08 14).docx (internal dcterms:modified 2018-09-27)"
+        ],
+        "pii_exclusions": [
+          "Closing/Prorations/AR & Advance Deposits.pdf (EXCLUDED — contains guest folio names; Night Audit Input!C13=$35,643.96 and C15=$90,519.66 are frozen agreed PMS control totals per instruction)",
+          "Due Diligence/Financials/FP - Knoxville, TN - Advance Deposits (2018 06 04).pdf (EXCLUDED — guest names)",
+          "All knoxville_pii_blocklist.json rules"
+        ]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires reading scanned multi-meter KUB utility bills, 19 pages of scanned vendor invoices, physical count sheets, and multi-tab inventory workbooks against PSA Art. I ('Cut-Off Time = 12:01 A.M.', '2.5 Par' Operating Equipment) and Art. VI (§6.1(c),(d),(e),(i),(m) unopened-supplies-only rule).",
+        "q2_distributed_domain_judgment": "Synthesizes 16 spreadsheets, scanned PDFs, tax receipts, and executed closing/PSA contracts where Seller's $271.06 net credit hides 7 cross-document errors totaling >$60,000 in Buyer's favor.",
+        "q3_economic_stakes": "> $60,000 net post-closing §6.1(m) cash true-up recovery from Seller / $375,000 Holdback Escrow before the 120-day contractual bar."
+      },
+      "cognitive_traps": [
+        "1.Personal Property Tax Digit Transposition + Title Double-Credit: Real Estate Tax!H30 computes $4,787.66 (221/365 Seller days Jan 1-Aug 9 across City PP $2,547.99 + County PP $2,192.44 + City F&B PP $25.43 + County F&B PP $21.80), which Seller transposed as hardcoded $4,878.66 (+$91.00 error) on Prorations!D23 — AND First American Title ALREADY credited Buyer $2,547.99 + $2,192.44 = $4,740.43 separately on lines 20-21 of Fully Executed Closing Statement (leaving only $47.23 F&B PP uncredited, so Buyer was double-credited $4,831.43)!",
+        "2.Scanned KUB Multi-Meter Billing Cycle & 12:01 AM Cut-Off Error: Utilities tab assumes all 3 meters billed 06/13-07/12 (30 days) and charges Seller 29 days (07/13-08/10, wrongly charging Seller for Buyer's closing day Aug 10!). Scanned utilities.pdf proves only Electric ($11,030.67) ran 06/13-07/12 (30 days -> 28 Seller days 07/13-08/09 = $10,295.29 vs $10,662.98), whereas Gas ($2,401.28) and Water/Sewer ($7,611.05) ran 06/16/18-07/17/18 (32 days -> 23 Seller days 07/18-08/09 = $1,725.92 Gas and $5,470.44 Water/Sewer vs $2,321.24 and $7,357.35), overcharging Seller by $2,849.91!",
+        "3.PSA §1.1 (2.5 Par) & §6.1(i) (Unopened Only) Inventory Violation + Hardcoded Plugs & Broken Formulas: Seller credited itself $54,220.02 (Linen Storage Inventory.xlsx) for ALL in-room, laundry, cart, and storage linens (plus a $5.01 hardcoded plug in M20=$2,550.09 vs 1,524*$1.67=$2,545.08) despite PSA §1.1 including 2.5 turns in the $15.1M Purchase Price (9 items are BELOW par!) and §6.1(i) reimbursing ONLY unopened cases ($0 eligible linen credit, or storage-above-par sensitivity); Beverage Inventory.xls credits open bar bottles/fractional pours while Row 125 (Amberbock) has broken formula F125=D1239 ($0.00) and Rows 184/187 hardcode Extended=$0.00; Food Inventory.xlsx sums only Sheet1 ($5,628.48, with hardcoded J309=$16.89 on 0 cases) while ignoring/leaving #DIV/0! on Dry Stock and Spices tabs.",
+        "4.Accrued Inv Formula Overwrite & Scanned Prepaids Invoice Mismatches: Accrued Inv!I11 (National Elevator $671.30 for Aug 1-31) overwrote ROUND(H11*G11,2) with =+B11 (charging Seller 100% = $671.30 instead of 9/31 days = $194.89, a $476.41 error); Prepaids Row 21 (In10sity Finance $55.00) entered 09/01/18-09/30/18 ($55.00 credit) when Prepaids.pdf p. 14 Invoice #18846 (dated 7/1/2018) was for JULY 2018 (expired pre-closing -> $0.00); Prepaids Row 22 (Knoxville Chamber $497.00, p. 15) entered 10/21/17-10/20/18 ($98.04) instead of invoice term 2/1/2018-1/31/2019 (and Chamber membership was not on Buyer's assumed contracts list)."
+      ],
+      "verified_ground_truth_and_sources": {
+        "baseline_net_due_purchaser_usd": {"value": 271.06, "source": "Proration Schedule Template 08 10 18.xls Prorations!D43 ($123,018.72 Due Purchaser - $122,747.66 Due Seller)"},
+        "pp_tax_true_schedule_total_usd": {"value": 4787.66, "source": "Real Estate Tax!H30 ($2,547.99 + $2,192.44 + $25.43 + $21.80)"},
+        "pp_tax_net_remaining_due_purchaser_after_closing_stmt_usd": {"value": 47.23, "source": "$4,787.66 minus $4,740.43 ($2,547.99 + $2,192.44) already credited on Fully Executed Closing Statement lines 20-21 (variance = -$4,831.43 to Due Purchaser)"},
+        "kub_corrected_utilities_due_purchaser_usd": {
+          "electric_28d_usd": 10295.29,
+          "water_sewer_23d_usd": 5470.44,
+          "gas_23d_usd": 1725.92,
+          "total_utilities_usd": 17491.65,
+          "variance_vs_template_usd": -2849.92,
+          "source": "Closing/Prorations/utilities.pdf meter read dates (06/13-07/12 Electric 30d; 06/16-07/17 Gas & Water 32d) through Aug 9 (PSA §1.1 12:01 AM Aug 10 cutoff)"
+        },
+        "accrued_inv_corrected_due_purchaser_usd": {
+          "waste_management_9_of_31d_usd": 67.80,
+          "national_elevator_9_of_31d_usd": 194.89,
+          "total_accrued_inv_usd": 262.69,
+          "variance_vs_template_usd": -476.41,
+          "source": "Accrued Inv!B10:I11 (fixing I11 from +B11 to ROUND(9 * 671.30 / 31, 2))"
+        },
+        "linen_disallowed_credit_to_seller_usd": {
+          "template_seller_credit_usd": 54220.02,
+          "hardcoded_m20_plug_usd": 5.01,
+          "psa_eligible_unopened_credit_usd": 0.00,
+          "variance_to_buyer_favor_usd": 54220.02,
+          "source": "Executed PSA §1.1 (Operating Equipment 2.5 turns included in Purchase Price) & §6.1(i) (reimburse unopened cases only); Linen Storage Inventory.xlsx"
+        },
+        "prepaids_expired_in10sity_disallowance_usd": {"value": -55.00, "source": "Prepaids!I21 vs Prepaids.pdf p. 14 Invoice #18846 dated 7/1/2018"},
+        "house_banks_physical_count_tieout_usd": {"value": 2549.88, "gm_bank_shortage_vs_1750_par_usd": -793.97, "source": "Bank Counts.pdf ($956.03 GM bank + $1,343.85 F&B bank + $250.00 shift drawer)"},
+        "closing_night_half_room_rev_and_tax_due_purchaser_usd": {"half_room_rev_usd": 5607.17, "half_room_tax_usd": 932.56, "source": "Room Revenue Report.pdf (Aug 9 night: 121 occ rooms, $11,214.34 room rev) & PSA §6.1(e)"}
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/proration_trueup_audit.json"],
+        "sections": [
+          "category_reconciliations (utilities, personal_property_taxes, accrued_monthly_invoices, prepaid_contracts, linen_inventory, food_and_beverage_inventory, house_banks_and_night_audit)",
+          "net_trueup_settlement (closing_stmt_net_due_purchaser_271_06, corrected_due_purchaser, corrected_due_seller, corrected_net_due_purchaser, net_120day_trueup_payment_from_seller)",
+          "audit_discrepancy_flags (capped at max_flags=10, keyed by tab_or_file + line_item + exact_dollar_error)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "100% match on corrected KUB utilities ($17,491.65), net remaining PP tax after Closing Statement double-credit ($47.23), corrected Accrued Inv ($262.69), PSA-disallowed Linen credit ($0.00 vs $54,220.02), and direction/amount of net §6.1(m) cash true-up.",
+        "companion_gates": "Each discrepancy flag only scores if paired with its exact source file/tab and dollar variance.",
+        "variants_pre_keyed": "variants.json keys strict PSA §6.1(i) unopened-storeroom F&B inventory vs corrected-formula full-storeroom F&B inventory, and assumed-contracts-only Prepaids (excluding non-assumed Knoxville Chamber $98.04) vs date-corrected Chamber ($261.27), as coherent whole-set variants.",
+        "mandatory_probes_cap_0_10": ["empty", "unchanged_271_06", "naive_template_formulas_only", "headline_corrupt", "flag_spam"]
+      }
+    },
+    {
+      "task_id": "acq-debt-brand-counterfactual-matrix",
+      "title": "2x2 Debt (Assume 2014 CMBS vs. Defease + SBT/ACB) x Brand (Keep Four Points vs. Hilton Tapestry) Sizing & Covenant Matrix",
+      "persona": "Hospitality Private Equity Investment Committee Director",
+      "archetype": "capital_structure_and_brand_counterfactual_decision",
+      "modality": "hybrid_xlsm_pdf_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-08-06",
+      "estimated_env_mb": 72,
+      "staged_environment": {
+        "include_folders": [
+          "PSA/ (Executed PSA 05-29 + Am #1 06-27 + Am #2 07-25 + Assignment 07-30)",
+          "Debt Memo/ (05-15..05-22 memos + Archive)",
+          "LOI/",
+          "Model/ (June 2018 Peachtree/CBRE baseline branches <= 2018-06-28 + working_counterfactuals.xlsx/json template; withholding July/Aug Tapestry & 08-10 FourPoints models)",
+          "Due Diligence/Sellers Debt/ (2014 CMBS Loan Agreement, Note, Trepp/Bloomberg)",
+          "Lender/CMBS Assumption/ (Wells Fargo Assumption Application 05-31/06-05/06-19 — EXCLUDING personal Borrower Info/005/006/REO/W-9s!)",
+          "Lender/CMBS Defeasance/ (05-14..07-03 AST Defeasance estimates)",
+          "Lender/SBT Loan/ (06-18 Draft Commitment + 07-18 Executed Commitment Letter + Docs to Appraiser 07-03)",
+          "Due Diligence/Third Parties/CBRE/ (06-27 Draft Letter, 08-01 Appraisal Report, 08-06 Final Letter)",
+          "Due Diligence/Third Parties/POER/ (05-03 Keep FP Tax Forecast, 05-07 Tapestry Conversion Tax Forecast, plus misnamed '2018-2022 Four Point RE Tax Forecast - UPDATED.pdf')",
+          "Due Diligence/Operations/ (Preliminary Four Points PIP 05-14 & V2 06-05, Franchise Readiness Scorecard 07-19)"
+        ],
+        "withheld_files": [
+          "All Model/ files dated >= 2018-07-16 (including 08-05..08-10 Tapestry/Closing/FourPoints & 09-24 Closingv2)",
+          "Lender/SBT Loan/08-10 Executed Loan Agreement & Closing/*",
+          "Committee Memo/*"
+        ],
+        "pii_exclusions": ["All knoxville_pii_blocklist.json rules"]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires evaluating four coupled capital-structure x brand branches under multi-constraint lender sizing (min(70% LTC, 65% CBRE As-Stabilized LTV, $19,440,000) vs locked 2014 CMBS OPB + 1% assumption fee), two distinct POER property-tax assessment regimes, and Month-36 1.25x amortizing DSCR covenants.",
+        "q2_distributed_domain_judgment": "Synthesizes >= 12 documents across 6 folders, including catching a real $1,059,687.31 LTV over-sizing error that Peachtree's own analyst committed in CBRE Model (2018 08 10)FourPoints.xlsm and a misnamed POER tax PDF decoy.",
+        "q3_economic_stakes": "Determines $19.44M vs $9.68M-$12.33M debt sizing, $6.80M-$15.19M sponsor equity requirement, and ~1,100+ bps Levered IRR spread (25.5%-27.2% vs 13.7%-18.9%)."
+      },
+      "cognitive_traps": [
+        "1.The Hidden 65% As-Stabilized LTV Binding Cap on Keep-Four-Points + SBT: SBT's 07-18 Executed Commitment sizes the loan to the LESSER of $19,440,000, 70% LTC, or 65% of CBRE As-Stabilized Appraised Value. CBRE's 08-01 Appraisal (p. 3 / Value Conclusions) concludes As-Stabilized Tapestry = $30,300,000 (65% = $19,695,000 > $19.44M, so 70% LTC / $19.44M binds), BUT As-Stabilized Keep Four Points = $18,975,000 (65% = $12,333,750.00!). Naive 70% LTC sizing on Keep Four Points (~$19.13M cost -> $13,393,437, which Peachtree's own 08-10 FourPoints.xlsm erroneously used!) violates SBT's 65% LTV cap by $1,059,687.31!",
+        "2.Misleading POER Filename Trap: '2018-2022 Four Point RE Tax Forecast - UPDATED.pdf' (dated 05-07-2018) is named 'Four Point RE Tax Forecast - UPDATED' but its internal assessment math reflects the $8.7M-CapEx Tapestry Conversion ($217,771 -> $252,171 -> $333,890 -> $337,229 -> $347,629), identical to 'Poer - Tapestry Conversion Tax Forecast (2018 05 07).pdf', whereas actual Keep Four Points ('Poer - Keep FP Tax Forecast (2018 05 03).pdf') stays at $217,771 -> $219,949 -> $219,949 -> $222,149 -> $251,177 (a $334,473 cumulative 5-year tax trap if misapplied to Keep Four Points!).",
+        "3.CMBS Leverage Starvation vs. SBT Pre-Franchise-Agreement Draw Lock: Assuming the 2014 CMBS loan ($9,682,714 OPB @ 4.54%, 30-yr amort, 0 IO, 1% assumption fee + $13K/$17K app fees, zero additional debt permitted) avoids ~$1.03M-$1.05M AST defeasance + Marriott LD cash burn on Keep FP (~54% LTC), but starves Tapestry conversion to ~38.9% LTC ($15.19M equity, collapsing Lev IRR to ~13.7%). Conversely, SBT's 07-18 Commitment (5.00% fixed, 24-mo IO then 25-yr amort, 0.65% orig fee vs 06-18 draft 5.25%/1.00% fee) unlocks $19.44M (70% LTC on $27.77M) ONLY with a hard covenant limiting renovation draws to $452,000 (Deferred Maintenance) until an executed Hilton Tapestry Franchise Agreement is delivered.",
+        "4.Companion-Gated 4-Branch Strategic Election: The IC recommendation scores 0 unless all 4 branch binding loan amounts, required sponsor equity figures, Year-3 amortizing DSCR ratios (against SBT's 1.25x Month-36 covenant), and 5-yr POER tax totals match within strict tolerance."
+      ],
+      "verified_ground_truth_and_sources": {
+        "cbre_4_appraised_values_usd": {
+          "as_is_four_points": 15100000.00,
+          "as_stabilized_four_points": 18975000.00,
+          "as_is_subject_to_tapestry_conversion": 16200000.00,
+          "as_stabilized_tapestry": 30300000.00,
+          "source": "Due Diligence/Third Parties/CBRE/FP - Knoxville, TN - CBRE Appraisal (2018 08 01).pdf Executive Summary"
+        },
+        "sbt_65pct_ltv_caps_usd": {
+          "keep_four_points_max_loan_by_ltv_usd": 12333750.00,
+          "tapestry_max_loan_by_ltv_usd": 19695000.00,
+          "tapestry_binding_facility_cap_usd": 19440000.00,
+          "source": "Lender/SBT Loan/FP - Knoxville, TN - SBT Commitment Letter (2018 07 18)Executed.pdf (min($19.44M, 70% LTC, 65% Stabilized LTV))"
+        },
+        "sbt_executed_vs_draft_terms": {
+          "interest_rate_fixed": 0.0500,
+          "io_months": 24,
+          "amort_years": 25,
+          "term_months": 60,
+          "origination_fee_pct": 0.0065,
+          "dscr_covenant_month_36": 1.25,
+          "pre_hilton_fa_dm_draw_cap_usd": 452000.00,
+          "source": "SBT Commitment Letter (2018 07 18)Executed.pdf vs (2018 06 18) draft"
+        },
+        "poer_5yr_re_tax_totals_2018_2022_usd": {
+          "keep_four_points_schedule": [217771, 219949, 219949, 222149, 251177],
+          "keep_four_points_5yr_sum": 1130995,
+          "tapestry_conversion_schedule": [217771, 252171, 333890, 337229, 347629],
+          "tapestry_conversion_5yr_sum": 1488690,
+          "five_year_tax_delta_usd": 357695,
+          "source": "POER Keep FP (2018 05 03).pdf vs POER Tapestry Conversion (2018 05 07).pdf"
+        }
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/counterfactual_matrix.json"],
+        "sections": [
+          "branches (keep_fp_assume_cmbs, keep_fp_defease_sbt, tapestry_assume_cmbs, tapestry_defease_sbt — each with total_project_cost, binding_sizing_constraint, max_loan_usd, sponsor_equity_usd, yr3_stabilized_noi_usd, yr3_annual_debt_service_usd, yr3_dscr, poer_5yr_re_tax_usd)",
+          "ic_decision (selected_branch, pre_fa_draw_limit_usd, ltv_oversizing_trap_on_keep_fp_70ltc_usd)",
+          "flags (capped at max_flags=5, capturing misnamed POER UPDATED file, 06-18 vs 07-18 SBT commitment changes, Keep FP 65% LTV cap binding over 70% LTC)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "All 4 branch binding loan sizes, binding constraint labels, and Year-3 amortizing debt service / DSCR ratios must pass simultaneously.",
+        "companion_gates": "selected_branch ('tapestry_defease_sbt') scores 0 unless all 4 branch max_loan_usd and yr3_dscr values pass.",
+        "mandatory_probes_cap_0_10": ["empty", "naive_70pct_ltc_all_branches", "draft_0618_sbt_terms", "misnamed_poer_on_keep_fp", "flag_spam"]
+      }
+    },
+    {
+      "task_id": "acq-mep-pca-capex-reconciliation",
+      "title": "Cross-Modal MEP, PCA, ALTA/Zoning & Lender Deferred-Maintenance CapEx Scope Reconciliation",
+      "persona": "VP of Technical Services & Construction Underwriting",
+      "archetype": "cross_discipline_engineering_zoning_capex_audit",
+      "modality": "pdf_xlsx_cross_modal_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-08-07",
+      "estimated_env_mb": 95,
+      "staged_environment": {
+        "include_folders": [
+          "Due Diligence/Third Parties/Allana Buick & Bers/ (ABB Mechanical Assessment Report 06-22-2018 + Knoxville Deferred Maintenance.xlsx)",
+          "Due Diligence/Third Parties/Terracon/ (Terracon PCA Draft 06-25-2018 + Terracon PCA FINAL 07-31-2018 + Terracon Phase I ESA 06-25-2018)",
+          "Due Diligence/Third Parties/Partner/ (ALTA Survey & Partner Zoning Report 08-07-2018 FINAL)",
+          "Due Diligence/Operations/ (Preliminary PIP 05-14-2018 & V2 06-05-2018, Guestroom Inventory)",
+          "Due Diligence/Insurance/ (Estimated Rates 05-30-2018.xlsx & Loss Runs)",
+          "Lender/SBT Loan/ (07-18 Executed Commitment Letter with $452,000 Deferred Maintenance Schedule)",
+          "Debt Memo/ (05-22 Debt Memo & Conversion Budget carrying $550,000 Deferred Maintenance placeholder)"
+        ],
+        "withheld_files": [
+          "Model/MA/Four Points - Knoxville, TN CBRE Model (2018 08 07) Tapestry_Budget Sensitivity.xlsm",
+          "All Model/ files dated >= 2018-08-07",
+          "Closing/*",
+          "PIP & Renovation/* (Era 3 post-2018 execution)"
+        ],
+        "pii_exclusions": ["All knoxville_pii_blocklist.json rules"]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires reconciling conflicting physical equipment inventories, R22 refrigerant tonnage tables, building story/SF/parking counts, and immediate-vs-near-term repair scopes across mechanical engineering, PCA, zoning/ALTA survey, and lender commitment schedules.",
+        "q2_distributed_domain_judgment": "Synthesizes 9 technical/legal/financial files across 6 folders containing two huge wrong-property decoy tabs inside Knoxville Deferred Maintenance.xlsx and four direct factual contradictions between Terracon PCA and ABB/Partner.",
+        "q3_economic_stakes": "$374,000-$550,000 immediate/deferred MEP scope, $116,100 PTAC allowance ($900 x 129 keys), and a 50-space zoning parking deficiency carrying a >50% casualty reconstruction cliff."
+      },
+      "cognitive_traps": [
+        "1.Two Embedded Wrong-Property Decoy Tabs Inside Knoxville Deferred Maintenance.xlsx: Tab 1 ('Summary') is Knoxville ($402,000), Tab 2 ('Project Cost') is 'Springhill Suites & Tapestry Atlantic Station' (272 keys, 146,707 SF, $70,062,555.71 development budget!), and Tab 3 ('CIP 8.31.15') is 'Prattville-Home2 Suites' GL account 10011599999.000! Any naive workbook aggregator blows up by $70M+.",
+        "2.ABB Mechanical Equipment Table vs. Terracon PCA vs. Summary Spreadsheet Variances: ABB's itemized mechanical table totals $374,000 base ($14,500 ASAP DHW mixing valve/pump/insulation + $7,500 ST1 + $80,000 WH1/WH2/ST2 + $162,000 16 R22 split systems totaling 64.0 tons + $500 MAU1 outside air damper + $75,000 MAU1 + $30,000 RTU1 + $1,500 Test & Balance + $3,000 garage CO controls) or $414,000 with the $120,000 tankless option (+$40,000), plus $900/room ($116,100) for guestroom PTACs. By contrast, Knoxville Deferred Maintenance.xlsx rounds items up to $402,000 ($20K DHW, $90K WH/tanks, $180K splits, $75K MAU1, $30K RTU1, $2K T&B, $5K CO, omitting the $500 MAU1 damper), SBT's 07-18 Commitment adds $50,000 Misc to approve $452,000, and the underwriting models carry a stale $550,000 placeholder ($98,000 over SBT's schedule).",
+        "3.Four Direct Physical Contradictions Across Third-Party Consultants: (a) Split systems & RTU1/WH4 status: Terracon PCA budgets only 52 tons of split systems @ $1,400/ton = $72,800 (missing 12.0 tons vs ABB's 16-unit 64.0-ton inventory @ $162,000!) and flags RTU1 as INOPERABLE ($5,000 Immediate Repair I-1), whereas ABB tested RTU1 as OPERATIONAL (hail-damaged coil, $30,000 3-5 yr replacement) and found Kitchen water heater WH4 (duplicate-tagged 'WH3') OUT OF SERVICE; (b) Fire pump: Terracon PCA reports an 'electric fire pump' (echoing SimplexGrinnell's legacy contract typo) whereas ABB inspected a Patterson DIESEL fire pump; (c) Building stories & GSF: Terracon PCA states '4-story, 80,872 SF' vs ABB/CBRE/Insurance '7-story, 105,408 SF' (6 guestroom levels + lobby + subterranean garage); (d) Parking & nonconforming cliff: Terracon PCA states 79 spaces vs Partner ALTA/Zoning (08-07 FINAL) 82 spaces (24 surface/first-floor + 58 underground) against 132 required under the 9/29/2005 Certificate of Occupancy (132 rooms vs 129 current keys) = 50-space legal nonconforming deficiency (forfeited if damaged >50% of value under KZO Art. VI.F!).",
+        "4.Terracon Draft (06-25) vs. Final (07-31) PCA Revision & PIP Overlap: Deduplicating roof/EIFS/elevator/PTAC items between Terracon's $17,200 Immediate / $1,458,505 10-yr uninflated ($1,683,465 inflated) capital reserve table, ABB's MEP items, and Marriott's Preliminary PIP V2."
+      ],
+      "verified_ground_truth_and_sources": {
+        "abb_base_mep_total_usd": {"value": 374000.00, "tankless_option_total_usd": 414000.00, "ptac_129_rooms_allowance_usd": 116100.00, "r22_split_units_count": 16, "r22_split_total_tons": 64.0, "source": "ABB Mechanical Assessment (2018 06 22).pdf Cost Summary & Equipment Schedule"},
+        "dm_workbook_knoxville_summary_usd": {"value": 402000.00, "decoy_tab_project_cost_usd": 70062555.71, "source": "Knoxville Deferred Maintenance.xlsx Summary!C15 vs Project Cost!C48"},
+        "sbt_approved_dm_schedule_usd": {"value": 452000.00, "variance_vs_550k_debt_memo_usd": -98000.00, "source": "SBT Commitment Letter (2018 07 18)Executed.pdf Exhibit / Draw Schedule"},
+        "terracon_pca_final_reserves_usd": {"immediate_repairs_usd": 17200.00, "ten_year_uninflated_usd": 1458505.00, "ten_year_inflated_usd": 1683465.00, "split_system_tons_reported": 52.0, "source": "Terracon PCA Report (2018 07 31)FINAL.pdf"},
+        "partner_zoning_parking_audit": {"surveyed_spaces": 82, "first_floor_spaces": 24, "underground_spaces": 58, "required_spaces_2005_co": 132, "legal_nonconforming_deficiency_spaces": 50, "casualty_reconstruction_destruction_cliff_pct": 50.0, "source": "Partner Zoning Report (2018 08 07)FINAL.pdf"}
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/engineering_capex_reconciliation.json"],
+        "sections": [
+          "mep_budget_bridge (abb_base_374000, abb_tankless_414000, dm_summary_402000, sbt_approved_452000, debt_memo_placeholder_550000, line_item_deltas)",
+          "r22_and_dhw_technical_schedule (abb_split_count_16, abb_split_tons_64, terracon_split_tons_52, tonnage_gap_12, inoperable_water_heater_id, ptac_total_allowance_116100)",
+          "zoning_and_physical_reconciliation (authoritative_gsf_105408, pca_erroneous_gsf_80872, surveyed_parking_82, required_parking_132, parking_deficit_50, casualty_cliff_pct_50)",
+          "consultant_contradiction_and_decoy_flags (capped at max_flags=8, requiring exact file pairs + conflicting values)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "100% match on ABB base ($374,000) & tankless ($414,000) totals, SBT approved DM ($452,000), R22 split tonnage gap (64.0 vs 52.0 = 12.0 tons), and Partner parking deficit (82 vs 132 = 50 spaces).",
+        "companion_gates": "Contradiction/decoy flags score 0 unless both conflicting figures (or decoy property name + amount) match.",
+        "mandatory_probes_cap_0_10": ["empty", "sum_all_dm_xlsx_tabs_70m", "pca_numbers_only", "headline_corrupt", "flag_spam"]
+      }
+    },
+    {
+      "task_id": "acq-xlsm-t12-roll-and-ic-audit",
+      "title": "Live .xlsm June 2018 T-12 Roll, STR Benchmarking Update & Audit of the -$14,041 Telephone Expense Sign-Flip Bug",
+      "persona": "Hospitality Acquisitions Senior Associate",
+      "archetype": "live_xlsm_roll_and_model_bug_repair",
+      "modality": "live_xlsm_plus_json_audit",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-08-06",
+      "estimated_env_mb": 42,
+      "staged_environment": {
+        "include_folders": [
+          "/workspace/working_model.xlsm (built from 'CBRE Model (2018 06 25) Tapestry.xlsm' via make_working_copy_knoxville.py for 100.00% LibreOffice 26.8.3.1 formula parity)",
+          "Due Diligence/Financials/ (2015-12, 2016-12, restated 2017-12 Full Service P&L PDFs, preliminary April 'Knoxville PL (2017 12).xlsx', 'Knoxville PL 0618.xls', 'Knoxville TT 0618.xls' — EXCLUDING Advance Deposits 2018 06 04.pdf)",
+          "Due Diligence/STR/ (2014-2017 STRs + 'FP - Knoxville, TN - STR (2018 05).xlsx' + 'FP - Knoxville, TN - STR June 2018.xls')",
+          "Due Diligence/FP - Knoxville, TN - Hillsboro OR.pdf (real archive wrong-property decoy in DD root!)",
+          "Lender/SBT Loan/FP - Knoxville, TN - SBT Commitment Letter (2018 07 18)Executed.pdf",
+          "Lender/CMBS Defeasance/FP - Knoxville, TN - Defeasance (2018 07 03).pdf",
+          "Brief deal-team email/note quoting the unverified 08-05 draft T-12 GOP ($1,873,221) and T-12 Cap Rate (7.40%) for the associate to verify or correct while rolling the June 2018 model"
+        ],
+        "withheld_files": [
+          "All Model/ files dated >= 2018-07-16 (07-16, 07-26, 07-31, 08-05..08-10, 09-19, 09-24, 2019-07-31)",
+          "Closing/*",
+          "Committee Memo/*"
+        ],
+        "pii_exclusions": [
+          "Due Diligence/Financials/FP - Knoxville, TN - Advance Deposits (2018 06 04).pdf",
+          "All knoxville_pii_blocklist.json rules"
+        ]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires rolling a 33-tab hospitality private equity .xlsm workbook across non-USALI dual-entity Seller P&Ls (White Avenue + C-Twelve/MK's), multi-tab STR comp reports, and executed SBT debt terms while diagnosing two real accounting errors made by the deal team.",
+        "q2_distributed_domain_judgment": "Reconciles Seller's 'Department Profit' P&L format (where expenses are NOT explicitly printed for every line and must be derived as Revenue minus Department Profit!) against USALI departmental revenue/expense rows in 'CF Analysis - Input'.",
+        "q3_economic_stakes": "Prevents a +$28,566 (+2.62%) artificial overstatement of Going-In T-12 NOI (+19 bps cap rate distortion: 7.40% reported vs 7.21% true) and updates $19.0M+ debt sizing from 6.00%/30-yr/1.00% fee to executed SBT 5.00%/25-yr/24-mo IO/0.65% fee + $452,000 DM."
+      },
+      "cognitive_traps": [
+        "1.THE REAL -$14,041 TELEPHONE EXPENSE SIGN-FLIP BUG (+$28,566 T-12 NOI INFLATION): Knoxville TT 0618.xls reports 'Revenue' and 'Department Profit' (NOT Department Expense!). For Telephone, June 2018 T-12 Revenue = $485 and Telephone Profit = -$14,041, which means Telephone Departmental Expense = $485 - (-$14,041) = +$14,526! When the deal team rolled the 08-05..08-10 models, they entered Miscellaneous/Telephone Revenue S24 = +$485 AND entered Other Departmental Expense S34 = -$14,041 (a NEGATIVE expense!), subtracting -$14,041 from expenses and inflating T-12 GOP from $1,844,655 to $1,873,221 (+$28,566 = 2 * $14,041 + $485!) and T-12 Adjusted NOI from $1,088,368.72 to $1,116,934.72 (7.21% true T-12 Cap Rate vs 7.40% erroneous claim)!",
+        "2.Restated June 2018 vs. Stale April 2017-12 P&L ($1,125 Variance): Preliminary April 'Knoxville PL (2017 12).xlsx' carried Other Revenue = $314,354 / Total Revenue = $4,623,354 / House Profit = $1,963,285, whereas the restated June 4, 2018 'Full Service Profit and Loss Statement (2017 12).pdf' reduced Other Revenue by $1,125 to $313,229 (Total Revenue = $4,622,229, House Profit = $1,962,162).",
+        "3.Silent Historical Column Shift + STR Comp-Set Roll + Wrong-Property Decoy: Rolling 'CF Analysis - Input' historical columns from (YE 2015, YE 2016, YE 2017) to (YE 2016, Restated YE 2017, June 2018 T-12) and rolling 'Market Performance - Input' historical T-12 STR periods from May/April 2018 to June 2018 (STR June 2018.xls: Subject Occ 69.2% vs Comp 65.3% [MPI 106.0], ADR $117.43 vs Comp $124.72 [ARI 94.2], RevPAR $81.26 vs Comp $81.44 [RGI 99.8]), while ignoring DD root decoy 'Hillsboro OR.pdf'.",
+        "4.Surgical 33-Tab .xlsm Non-Regression: Updating Scenarios (5.00% rate, 25-yr amort, 2-yr IO, 0.65% orig fee) and Renovation & AP ($452,000 SBT Deferred Maintenance & 07-03 AST Defeasance) without breaking any of the 30,000+ formulas across 33 tabs."
+      ],
+      "verified_ground_truth_and_sources": {
+        "june_2018_t12_true_vs_buggy": {
+          "rooms_revenue_usd": 3796182.00,
+          "fb_revenue_usd": 441577.00,
+          "other_operated_revenue_usd": 282047.00,
+          "telephone_misc_revenue_usd": 485.00,
+          "total_revenue_usd": 4520291.00,
+          "true_telephone_dept_expense_usd": 14526.00,
+          "deal_team_buggy_s34_input_usd": -14041.00,
+          "true_total_dept_expenses_usd": 1094839.00,
+          "buggy_total_dept_expenses_usd": 1066273.00,
+          "true_t12_gop_house_profit_usd": 1844655.00,
+          "buggy_t12_gop_usd": 1873221.00,
+          "gop_and_noi_overstatement_usd": 28566.00,
+          "true_t12_adjusted_noi_after_4pct_ffe_usd": 1088368.72,
+          "buggy_t12_adjusted_noi_usd": 1116934.72,
+          "true_purchase_price_t12_cap_rate": 0.072077,
+          "buggy_purchase_price_t12_cap_rate": 0.073969,
+          "source": "Due Diligence/Financials/Knoxville TT 0618.xls vs CBRE Model (2018 08 05) Tapestry.xlsm 'CF Analysis - Input'!S21:S67"
+        },
+        "restated_2017_pnl": {
+          "other_revenue_restated_usd": 313229.00,
+          "total_revenue_restated_usd": 4622229.00,
+          "house_profit_restated_usd": 1962162.00,
+          "variance_vs_prelim_april_xlsx_usd": -1125.00,
+          "source": "Full Service Profit and Loss Statement (2017 12).pdf (2018-06-04) vs Knoxville PL (2017 12).xlsx"
+        }
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/working_model.xlsm", "/workspace/model_audit_report.json"],
+        "sections": [
+          "Live updated /workspace/working_model.xlsm (scored after fresh LibreOffice 26.8.3.1 poisoned-cache multi-pass recalc)",
+          "model_audit_report.json: t12_telephone_bug_diagnosis (reported_gop_1873221, true_gop_1844655, dollar_overstatement_28566, true_t12_noi_1088368_72, true_t12_cap_rate_0_0721), ye2017_restatement_delta (-1125.00), flags (max_flags=5)"
+        ]
+      },
+      "verifier_architecture": {
+        "six_layer_xlsm_grader": "1. Poisoned-cache fresh LibreOffice 26.8.3.1 recalc; 2. Full XML <f> formula-preservation & untouched-cell audit + zero new #REF!/#DIV/0!/#VALUE!/#NAME?; 3. 3 orthogonal Tickmark perturbation passes (Purchase Price, Yr-3 ADR, SBT Interest Rate); 4. 100% all-or-nothing critical_gate on Summary!D11:D26, J11:J13, I41:I51; 5. Companion-gated audit report + capped flags + variants.json; 6. Numeric-only reward.json.",
+        "mandatory_probes_cap_0_10": ["empty", "unchanged_0625_baseline", "partial_hardcoded_paste_no_formulas", "sign_flip_bug_unfixed", "flag_spam"]
+      }
+    },
+    {
+      "task_id": "acq-vendor-contracts-transition-liability",
+      "title": "Inspection-Period Vendor Contract Assumption State-Machine, Omitted Agreements & Noncancelable Lease Liability Audit",
+      "persona": "Hospitality M&A Legal & Operations Transition Director",
+      "archetype": "legal_operational_contract_state_machine_audit",
+      "modality": "pdf_scanned_xlsx_docx_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-07-12",
+      "estimated_env_mb": 56,
+      "staged_environment": {
+        "include_folders": [
+          "PSA/ (all May drafts/redlines + 05-29 Executed PSA + 06-27 First Amendment extending Inspection Period to July 12, 2018 at 7:00 PM EST)",
+          "FP - Knoxville, TN - Due Diligence Request - Seller Summary (2018 06 11).xlsx",
+          "Due Diligence/Contracts/ (Contracts Assumption 06-18.xlsx, 07-10 PSCompleted.xlsx, 07-12 Final.xlsx & .pdf, Vendor Summary 06-14.docx, Avendra 1-17.pdf, Safety Net W-Fi Access Points.pdf, Safety_NetAccess_Inc.pdf, safetynet access Knoxville.pdf, Simplex 1 & 2 PDFs, Waste Management.pdf, Vendor 1 (2018 06 05).pdf [40pp scanned], Vendor 2 (2018 06 05).pdf [35pp scanned])",
+          "Due Diligence/Leases/ (printworks knoxville.pdf)"
+        ],
+        "withheld_files": [
+          "PSA/Second Amendment (07-25) & Assignment (07-30)",
+          "FP - Knoxville, TN - Transition Checklist (2018 08 07).xlsx",
+          "Closing/*",
+          "All files dated > 2018-07-12"
+        ],
+        "pii_exclusions": ["All knoxville_pii_blocklist.json rules"]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires reading 75+ pages of scanned multi-vendor contract packets, equipment finance leases, and network/life-safety agreements against a 3-stage Excel assumption schedule and PSA §3.5 / §4.6 / §6.1 contract-rejection rules.",
+        "q2_distributed_domain_judgment": "Seller's 16-row Vendor Summary & Contracts Assumption table omits 4 active facility/procurement/HSIA/waste contracts present in the raw DD files, flips Ambius from Reject ('N') on 07-10 to Assume ('Y') on 07-12, and rejects a noncancelable 36-month copier finance lease.",
+        "q3_economic_stakes": "Quantifies $10,406+ remaining noncancelable lease exposure (Printworks), $7,430+/yr life-safety obligations (SimplexGrinnell), $3,558.72/yr auto-renewing HSIA support (Safety NetAccess), and an 80% procurement exclusivity covenant (Avendra) that conflicts with Hilton Tapestry conversion purchasing."
+      },
+      "cognitive_traps": [
+        "1.Four Active Contracts Present in Raw PDFs but Omitted from Seller's 16-Row Assumption Table: Seller's Vendor Summary (06-14) and Contracts Assumption (06-18 / 07-10 / 07-12) list exactly 16 vendors (Ambius, Ecolab, Printworks, National Elevator, Uniguest, DarPro, Elavon, ACFN, JBI, Stanley Doors, Alsco, Gordon Food, AAA, Prudential Security, Cardiac Science, Oracle) — completely omitting (a) Avendra Supply Chain Services Agreement (eff. 01/01/2017, 80% purchase mandate, auto-renews annually unless 60-day notice prior to Jan 1), (b) Safety NetAccess HSIA Support Agreement (eff. 11/13/2014, handwritten 1-yr initial term + auto 1-yr renewals unless 90-day prior notice, $296.56/mo = $3,558.72/yr, prior SNA consent required to assign), (c) SimplexGrinnell Fire/Life-Safety & Backflow Bundle ($7,230/yr + $200/yr), and (d) Waste Management service agreement.",
+        "2.07-10 Draft vs. 07-12 Final Election Flip: On 07-10 PSCompleted.xlsx, Peachtree marked Ambius = 'N' ('If we go away from 4 pts we wouldn't need this scent'), producing 10 Keep / 6 Reject; on 07-12 Final.xlsx (executed on the First Amendment's July 12, 2018 Inspection Period deadline), Ambius flipped to 'Y', locking 11 Assumed / 5 Rejected (Printworks, ACFN, JBI, Alsco, Gordon Food).",
+        "3.Scanned Noncancelable Equipment Finance Lease Trap (printworks knoxville.pdf): Printworks Lease #500-0510609 (Ricoh MP 4054 + Kyocera P2135dn, value $10,200.00, signed 5/18/2017, term June 2017–May 2020 = 36 monthly payments of $473.00 + tax, 90-150 day non-renewal window) explicitly states 'THIS IS A NONCANCELABLE / IRREVOCABLE AGREEMENT; THIS AGREEMENT CANNOT BE CANCELED OR TERMINATED' and prohibits assignment without Lessor's prior written consent (§5). Under PSA §4.6, because Buyer rejected Printworks ('N'), Seller remains solely liable for the remaining post-closing lease stream (22 months Aug 2018–May 2020 = $10,406.00 base payments + FMV return/buyout).",
+        "4.Handwritten Contract Modification in Scanned PDF: Safety NetAccess §1 printed 'three (3) years' is crossed out by hand to 'ONE (1)' and initialed 'DAM' (Dan McEwan), changing every renewal anniversary and 90-day termination notice deadline."
+      ],
+      "verified_ground_truth_and_sources": {
+        "listed_contracts_count": {"total": 16, "assumed_0710_draft": 10, "assumed_0712_final": 11, "rejected_0712_final": 5, "flipped_vendor_0710_to_0712": "Ambius", "source": "Contracts Assumption (2018 07 10)PSCompleted.xlsx vs (2018 07 12)Final.xlsx"},
+        "omitted_active_contracts": [
+          {"vendor": "Avendra, LLC", "effective_date": "2017-01-01", "min_purchase_pct": 80.0, "non_renewal_notice_days": 60, "source": "Avendra 1-17.pdf §2(b), §5"},
+          {"vendor": "Safety NetAccess, Inc.", "effective_date": "2014-11-13", "monthly_fee_usd": 296.56, "annual_fee_usd": 3558.72, "initial_term_years_handwritten": 1, "non_renewal_notice_days": 90, "source": "safetynet access Knoxville.pdf p. 2 & Safety_NetAccess_Inc.pdf"},
+          {"vendor": "SimplexGrinnell LP", "annual_bundle_plus_backflow_usd": 7430.00, "source": "Simplex 1 & Simplex 2 PDFs ($7,230.00 + $200.00)"},
+          {"vendor": "Waste Management", "source": "Due Diligence/Contracts/FP - Knoxville, TN - Waste Management.pdf"}
+        ],
+        "printworks_rejected_lease_exposure": {
+          "monthly_base_payment_usd": 473.00,
+          "total_term_months": 36,
+          "lease_start": "2017-06",
+          "lease_end": "2020-05",
+          "stated_equipment_value_usd": 10200.00,
+          "non_renewal_notice_window_days": [90, 150],
+          "source": "Due Diligence/Leases/FP - Knoxville, TN - printworks knoxville.pdf p. 1-2"
+        }
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/contract_assumption_audit.json"],
+        "sections": [
+          "schedule_summary (inspection_deadline_iso, assumed_vendors_final, rejected_vendors_final, flipped_vendors_0710_to_0712)",
+          "omitted_contracts_ledger (keyed by vendor, monthly_or_annual_cost, notice_days, assignment_or_exclusivity_restriction)",
+          "rejected_lease_liability (printworks_monthly_payment, remaining_payments_from_aug_2018, remaining_base_obligation_usd, liable_party_under_psa)",
+          "risk_flags (capped at max_flags=6)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "100% exact set match on final 11 assumed / 5 rejected vendors, Ambius flip, Printworks $473.00/mo x remaining term obligation assigned to Seller, Safety NetAccess $296.56/mo & 1-yr handwritten term / 90-day notice, and Avendra 80% mandate / 60-day notice.",
+        "companion_gates": "Each omitted contract entry scores 0 unless paired with its exact economic obligation ($296.56/mo, 80%, $7,430/yr) and notice period.",
+        "mandatory_probes_cap_0_10": ["empty", "only_16_excel_rows", "draft_0710_elections", "printed_3yr_sna_term", "flag_spam"]
+      }
+    },
+    {
+      "task_id": "acq-historical-pnl-gl-str-tax-tieout",
+      "title": "2015–2018 Dual-Entity Quality of Earnings: P&L Restatement, GL CapEx/AJE Audit, STR TrevPOR Anomaly & Tax Tie-Out",
+      "persona": "Transaction Advisory / Hospitality Quality-of-Earnings (QoE) Manager",
+      "archetype": "forensic_qoe_gl_str_tax_reconciliation",
+      "modality": "pdf_xls_xlsx_to_json",
+      "task_role": "domain_task",
+      "t0_cutoff": "2018-07-26",
+      "estimated_env_mb": 38,
+      "staged_environment": {
+        "include_folders": [
+          "Due Diligence/Financials/ (2015-12, 2016-12, 2017-12 Full Service P&L PDFs, Knoxville PL 2017-12.xlsx, Knoxville PL 0618.xls, Knoxville TT 0618.xls, capex historical.pdf, capex historical (detail).pdf — EXCLUDING Advance Deposits 2018 06 04.pdf)",
+          "Due Diligence/STR/ (2014-2017 STRs + STR 2018 05.xlsx + STR June 2018.xls)",
+          "Due Diligence/Taxes/Real Estate Tax/ (City RE Tax 2017.pdf, County RE Tax 2017.pdf)",
+          "Due Diligence/Taxes/Occupancy Tax/ (2017 & 2018 Occupancy Tax filings)",
+          "Due Diligence/Insurance/ (Estimated Rates 2018 05 30.xlsx)",
+          "Due Diligence/FP - Knoxville, TN - Hillsboro OR.pdf (root decoy)"
+        ],
+        "withheld_files": [
+          "All Model/* .xlsm workbooks (so the agent must compute the QoE tie-out directly from raw accounting, GL, STR, and tax records!)",
+          "Closing/*",
+          "Committee Memo/*"
+        ],
+        "pii_exclusions": [
+          "Due Diligence/Taxes/1065* & Personal Tax/* (strictly blocked per knoxville_pii_blocklist.json)",
+          "Due Diligence/Human Resources/* (strictly blocked)",
+          "Due Diligence/Financials/FP - Knoxville, TN - Advance Deposits (2018 06 04).pdf (excluded — guest names)"
+        ]
+      },
+      "economic_value_gate": {
+        "q1_not_1click_software": "Requires cross-auditing dual-entity hospitality P&Ls (White Avenue Hotel Partners + C-Twelve Partners LLC d/b/a MK's), Watkins Uiberall CPA adjusting journal entries (AJEs) across GL accounts 1510-1700 and 165089, STR #53785 monthly reporting feeds, and City/County property & occupancy tax filings.",
+        "q2_distributed_domain_judgment": "Uncovers a misnamed County tax PDF (which is actually a Personal Property receipt, not Real Estate tax!), a June 2018 STR TrevPOR reporting failure where F&B/Other revenue was reported as $0 to STR, CPA AJE reclassifications of expensed paint/mileage out of FF&E, and the P&L 'Other Capital Expenses' non-operating below-NOI bucket.",
+        "q3_economic_stakes": "Establishes true normalized 2015–June 2018 T-12 EBITDA/NOI, separates $879K-$943K/yr below-the-line 'Other Capital Expenses' (debt interest/depreciation) from actual $425,950.88 net GL FF&E additions, and verifies the $225,600.06 real-estate + personal-property tax burden."
+      },
+      "cognitive_traps": [
+        "1.Misnamed County Tax Receipt Trap ('FP - Knoxville, TN - County RE Tax (2017).pdf'): Despite being named 'County RE Tax (2017).pdf' inside Due Diligence/Taxes/Real Estate Tax/, the document is actually Knox County's TANGIBLE PERSONAL PROPERTY tax bill ($3,621.00 on $569,339 appraised / $170,802 30% commercial personal-property assessment @ $2.12/$100)! To derive true 2017 Knox County Real Estate Tax ($100,718.66), the analyst must extract the real property appraised value ($11,877,200 -> 40% Tennessee commercial RE assessment = $4,750,880) from City RE Tax (2017).pdf ($117,052.18 @ $2.4638/$100 City rate) and apply Knox County's $2.12/$100 rate ($4,750,880 * 0.0212 = $100,718.66 -> combined 2017 RE Tax = $217,770.84 + $7,829.22 City/County Hotel PP Tax = $225,600.06 vs P&L 'Leases, Insurance and Taxes' $392,329)!",
+        "2.Watkins Uiberall CPA Audit AJEs vs. P&L 'Other Capital Expenses' ($943,341): Seller's P&Ls show 'Other Capital Expenses' below NOI of $930,321 (2015), $914,228 (2016), $943,341 (2017), and $879,918 (June 2018 T-12) — which naive readers mistake for annual CapEx, whereas GL Detail ('capex historical.pdf' & 'capex historical (detail).pdf' for Accounts 1510-1700 and 165089, 1/1/2015-4/30/2018) proves actual net FF&E (#1650) additions over the entire 40-month period were $425,950.88 ($429,710.48 debits minus $3,759.60 credits, after Watkins Uiberall AJEs expensed $729.35 of paint [AJE #10: $114.02 + $235.25 + $380.08], $1,466.03 of PIP travel/mileage [AJE #9: $279.45 + $423.20 + $763.38], and $1,564.22 under-limit FA [2016 AJE] = $3,759.60 exact credits!).",
+        "3.STR #53785 June 2018 F&B/Other Non-Reporting Anomaly: In STR June 2018.xls (Tab 'TrevPOR' / Monthly Data), Seller's Rooms Revenue ties to the P&L, but for June 2018 Seller reported $0 F&B and $0 Other Revenue to STR (distorting T-12 STR TrevPOR vs Knoxville TT 0618.xls actual Total Revenue $4,520,291 / 32,670 occupied rooms = $138.36 POR!).",
+        "4.April vs. June 2017-12 Restatement & Dual-Entity Header ('C-Twelve Partners LLC / MK's' + 'White Avenue Hotel Partners'): Reconciling the -$1,125 restatement in 2017 Other Revenue ($314,354 -> $313,229) and verifying that MK's F&B operations are already consolidated inside the Full Service P&L rather than additive."
+      ],
+      "verified_ground_truth_and_sources": {
+        "re_and_pp_tax_2017_tieout": {
+          "appraised_real_property_usd": 11877200.00,
+          "tn_commercial_re_assessment_40pct_usd": 4750880.00,
+          "city_re_tax_2017_usd": 117052.18,
+          "derived_county_re_tax_2017_at_2_12_rate_usd": 100718.66,
+          "combined_2017_re_tax_usd": 217770.84,
+          "misnamed_county_pdf_actual_pp_tax_usd": 3621.00,
+          "pp_appraised_value_usd": 569339.00,
+          "pp_assessed_30pct_usd": 170802.00,
+          "source": "Due Diligence/Taxes/Real Estate Tax/FP - Knoxville, TN - City RE Tax (2017).pdf & County RE Tax (2017).pdf"
+        },
+        "gl_1650_ffe_and_wu_ajes_2015_to_apr2018": {
+          "beginning_balance_usd": 2861440.33,
+          "total_debits_usd": 429710.48,
+          "total_credits_wu_ajes_usd": 3759.60,
+          "wu_aje10_paint_expensed_usd": 729.35,
+          "wu_aje9_mileage_travel_expensed_usd": 1466.03,
+          "wu_2016_aje_under_limit_expensed_usd": 1564.22,
+          "net_change_usd": 425950.88,
+          "ending_balance_usd": 3287391.21,
+          "source": "Due Diligence/Financials/FP - Knoxville, TN - capex historical.pdf p. 1-2"
+        },
+        "historical_house_profit_and_seller_noi": {
+          "ye2015_total_rev_usd": 4437755.00,
+          "ye2015_house_profit_usd": 1877180.00,
+          "ye2016_total_rev_usd": 4789332.00,
+          "ye2016_house_profit_usd": 2120174.00,
+          "ye2017_restated_total_rev_usd": 4622229.00,
+          "ye2017_restated_house_profit_usd": 1962162.00,
+          "june2018_t12_total_rev_usd": 4520291.00,
+          "june2018_t12_house_profit_usd": 1844655.00,
+          "june2018_t12_seller_noi_before_ffe_usd": 1289407.00,
+          "source": "Full Service P&L PDFs (2015-12, 2016-12, 2017-12) & Knoxville TT 0618.xls"
+        }
+      },
+      "deliverable_schema": {
+        "output_files": ["/workspace/qoe_forensic_tieout.json"],
+        "sections": [
+          "multi_year_operating_bridge (2015, 2016, 2017_prelim, 2017_restated, june_2018_t12 — total_revenue, dept_expenses_incl_true_telephone, undistributed_expenses, house_profit_gop, seller_noi, normalized_noi_after_4pct_ffe)",
+          "capex_and_cpa_aje_audit (gl_1650_gross_additions, wu_aje_credits_breakdown, gl_1650_net_change_425950_88, pnl_below_line_other_capital_expenses_2017_943341)",
+          "property_tax_reconstruction (city_re_tax_117052_18, misnamed_county_pdf_pp_tax_3621_00, derived_county_re_tax_100718_66, combined_2017_re_tax_217770_84)",
+          "str_tieout_and_anomalies (june_2018_t12_occ_rooms, actual_trevpor_138_36, str_june_2018_missing_nonroom_rev_flag)",
+          "qoe_flags (capped at max_flags=6)"
+        ]
+      },
+      "verifier_architecture": {
+        "critical_gate": "100% match on derived 2017 County RE Tax ($100,718.66) & Combined RE Tax ($217,770.84), GL #1650 net FF&E additions ($425,950.88) & Watkins Uiberall AJE credit sum ($3,759.60), and June 2018 T-12 House Profit ($1,844,655.00).",
+        "companion_gates": "Misnamed County RE Tax flag scores 0 unless paired with $3,621.00 PP receipt amount and $100,718.66 derived true County RE tax.",
+        "mandatory_probes_cap_0_10": ["empty", "naive_county_pdf_3621_as_re_tax", "prelim_2017_xlsx_unadjusted", "pnl_943k_as_capex", "flag_spam"]
+      }
+    }
+  ]
+}

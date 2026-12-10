@@ -1,0 +1,247 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-03-dual-gc-ve-co-attribution",
+  "t0": "2021-03-15",
+  "scored_values": {
+    "pip03_acq_closing_construction_budget": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx"
+      ],
+      "location": "Sheet 'Comparison', cell B18 ('Total Construction', At Close column)",
+      "derivation": "Sum of At Close construction lines B14:B17 (1,290,000.00 + 1,939,582.61 + 650,000.00 + 550,000.00 = 4,429,582.61)."
+    },
+    "pip03_dec2019_updated_construction_budget": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx"
+      ],
+      "location": "Sheet 'Comparison', cell C18 ('Total Construction', Mitul Updated column)",
+      "derivation": "Read updated December 2019 Total Construction budget C18 = 7,965,000.00."
+    },
+    "pip03_pre_mod_construction_variance": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx"
+      ],
+      "location": "Sheet 'Comparison', cells B18 and C18",
+      "derivation": "Subtract acquisition closing construction budget from Dec 2019 updated construction budget: 7,965,000.00 - 4,429,582.61 = +3,535,417.39."
+    },
+    "pip03_feb2020_approved_construction_and_ve_reserve": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Estimates/Knoxville Tapestry Budget 20200221 - APPROVED.xlsx"
+      ],
+      "location": "Sheet 'Budget', cell C17 ('Total Construction', Approved Budget) and cells E12/E57 ('GC - Exterior VE', Accepted Cost)",
+      "derivation": "Read C17 = 7,970,643.00 (5,172,466 + 2,279,755 + 518,422) and interim accepted exterior VE net of 15% reserve E12 = -152,291.95."
+    },
+    "pip03_ralin_original_proposal": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf"
+      ],
+      "location": "Exhibit C p.13 ('Original Proposal Cost Breakdown (Exhibit D) (Dated 10/29/2019)') and Exhibit D p.14 ('Construction Cost ($)')",
+      "derivation": "Read RA-LIN's 10/29/2019 original exterior proposal cost = 2,279,755.00."
+    },
+    "pip03_ralin_accepted_ve_credit": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf"
+      ],
+      "location": "Exhibit C ('Alternate and Substitution Log', dated 03/04/2020), pp.12-13, Accepted column total",
+      "derivation": "Sum accepted VE alternates GI.1 (-139,177.00), GI.2 (-24,750.00), and GI.5 (-239,980.00) = -403,907.00."
+    },
+    "pip03_ralin_rejected_ve_alternates": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf"
+      ],
+      "location": "Exhibit C ('Alternate and Substitution Log', dated 03/04/2020), p.13, Rejected column total",
+      "derivation": "Read Exhibit C Totals row Rejected Add/Deduct = -218,253.00."
+    },
+    "pip03_ralin_executed_base_contract": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf"
+      ],
+      "location": "Article 2.1 ('Contract Price', p.1) and Exhibit C Financial Summary ('Total Contract Price', p.13)",
+      "derivation": "2,279,755.00 original proposal + (-403,907.00) accepted VE = 1,875,848.00 lump-sum contract price."
+    },
+    "pip03_abi_consolidated_contract": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/ABI Contract Tapestry Knoxville TN executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_3_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_Change_Order_1_for_Approval_20-001.pdf"
+      ],
+      "location": "ABI Executed Contract Article V §5.1 (p.3) and RA-LIN PCO #003 / Owner CO #1 Grand Total",
+      "derivation": "Read consolidated ABI interior contract sum added to RA-LIN via PCO #003 = 5,172,465.72."
+    },
+    "pip03_abi_pay_app1_sov_sum": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/SOV Breakdown Pay App #1.pdf"
+      ],
+      "location": "Pages 1-2, numbered top-level Division rows 1 through 28 plus 29? ALTNATES (dated 6/1/20)",
+      "derivation": "Sum the 17 populated top-level division/alternate totals (593,275.01 + 227,697.25 + 18,320.00 + 15,452.00 + 648,910.00 + 13,985.00 + 580,967.00 + 1,112,260.47 + 502,710.00 + 201,905.00 + 46,000.00 + 3,500.00 + 287,014.00 + 155,940.00 + 503,147.00 + 14,250.00 + 169,546.00) = 5,094,878.73."
+    },
+    "pip03_embedded_consolidation_fee": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_3_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/SOV Breakdown Pay App #1.pdf"
+      ],
+      "location": "PCO #003 Grand Total vs SOV Breakdown Pay App #1 division sum",
+      "derivation": "5,172,465.72 - 5,094,878.73 = 77,586.99 (= 1.5000% of 5,172,465.72 embedded prime consolidation fee)."
+    },
+    "pip03_abi_approved_co_count": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx"
+      ],
+      "location": "Sheet 'Sheet1', rows 11-77 (columns B-D)",
+      "derivation": "Count approved ABI Change Order rows included in the final December 21, 2020 rollup (excluding declined items) = 67."
+    },
+    "pip03_abi_approved_co_rollup": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_25_for_Approval_20-001 executed.pdf"
+      ],
+      "location": "Knoxville CO Log 2020.12.21.xlsx Sheet1!D83 and RA-LIN PCO #025 Grand Total (p.1)",
+      "derivation": "Sum of the 67 approved ABI COs rolled into RA-LIN PCO #025 / Owner CO #8 = 294,607.69."
+    },
+    "pip03_abi_direct_invoice_total": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/PHG Invoice Tapestry Hotel.pdf",
+        "environment/deal/PIP & Renovation/Draws/Draw #16/Draw #16 Invoices/American Building Interior + 02-26-2021 + 2006 + 21167 + 3000.pdf"
+      ],
+      "location": "Invoice #1906-PHG (dated 2/26/2021), p.1 TOTAL line",
+      "derivation": "Sum of the 9 post-closeout direct ABI line items (#56, #72, #73, #74, #76, #77, #78, #79, #80) = 59,320.00."
+    },
+    "pip03_post_closeout_prime_co_surcharge": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/PHG Invoice Tapestry Hotel.pdf"
+      ],
+      "location": "Invoice #1906-PHG (dated 2/26/2021), p.1 item #76 ('Extra Ra-Lin CO charge')",
+      "derivation": "Read billed line item #76 = 2,946.00 (1% surcharge on ABI's 294,607.69 approved CO rollup, rounded to whole dollars)."
+    },
+    "pip03_ralin_executed_and_voided_pco_counts": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_11_for_Approval_20-001 REV VOIDED.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_Change_Order_2_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_25_for_Approval_20-001 executed.pdf"
+      ],
+      "location": "PIP & Renovation/GC/Exterior/Contract/COC/*PCO*.pdf (#001 through #025, with #004 in Owner_Change_Order_2)",
+      "derivation": "Across numbered PCOs #001-#025 (25 total), PCO #011 ('Balcony Re-Design Credit - REV VOIDED') is voided (1 voided), leaving 24 executed PCOs."
+    },
+    "pip03_non_interior_ralin_pco_net_total": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_1_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_Change_Order_2_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Revised_PCO_16_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Revised_PCO_23_for_Approval_20-001_Tapestry.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_24_for_Approval_20-001 executed.pdf"
+      ],
+      "location": "Grand Total lines across all 22 executed non-ABI RA-LIN PCOs (#01, #02, #04-#10, #12-#24, using Revised_PCO_16 and Revised_PCO_23)",
+      "derivation": "Sum the 22 executed non-interior PCOs (5,166.00 + 9,616.00 + 75,348.27 + 8,473.50 + 1,050.00 + 17,762.85 + 1,260.00 + 14,970.90 + 2,381.40 - 3,255.90 + 3,675.00 + 1,050.00 + 2,100.00 + 10,290.00 + 892.50 + 11,812.50 + 2,299.50 + 1,417.50 + 939.75 + 9,765.00 + 41,038.20 + 6,042.75) = 224,095.72."
+    },
+    "pip03_procore_reason_owner_request": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_1_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_2_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_Change_Order_2_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_18_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Revised_PCO_23_for_Approval_20-001_Tapestry.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_24_for_Approval_20-001 executed.pdf"
+      ],
+      "location": "Procore 'CHANGE REASON: Owner Request' header on non-ABI PCOs #01, #02, #04 (in Owner CO #2), #06, #09, #14, #15, #17, #18, #19, #21, #22, #23, #24",
+      "derivation": "Count = 14 PCOs; sum = 5,166.00 + 9,616.00 + 75,348.27 + 1,050.00 + 14,970.90 + 1,050.00 + 2,100.00 + 892.50 + 11,812.50 + 2,299.50 + 939.75 + 9,765.00 + 41,038.20 + 6,042.75 = 182,091.37."
+    },
+    "pip03_procore_reason_unforeseen_condition": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_7_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_13_for_Approval_20-001.pdf"
+      ],
+      "location": "Procore 'CHANGE REASON: Unforeseen Condition' header and Grand Total on PCO #007 and PCO #013",
+      "derivation": "Count = 2 PCOs; sum = 17,762.85 (PCO #007 post-tension cable repair) + 3,675.00 (PCO #013 balcony structural redesign) = 21,437.85."
+    },
+    "pip03_procore_reason_existing_condition": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_8_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Revised_PCO_16_for_Approval_20-001.pdf"
+      ],
+      "location": "Procore 'CHANGE REASON: Existing Condition' header and Grand Total on PCO #008 and Revised PCO #016",
+      "derivation": "Count = 2 PCOs; sum = 1,260.00 (PCO #008 overhang drywall finish) + 10,290.00 (Revised PCO #016 window louvers paint) = 11,550.00."
+    },
+    "pip03_procore_reason_design_change": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_5_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_10_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_12_for_Approval_20-001 fully executed.pdf",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_20_for_Approval_20-001.pdf"
+      ],
+      "location": "Procore 'CHANGE REASON: Design Change' header and Grand Total on PCO #005, #010, #012, and #020",
+      "derivation": "Count = 4 PCOs; sum = 8,473.50 + 2,381.40 - 3,255.90 + 1,417.50 = 9,016.50."
+    },
+    "pip03_final_ralin_consolidated_contract_sum": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf",
+        "environment/deal/PIP & Renovation/Draws/Draw #15/Draw #15 Invoices/RA-LIN & Associates, Inc + 01-30-2021 + 2006 + 21086 + 3000.pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 03 08).xlsx"
+      ],
+      "location": "RA-LIN Contract Article 2.1 + sum of 24 executed PCOs (and Draw #15 RA-LIN Pay App #10 G702 Line 3)",
+      "derivation": "1,875,848.00 + 5,691,169.13 (224,095.72 + 5,172,465.72 + 294,607.69) = 7,567,017.13 (7,567,018.00 integer G702 draw basis)."
+    },
+    "pip03_total_combined_gc_spend": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 03 08).xlsx",
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/PHG Invoice Tapestry Hotel.pdf"
+      ],
+      "location": "Draw Schedule (2021 03 08).xlsx Sheet 'Summary' cell X20 (Total Construction Draws #5-#16) and contract+invoice sum",
+      "derivation": "7,567,017.13 + 59,320.00 = 7,626,337.13 exact contract+invoice basis (7,626,338.00 on Draw Schedule Summary!X20 integer G702 basis)."
+    },
+    "pip03_owner_tracker_window_transposition": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/Estimates/Archive/Knoxville Tapestry Budget 20200930.xlsx"
+      ],
+      "location": "Knoxville CO Log 2020.12.21.xlsx Sheet1!D16 (CO #6 = 110,143.00) vs Knoxville Tapestry Budget 20200930.xlsx 'ABI COC'!C8 (110,413.00)",
+      "derivation": "Owner tracker transposed digits '14' -> '41': 110,413.00 - 110,143.00 = +270.00 overstatement (+270.30 vs COP 110,142.70)."
+    },
+    "pip03_window_ve_backfire_net_impact": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf",
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Revised_PCO_16_for_Approval_20-001.pdf"
+      ],
+      "location": "RA-LIN Contract Exhibit C GI.5 (-239,980.00), ABI CO Log CO #6 (110,143.00) & CO #34 (14,779.00), and RA-LIN Revised PCO #16 (10,290.00)",
+      "derivation": "Window add-back COs = 110,143.00 + 14,779.00 + 10,290.00 = +135,212.00; net realized window VE = -239,980.00 + 135,212.00 = -104,768.00."
+    },
+    "pip03_interior_ve_and_payment_clawback_bridge": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/Offical VE Breakdown 6-25-20.xlsx",
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/PHG Invoice Tapestry Hotel.pdf"
+      ],
+      "location": "Offical VE Breakdown 6-25-20.xlsx 'VE BREAKDOWN'!C42:C46, Knoxville CO Log 2020.12.21.xlsx CO #15 (D25 = -99,577.00), and PHG Invoice item #74 (+40,000.00)",
+      "derivation": "Gross VE credit -216,559.00 + 117,000.00 lender adjustment -> executed ABI CO #15 = -99,577.00; adding +40,000.00 bi-monthly payment clawback yields -59,577.00 net realized interior VE."
+    },
+    "pip03_field_incidents_pt_gpr_and_medallion_eifs": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_7_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/PCO_18_for_Approval_20-001.pdf",
+        "environment/deal/PIP & Renovation/Reports/Knoxville Tapestry Project Status Report 7-27-20.docx"
+      ],
+      "location": "RA-LIN PCO #007 (17,762.85), ABI CO Log CO #24 (11,739.00), and RA-LIN PCO #018 (11,812.50)",
+      "derivation": "Post-tension cable repair + GPR slab scan = 17,762.85 + 11,739.00 = 29,501.85; EIFS texture over 15 columns to hide medallion bleed-through = 11,812.50."
+    },
+    "pip03_december_co_log_revision_bridge": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 12-1-20.xlsx",
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx"
+      ],
+      "location": "12-1-20.xlsx 'CO Summary'!D90 (290,855.69) & D22 (CO #12 = 9,104.25) vs 2020.12.21.xlsx Sheet1!D22 (CO #12 = 12,359.25) & D77 (CO #75 = 497.00)",
+      "derivation": "CO #12 angle stops/toilet flanges rose by 12,359.25 - 9,104.25 = +3,255.00 and CO #75 (TSAT at Market = +497.00) was added: 290,855.69 + 3,255.00 + 497.00 = 294,607.69."
+    },
+    "pip03_audit_flags_verified": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Estimates/Archive/Knoxville Tapestry Budget 20200930.xlsx",
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/SOV Breakdown Pay App #1.pdf",
+        "environment/deal/PIP & Renovation/GC/Interior/Invoices/PHG Invoice Tapestry Hotel.pdf",
+        "environment/deal/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/deal/PIP & Renovation/GC/Exterior/Contract/COC/Owner_PCO_7_for_Approval_20-001.pdf"
+      ],
+      "location": "Cross-document synthesis across 20200930 tracker, SOV Pay App #1, PHG Invoice #1906-PHG, ABI CO Log 2020.12.21, and RA-LIN PCOs #003/#007/#016",
+      "derivation": "Verify <= 6 material audit flags with zero unsubstantiated decoy codes and exact companion dollar impacts (270.00, 77,586.99, 40,000.00, 135,212.00, 29,501.85, and optional 2,946.00)."
+    }
+  }
+}

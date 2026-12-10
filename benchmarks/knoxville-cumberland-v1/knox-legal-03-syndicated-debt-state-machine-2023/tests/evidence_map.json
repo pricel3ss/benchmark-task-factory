@@ -1,0 +1,81 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "legal03_state0_origination_dates_and_allocated_fees": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Lender/Loan Documents/SB&T _ PHVIF Knoxville - SBT Loan Note (18789400_1).pdf",
+        "environment/dataroom/Lender/Loan Documents/SB&T _PHVIF Knoxville - ACB Loan Note (18789721_1).pdf",
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Closing Statement (2018 08 10) Fully Executed.PDF"
+      ],
+      "location": "Loan Agreement §§1.1, 2.3(a), 3.1(a), 4.2(a) (2018-08-10 close, 2020-09-10 Conversion Date, 2023-08-10 Maturity Date); SBT & ACB Notes p. 1 (pro-rata shares 14.44M/19.44M = 74.27983539% Lead, 5M/19.44M = 25.72016461% Co-Lender); 2018-08-10 Closing Statement p. 1 (Loan Fee allocation)",
+      "derivation": "Origination closing date = 2018-08-10; Conversion Date = 2020-09-10; Initial Maturity = 2023-08-10; Allocated Origination Fee = $93,860.00 Lead / $32,500.00 Co-Lender (raw origination commitment/note/disbursement/total-fee figures are unscored here as owned by knox-acq-01)."
+    },
+    "legal03_state1_first_amendment_deferral": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) - Fully Executed.pdf"
+      ],
+      "location": "First Amendment preamble (4th day of April, 2020) and Section 2(a) (April 10, 2020 through June 10, 2020 Deferment Period)",
+      "derivation": "Effective date = 2020-04-04; 3 monthly interest payments deferred (Apr, May, Jun 2020) and capitalized."
+    },
+    "legal03_state2_second_amendment_upsize_and_note_shift": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Note - SB&T (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Note - ACB (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Closing Statement (2020 04 14) - Executed.pdf"
+      ],
+      "location": "Second Amendment §§2-7 ($1,892,443.00 increase; 74.2798% / 25.7202% rounded shares; $10,224,443.00 Equity Requirement; 2021-03-10 Conversion Date); Executed Notes p. 1 ($15,845,696.00 Cadence / $5,486,747.00 ACB); 2020-04-14 Closing Statement p. 1 ($12,300.00 Loan Fee)",
+      "derivation": "Exact originating pro-rata on upsized commitment = $15,845,703.55 / $5,486,739.45 vs Executed Notes $15,845,696.00 / $5,486,747.00 -> $7.55 shift; $12,300.00 Loan Fee allocates $9,136.42 Cadence / $3,163.58 ACB (raw $21,332,443.00 modified commitment and $1,000,000.00 gross reimbursement are unscored here as owned by knox-pip-02)."
+    },
+    "legal03_state2_recorded_dot_mod1_tax_and_defects": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Deed of Trust (2020 04 14) - Executed.Recorded.PDF"
+      ],
+      "location": "Knox County Register of Deeds stamp p. 1 (4/16/2020, Inst. 202004160068611, M. TAX $2,176.31, RECORD FEE $45.00), Recital p. 1-2 ('Knox County, Georgia Records'), and Section 1 p. 2 ('$1,892,443.00.00')",
+      "derivation": "Recorded 2020-04-16 under Instrument 202004160068611 with $2,176.31 TN mortgage tax and $45.00 recording fee, carrying 'Knox County, Georgia Records' and '$1,892,443.00.00' drafting defects."
+    },
+    "legal03_state3_and_state4_deferral_and_stale_recitals": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf"
+      ],
+      "location": "Executed Third Amendment scan pp. 1-2 (dated 9th day of July, 2020; Recital 1 '$19,440,000.00'; §2(a) Jul 10, 2020 - Sep 10, 2020 = 3 months); Fourth Amendment Recital 1 ('$19,440,000.00'); Fifth Amendment Recital 1 (confirms Third Amendment dated July 9, 2020 and restores $21,332,443.00)",
+      "derivation": "Executed Third Amendment effective 2020-07-09 defers 3 monthly payments; Amendments [3, 4] both contain stale $19,440,000.00 principal recitals post-upsize."
+    },
+    "legal03_state5_fifth_amendment_extension_and_allocations": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville  - Modification Closing Statement (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Lender/SSB Environmental Questionnaire 1.23 FILLABLE FORM - Knoxville - Executed (2023 06 19).pdf"
+      ],
+      "location": "Fifth Amendment §2(a) ($20,012,787.03 Outstanding Loan Amount); 07.27.2023 Closing Statement p. 1 & Stipulation #2 (2023-07-27 closing date, $100,063.94 Loan Fee allocated between Cadence Bank and SouthState Bank N.A.; $106,145.44 total equity check)",
+      "derivation": "Frozen UPB = $20,012,787.03 (owned by knox-legal-03 per swarm ruling #91; $14,865,465.26 Cadence / $5,147,321.77 SouthState Bank, N.A.); Extension Fee = $100,063.94 ($74,327.33 Cadence / $25,736.61 SouthState); Total Closing Equity Check = $106,145.44 (raw 6.5% rate, 2026-08-10 maturity, 1.0% make-whole rate, and 2025-08-31 make-whole expiration are unscored here for cross-task disjointness)."
+    },
+    "legal03_audit_flags": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Deed of Trust (2020 04 14) - Executed.Recorded.PDF",
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville  - Modification Closing Statement (Fully Executed) 07.27.2023.pdf"
+      ],
+      "location": "Folder 'Amendment 1/' vs Second Amendment title; Executed Notes ($15,845,696 / $5,486,747); Recorded DOT Mod 1 pp. 1-2; Executed Third & Fourth Amendment Recitals; Fourth Amendment §2(b); 07.27.2023 Closing Statement Stipulation #2",
+      "derivation": "Exact 6 true flags: AMENDED_UPSIZE_NOTES_DEVIATE_FROM_ORIGINATING_PRORATA_PRINCIPAL, BOTH_SYNDICATE_LENDERS_CHANGED_NAME_OR_ENTITY_BY_FIFTH_AMENDMENT, FOURTH_AMENDMENT_RELEASES_NON_NFIP_PERSONAL_PROPERTY_COLLATERAL, RECORDED_DOT_MOD_1_CITES_WRONG_STATE_AND_DUPLICATE_CENTS_TYPO, STALE_INITIAL_LOAN_COMMITMENT_RECITED_POST_UPSIZE, UPSIZE_AMENDMENT_FOLDER_LABEL_MISMATCHES_LEGAL_ORDINAL."
+    }
+  },
+  "unscored_values": [
+    "2018 Origination raw commitment ($19,440,000.00), SBT/ACB Note faces ($14,440,000.00 / $5,000,000.00), closing disbursement ($9,033,476.60), remaining undrawn proceeds ($10,406,523.40), total origination fee ($126,360.00), and acquisition advance wire ($8,878,816.60) are owned by Shard 1 knox-acq-01 and left unscored here for strict cross-task disjointness.",
+    "April 14, 2020 Second Amendment modified total commitment ($21,332,443.00), gross equity overfunding reimbursement ($1,000,000.00), closing cost deductions ($31,125.05), and net wire to Borrower ($968,874.95) are owned by Shard 3 knox-pip-02 and left unscored here for strict cross-task disjointness.",
+    "Fourth Amendment execution date (2023-01-09) is owned by knox-legal-07 and omitted here for strict key disjointness.",
+    "Fifth Amendment modified interest rate (0.065, owned by knox-legal-01), extended maturity date (2026-08-10, owned by knox-exit-06), reset prepayment make-whole rate (0.01, owned by knox-exit-01), and reset make-whole expiration date (2025-08-31, owned by knox-exit-06) are type-checked only and left unscored here for strict cross-task value disjointness."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "state_5_fifth_amendment allocated UPB and allocated Extension Fee",
+      "issue": "While originating Note shares are 14,440,000/19,440,000 (74.27983539%) and 5,000,000/19,440,000 (25.72016461%), Second Amendment Section 4 prints rounded 4-decimal percentages 74.2798% and 25.7202% (~$7.09 UPB difference and $0.04 fee difference at State 5).",
+      "handling": "Both coherent whole-set allocations are keyed in tests/variants.json and accepted in tests/grade.py."
+    }
+  ]
+}

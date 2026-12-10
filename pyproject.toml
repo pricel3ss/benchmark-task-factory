@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark-task-factory"
+version = "0.1.0"
+description = "Harbor v1.3+ benchmark & RLVR task factory, anti-gaming ship gates, and Second Brain."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+cad = ["trimesh>=4.0", "numpy>=1.26"]
+eval = ["httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["factory*"]

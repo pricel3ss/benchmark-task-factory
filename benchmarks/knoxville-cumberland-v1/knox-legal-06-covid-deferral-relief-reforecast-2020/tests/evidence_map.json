@@ -1,0 +1,53 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "legal06_june_2020_fy_reforecast_summary": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/CH Knoxville 6-24-2020ii.xlsx"
+      ],
+      "location": "Sheet1 Col L (Nov 2020), Col M (Dec 2020), and Col N (FY2020 Total): Rows 6, 7, 13, 16, 35, 46, 48, 50",
+      "derivation": "129 implied keys (3,870 / 30); FY2020 Available Rooms = 47,214; Rooms Sold = 8,537 (Nov 1,933, Dec 1,763); Rooms Rev = $1,048,800.00; Total Rev = $1,219,378.00; GOP = -$263,010.00; EBITDA = -$664,466.00; Interest = $707,000.00; Net Loss = -$1,371,465.00."
+    },
+    "legal06_november_2020_reopening_reforecast_operations": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/Cumberland FYFCST 11-6-20 (002).xlsx"
+      ],
+      "location": "Sheet1 Cols B..E (Nov 2020, Dec 2020, Jan 2021, Total): Rows 6, 7, 13, 16, 34, 45, 47",
+      "derivation": "130 implied keys (3,900 / 30; 4,030 / 31; 11,960 total); Rooms Sold = [119, 393, 1643] (2,155 total); Rooms Rev = $292,824.00; Total Rev = $334,402.00; GOP = -$84,331.00; Monthly EBITDA = [-$121,348.00, -$87,711.00, $36,805.00] (-$172,254.00 total); 3m Interest = $235,953.00."
+    },
+    "legal06_pre_conversion_amortization_error_and_repaired_bridge": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/Cumberland FYFCST 11-6-20 (002).xlsx",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf"
+      ],
+      "location": "Cumberland FYFCST 11-6-20 (002).xlsx Sheet1 Row 51 (B51:D51 = 28,513.00; E51 formula '=B51+C51' = 57,026.00); Second Amendment Section 7 (Conversion Date extended to March 10, 2021)",
+      "derivation": "Budgeted amortization = $28,513.00/mo ($85,539.00 true 3-month sum vs broken E51 = $57,026.00); contractual amortization due Nov 2020-Jan 2021 = $0.00 -> $85,539.00 debt-service overstatement saved -> repaired 3-month net cash flow = -$172,254.00 - $235,953.00 = -$408,207.00."
+    },
+    "legal06_deferral_covenants_ppp_terms_and_state_grant": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) - Fully Executed.pdf",
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+        "environment/dataroom/PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf",
+        "environment/dataroom/Lender/Corona/Tapestry - KNoxville - State of TN - Grant Approval (2020 07 26).pdf"
+      ],
+      "location": "First Amendment §§2(a), 3 (Apr-Jun 2020 deferral + Distribution ban); Executed Third Amendment scan pp. 1-2 §2(a) & §3 (Jul-Sep 2020 deferral, cash interest resumes Oct 10, 2020, Distribution ban); PPP Note §§1, 2, 4 (Peachtree Hospitality Management, LLC payee, 1% fixed, 365-day year, Apr 27, 2022 maturity); TN Grant Approval ($20,000.00)",
+      "derivation": "6 total deferred months in 2020; cash interest resumed 2020-10-10; Distributions prohibited (false); PPP Note payable to Peachtree Hospitality Management, LLC at 0.01 on 365-day basis due 2022-04-27; State of TN Business Relief Grant = $20,000.00."
+    },
+    "legal06_audit_flags": {
+      "source_files": [
+        "environment/dataroom/Lender/Corona/CH Knoxville 6-24-2020ii.xlsx",
+        "environment/dataroom/Lender/Corona/Cumberland FYFCST 11-6-20 (002).xlsx",
+        "environment/dataroom/Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) - Fully Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "environment/dataroom/PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf"
+      ],
+      "location": "June L6 (3,870) vs Nov B6 (3,900); Nov Row 51 & E51 ('=B51+C51') vs Second Amendment §7; First Amendment §3; PPP Note p. 1",
+      "derivation": "Exact 5 true flags: BORROWER_REFORECAST_BUDGETS_PRE_CONVERSION_PRINCIPAL_AMORTIZATION, DEFERRAL_AMENDMENTS_PROHIBIT_EQUITY_DISTRIBUTIONS_UNTIL_DEFERRED_INTEREST_PAID, INTERCOMPANY_PPP_DEMAND_NOTE_PAYABLE_TO_HOTEL_MANAGER, PHYSICAL_ROOM_KEY_COUNT_INCREASED_BETWEEN_JUNE_AND_NOV_REFORECASTS, REFORECAST_AMORTIZATION_TOTAL_FORMULA_OMITS_THIRD_MONTH."
+    }
+  },
+  "unscored_values": [
+    "deferral_covenants_and_relief.ppp_note_principal_usd ($191,352.00) is collected in the schema but kept unscored here so knox-legal-01 owns that scored anchor without cross-task key overlap.",
+    "April 14, 2020 Second Amendment net equity overfunding wire ($968,874.95) and extended Conversion Date string ('2021-03-10') are owned by Shard 3 knox-pip-02 and knox-legal-03 respectively and omitted from scored keys here."
+  ],
+  "known_ambiguities": []
+}

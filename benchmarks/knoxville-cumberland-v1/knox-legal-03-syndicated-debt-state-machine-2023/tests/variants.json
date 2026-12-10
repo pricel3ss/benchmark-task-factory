@@ -1,0 +1,19 @@
+{
+  "schema": "variants_v1",
+  "state5_allocation_variants": {
+    "originating_prorata_primary": {
+      "description": "Originating Note ratio ($14,440,000 / $19,440,000 = 0.742798353909465; $5,000,000 / $19,440,000 = 0.257201646090535) applied consistently.",
+      "lead_lender_allocated_upb_usd": 14865465.26,
+      "co_lender_allocated_upb_usd": 5147321.77,
+      "lead_lender_extension_fee_usd": 74327.33,
+      "co_lender_extension_fee_usd": 25736.61
+    },
+    "second_amendment_section4_percentage": {
+      "description": "Second Amendment Section 4 rounded Percentage (74.2798% / 25.7202%) or executed upsize Note ratio ($15,845,696 / $21,332,443) applied to State 5.",
+      "lead_lender_allocated_upb_usd": 14865458.17,
+      "co_lender_allocated_upb_usd": 5147328.86,
+      "lead_lender_extension_fee_usd": 74327.29,
+      "co_lender_extension_fee_usd": 25736.65
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-acq-01-closing-settlement-defeasance-audit",
+  "description": "Pre-keyed coherent whole-set variants for closing-day settlement treatment of the $49.09 defeasance cash deposit double-count.",
+  "variants": [
+    {
+      "variant_id": "canonical_closing_9day_offset",
+      "description": "Canonical closing-day basis per instruction Section 3 & 4: offsets Title's 9-day ($10,989.93) pre-closing August interest against Title's $919,979.24 Defeasance Premium (-> $908,989.31), leaving the $49.09 cash deposit double-count to the 5-Business-Day Post-Closing Matters Agreement §2 true-up.",
+      "overrides": {}
+    },
+    {
+      "variant_id": "cash_deposit_49_09_deducted_at_closing",
+      "description": "Coherent alternative where the analyst also strips the $49.09 cash deposit double-count from Buyer's closing-day Defeasance Premium ($908,989.31 - $49.09 = $908,940.22) inside reconciled_closing_settlement.",
+      "overrides": {
+        "reconciled_closing_settlement.buyer_total_charges_before_surplus_sweep": 17346692.04,
+        "reconciled_closing_settlement.buyer_net_equity_required_at_closing": 8071007.98,
+        "reconciled_closing_settlement.buyer_equity_surplus_available_for_working_capital": 10989.93,
+        "reconciled_closing_settlement.seller_adjusted_total_credits": 16086853.60,
+        "reconciled_closing_settlement.seller_adjusted_net_cash_proceeds": 4824911.93
+      },
+      "optional_alternate_values": {
+        "reconciled_closing_settlement.buyer_equity_surplus_available_for_working_capital": [
+          10989.93,
+          11039.02
+        ]
+      }
+    }
+  ]
+}

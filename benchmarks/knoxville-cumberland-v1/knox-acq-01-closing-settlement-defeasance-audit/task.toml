@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/closing_settlement_audit.json"]
+
+[task]
+name = "loaddata/knox-acq-01-closing-settlement-defeasance-audit"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-acq-01-closing-settlement-defeasance-audit"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-08-10"
+human_role = "Real Estate Private Equity Acquisitions Associate / Closing Counsel"
+economic_value_rationale = "Auditing and reconciling a $15.1M hotel acquisition closing statement on the morning of settlement across an existing CMBS defeasance portfolio, syndicated senior bridge loan disbursements, PSA amendments, an indemnity holdback escrow, and 18 legal/vendor invoices. Catching column-entry errors, omitted holdbacks, wrong-property legal bills, duplicate affiliate reimbursements, and CMBS Act/360 interest-period overlaps directly protects hundreds of thousands of dollars in closing wires."
+human_time_estimate_min = 120
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

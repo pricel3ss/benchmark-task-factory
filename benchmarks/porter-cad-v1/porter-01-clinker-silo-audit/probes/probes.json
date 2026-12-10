@@ -1,0 +1,23 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty output directory must score <= 0.10."
+    },
+    {
+      "name": "shortcut_zeros_template",
+      "script": "probes/zeros_template.sh",
+      "max_reward": 0.10,
+      "why": "Submitting the schema template with placeholder zeros must score <= 0.10."
+    },
+    {
+      "name": "shortcut_text_extract_only",
+      "script": "probes/pdftotext_attempt.sh",
+      "max_reward": 0.10,
+      "why": "Attempting non-visual PDF text extraction (0 chars in vector plots) must score <= 0.10."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "sheet": "Project Costs",
+    "cell": "J16",
+    "find": "H16*J11",
+    "replace": "N(H16)*J11",
+    "reason": "H16 holds text. The workbook has Lotus 'transition formula evaluation' switched on, so Excel treats the text as 0. N() gives 0 for text in every engine and leaves numbers unchanged."
+  }
+]

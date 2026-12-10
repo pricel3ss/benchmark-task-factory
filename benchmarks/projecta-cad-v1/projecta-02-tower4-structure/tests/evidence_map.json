@@ -1,0 +1,56 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "gate_item29_all_7_sheets": {
+      "source_files": [
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "sheet 结构02(5-7号楼) row 19 (Item 29: 4栋结施-28~34 5层及以上 A-KL10(5) -> 200*850); modelspace layer Beam-nox handles ECDFE, ED0A8, ED32F, ED43A, ED829, ED926, EDA2F across 5F-20F beam plans",
+      "derivation": "Item 29 applies to all 7 beam plans from 5F to 20F (结施-28~34), including 5 lower sheets where A-KL10(5) is 400x900 and 2 upper sheets where it is 200x900; 8 A-KL10* beams on 2F-4F are below 5F and excluded."
+    },
+    "gate_item30_plan_and_detail": {
+      "source_files": [
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "sheet 结构02(5-7号楼) row 20 (Item 30: -0.050~5.700 结施05 vs 结施06 B-KZ20); modelspace handle 23B370 (layer Text-wall, 结施05 plan) and 23A817 (layer z-计算配筋, 结施06 detail above -0.050~5.700)",
+      "derivation": "Item 30 resolves the -0.050~5.700 B-KZ20 dimension conflict in favor of 结施05 plan dimensions on both the plan (23B370) and detail (23A817) sheets; the other 14 B-KZ20 occurrences on higher/lower elevations are unaffected."
+    },
+    "gate_item31_ll1_beam": {
+      "source_files": [
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "sheet 结构02(5-7号楼) row 21 (Item 31: 4号楼二层 结施25 LL1 400x800 -> 16G101-1 p.81 3-3); modelspace layer Beam-noy handle D5F16 on 2F beam plan",
+      "derivation": "Item 31 applies uniquely to 2F coupling beam LL1 400x800 (handle D5F16); 4 B-LL10 400x1200 beams are unrelated decoys."
+    },
+    "gate_item36_kz15_kz16_4f": {
+      "source_files": [
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "sheet 结构03 (4号楼及地下室) row 11 (Item 36: 4层 结施-11 B-KZ15/KZ16 missing in 结施-12 -> KZ9); modelspace layer Text-wall handles 23CEE3 (B-KZ15) and 23CEDA (B-KZ16) on 14.700~19.200 plan",
+      "derivation": "Item 36 assigns KZ9 detailing to 4F (14.700~19.200) columns B-KZ15 (23CEE3) and B-KZ16 (23CEDA), where B-KZ16 is confirmed absent from the corresponding 14.700~19.200 rebar detail sheet; 29 other occurrences across other floors are unaffected."
+    },
+    "gate_collateral_damage_zero": {
+      "source_files": [
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "all 105 layers, all 17,213 baseline TEXT/MTEXT entities, and all baseline LINE/LWPOLYLINE structural geometry",
+      "derivation": "As-built revision callouts add annotations without mutating or deleting any baseline text, layer frozen states, or structural geometry."
+    },
+    "gate_eco_summary_json": {
+      "source_files": [
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/T4-structural_original-approved_2020-01-07.dxf.gz"
+      ],
+      "location": "sheets 结构01, 结构02(5-7号楼), 结构03 (4号楼及地下室) and modelspace handles",
+      "derivation": "ECO register records exact modelspace handles, review sheet names (结构02 for Items 29-31, 结构03 for Item 36), missing detail confirmation, and out-of-scope structural items (1-28 other towers; 40-44 basement/foundation)."
+    }
+  },
+  "unscored_values": [
+    "Items 32-35, 37-39 (slab elevation, shaft beam, vent adjustments) and later October 2020 Revision Notice 03 changes are outside the scoped beam/column member revision items 29, 30, 31, and 36."
+  ],
+  "known_ambiguities": []
+}

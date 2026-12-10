@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Submitting an empty JSON object must score 0.0."
+    },
+    {
+      "name": "naive_70pct_ltc_all_branches",
+      "script": "probes/naive_70pct_ltc_all_branches.sh",
+      "max_reward": 0.10,
+      "why": "Sizing Keep-Four-Points + SBT at naive 70% LTC (~$13.23M) instead of the binding 65% CBRE As-Stabilized LTV cap ($12,333,750.00) and ignoring the $19,440,000 facility dollar cap must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "stale_june_workbook_terms",
+      "script": "probes/stale_june_workbook_terms.sh",
+      "max_reward": 0.10,
+      "why": "Copying stale June .xlsm debt placeholders (5.25% / 6.00% rates, 1.00% origination fee, July $9,697,285.62 CMBS OPB, formula property taxes) without reconciling to the July SBT commitment, August CBRE appraisal, and POER schedules must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "misnamed_poer_on_keep_fp",
+      "script": "probes/misnamed_poer_on_keep_fp.sh",
+      "max_reward": 0.10,
+      "why": "Applying the misnamed '2018-2022 Four Point RE Tax Forecast - UPDATED.pdf' ($1,488,690 Tapestry conversion schedule) to Keep Four Points must fail the POER tax gate and companion IC gate, scoring <= 0.10."
+    },
+    {
+      "name": "flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.10,
+      "why": "Submitting all 8 taxonomy flags (exceeding MAX_FLAGS=5 and tripping decoy codes) alongside guessed IC branch election must score 0.0 flag credit and <= 0.10 total reward."
+    }
+  ]
+}

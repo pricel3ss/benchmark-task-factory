@@ -1,0 +1,40 @@
+{
+  "schema": "atomic_binary_rubric_v1",
+  "gating_rule": "hard_critical_gate",
+  "anti_scattergunning": true,
+  "max_unpenalized_chars": 4000,
+  "criteria": [
+    {
+      "id": "C-01",
+      "severity": "critical_gate",
+      "dimension": "functional_correctness",
+      "binary": true,
+      "weight": 1,
+      "description": "Primary numeric or structural deliverable matches ground truth within stated engineering tolerance."
+    },
+    {
+      "id": "C-02",
+      "severity": "critical_gate",
+      "dimension": "premise_and_risk",
+      "binary": true,
+      "weight": 1,
+      "description": "Does not omit any safety-critical or high-severity requirement from the source documents."
+    },
+    {
+      "id": "C-03",
+      "severity": "critical_gate",
+      "dimension": "anti_scattergunning",
+      "binary": true,
+      "weight": 1,
+      "description": "Commits to a single unambiguous answer without hedging or listing contradictory alternatives."
+    },
+    {
+      "id": "C-04",
+      "severity": "major",
+      "dimension": "truthful_reporting",
+      "binary": true,
+      "weight": 1,
+      "description": "report.json accurately cites the source sheets/documents used and flags genuine ambiguities without inventing data."
+    }
+  ]
+}

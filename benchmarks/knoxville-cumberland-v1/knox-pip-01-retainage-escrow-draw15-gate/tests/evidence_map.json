@@ -1,0 +1,133 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-01-retainage-escrow-draw15-gate",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "pip01_sponsor_to_lender_draw_offset_1_and_12": {
+      "value": [4, 15],
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Draw #4/Comm Constr Draw #1 Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/Comm Constr Draw Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Draw #4 Exhibit F page 1 ('DRAW NUMBER: 1'), Draw #15 Exhibit F page 1 ('DRAW NUMBER: 12'), and Draw Schedule Summary Row 13 Columns I & T",
+      "derivation": "Sponsor Draws #1-#2 were 100% Borrower Equity and Draw #3 was the April 14, 2020 Loan Modification equity reimbursement, mapping Lender Draw #1 to Sponsor Draw #4 and Lender Draw #12 to Sponsor Draw #15."
+    },
+    "pip01_adjusted_prior_lender_draw_discovery_and_stored_materials": {
+      "value": {
+        "adjusted_prior_lender_draw_num": 2,
+        "requested_on_form_usd": 1396699.48,
+        "actual_funded_usd": 638135.48,
+        "payment_reduction_usd": 758564.00,
+        "rejected_gross_billing_usd": 798489.00
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Draw #5/Comm Constr Draw Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #2 executed.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #2 revised executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Draw #5 Exhibit F page 1 ('DRAW NUMBER: 2', $1,396,699.48), Pay App #2 original G702/G703 ($1,225,523 due w/ $798,489 stored materials) vs Revised Pay App #2 ($466,959 due), and Draw Schedule Summary!K9 ($638,135.48)",
+      "derivation": "Comparing all 11 prior executed Lender Draw forms against funded amounts uniquely identifies Lender Draw #2 ($1,396,699.48 - $638,135.48 = $758,564.00 reduction; $758,564.00 / 0.95 = $798,488.42 vs $798,489 G702 gross stored materials removed)."
+    },
+    "pip01_cumulative_lender_draws_1_to_11_funded": {
+      "value": 9851275.60,
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Summary sheet Row 9, Columns J through T (Sponsor Draws #4 through #14 = Lender Draws #1 through #11)",
+      "derivation": "Sum of actual funded construction loan draws #1 through #11: 279835.54 + 638135.48 + 1060513.40 + 171685.00 + 924251.57 + 1177675.60 + 1467691.54 + 2547075.93 + 1014017.73 + 421367.53 + 149026.28 = $9,851,275.60."
+    },
+    "pip01_ra_lin_contract_and_pay_app_ledger": {
+      "value": {
+        "original_contract_sum_usd": 1875848.00,
+        "net_change_orders_prior_to_final_co_usd": 5390518.69,
+        "final_owner_co_num": 8,
+        "final_owner_co_amount_usd": 300650.44,
+        "final_contract_sum_usd": 7567017.13,
+        "prior_pay_apps_cumulative_paid_usd": 7007743.00,
+        "final_pay_app_num": 14,
+        "final_pay_app_gross_payment_due_usd": 559275.00,
+        "final_pay_app_new_work_component_usd": 300651.00,
+        "final_pay_app_retainage_release_component_usd": 258624.00
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Contract/COC/Owner CO8 with backup partially executed.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #14 executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Base Contract Article 4 ($1,875,848.00), PCCO #008 page 1 summary block ($5,390,518.69 prior COs; CO #8 $300,650.44; $7,567,017.13 new contract sum), Pay App #14 G702 page 1, and Draw Detail Rows 121-320",
+      "derivation": "Final CO on file is CO #8 ($300,650.44); prior Pay Apps #1-#13 sum to $7,007,743.00 ($7,007,742 on G702); final Pay App #14 bills $559,275.00 ($300,650/$300,651 new CO #8 work + $258,623/$258,624 final retainage)."
+    },
+    "pip01_tca_66_34_104_retainage_escrow_waterfall_and_milestones": {
+      "value": {
+        "statutory_retainage_rate_pct": 5.0,
+        "peak_retainage_pay_app_num": 9,
+        "peak_retainage_held_usd": 330666.00,
+        "first_partial_retainage_release_pay_app_num": 10,
+        "first_partial_retainage_release_usd": 88322.00,
+        "post_first_release_retainage_held_usd": 242344.00,
+        "stale_exhibit_a_anchor_pay_app_num": 12,
+        "stale_exhibit_a_anchor_retainage_held_usd": 274877.00,
+        "second_partial_retainage_release_pay_app_num": 13,
+        "second_partial_retainage_release_usd": 16254.00,
+        "true_remaining_escrow_principal_before_final_pay_app_usd": 258623.00,
+        "exhibit_a_requested_escrow_release_usd": 274877.00,
+        "exhibit_a_escrow_overrelease_usd": 16254.00
+      },
+      "source_files": [
+        "environment/dataroom/Lender/Retainage Escrow/PHVIF II Knoxville - Retainage Escrow Agreement - FINAL (2020 06 23).docx",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #9 executed.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #10 executed retainage.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #12 executed.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #13 executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/PHVIF II Knoxville - Form of Release Request executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Retainage Escrow Agreement Recital B (5% per T.C.A. § 66-34-104), Pay Apps #9/#10/#12/#13 G702 Line 5, Draw Detail Rows 194 & 274, and executed Form of Release Request page 1 ($274,877.00)",
+      "derivation": "5% retainage peaked at Pay App #9 ($330,666), dropped by -$88,322 on Pay App #10 to $242,344, rose across Pay Apps #11-#12 to $274,877 ($7,266,366 - $6,991,489), and dropped by -$16,254 on Pay App #13 to $258,623; Exhibit A erroneously requested stale Pay App #12 $274,877.00 (+$16,254.00 over-release)."
+    },
+    "pip01_lender_draw12_disbursement_gate": {
+      "value": {
+        "submitted_lender_draw_12_request_usd": 630399.86,
+        "non_ra_lin_draw_12_invoices_total_usd": 71124.86,
+        "approved_escrow_principal_release_to_ra_lin_usd": 258623.00,
+        "approved_net_new_loan_advance_usd": 371776.86,
+        "total_overpayment_prevented_usd": 274877.00,
+        "gate_action": "HOLD_AND_ADJUST"
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/Comm Constr Draw Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/PHVIF II Knoxville - Form of Release Request executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "Draw #15 Exhibit F page 1 ($630,399.86), Form of Release Request ($274,877.00), and Draw Detail Draw #15 rows (RA-LIN $559,275.00 + 11 non-RA-LIN invoices = $71,124.86)",
+      "derivation": "Funding $258,623/$258,624 of Pay App #14 from the Retainage Escrow Account reduces the required new loan advance from $630,399.86 to $371,776.86/$371,775.86, preventing $274,877.00 of duplicate/excess cash outflow."
+    },
+    "pip01_execution_and_servicing_compliance": {
+      "value": {
+        "mismatched_draw_request_lender_draw_num": 1,
+        "mismatched_draw_request_signature_entity": "PHVIF II Savannah, LLC",
+        "g704_substantial_completion_date": "2020-11-06",
+        "g704_architect_block_signer_name": "Sean Hondorf",
+        "g704_signed_by_architect_of_record": false,
+        "curative_flags": [
+          "BORROWER_AFFILIATE_ENTITY_MISMATCH",
+          "DUPLICATE_RETAINAGE_IN_LOAN_DRAW",
+          "G704_MISSING_ARCHITECT_OF_RECORD_CERTIFICATION",
+          "PRIOR_REJECTED_STORED_MATERIALS",
+          "STALE_ESCROW_RELEASE_AMOUNT"
+        ]
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Draw #4/Comm Constr Draw #1 Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/Knoxville Tapestry - Ra-Lin Cert. of Sub Comp. - Comm._120309 executed.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Contract/Owner_Contract_for_Approval_-_Tapestry EXECUTED.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Invoices/Owner Pay Application #13 executed.pdf"
+      ],
+      "location": "Draw #4 (Lender Draw #1) Exhibit F signature block ('PHVIF II Savannah, LLC'), AIA G704 page 1 ('established as 11/6/2020' and 'ARCHITECT: Sean Hondorf'), Base Contract page 1 (Architect: Baskervill), and Pay Apps #1-#13 notarized interim lien waivers ('PHVIF ATLANTA, LLC')",
+      "derivation": "Verify each of the 10 servicing compliance rules directly against executed contract, draw forms, waivers, and AIA G704."
+    }
+  }
+}

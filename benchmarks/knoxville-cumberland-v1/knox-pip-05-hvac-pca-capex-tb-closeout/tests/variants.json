@@ -1,0 +1,9 @@
+{
+  "schema": "variants_v1",
+  "task_id": "knox-pip-05-hvac-pca-capex-tb-closeout",
+  "notes": "Pre-keys 1-cent invoice rounding discrepancy ($161,635.35 Final Cost Summary / actual invoices vs $161,635.34 Closeout Package cover-sheet table).",
+  "numeric_variants": {
+    "pip05_closeout_verified_14_invoice_total": [161635.35, 161635.34],
+    "pip05_cover_page_invoice_table_discrepancy": [0.01, -0.01]
+  }
+}

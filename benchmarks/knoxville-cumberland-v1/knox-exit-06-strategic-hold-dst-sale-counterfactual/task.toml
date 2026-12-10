@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/hold_dst_sale_comparison.xlsx", "/workspace/output/strategic_alternatives_memo.json"]
+
+[task]
+name = "loaddata/knox-exit-06-strategic-hold-dst-sale-counterfactual"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-exit-06-strategic-hold-dst-sale-counterfactual"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2025-08-14"
+human_role = "Institutional Investment Counsel & Conflict-Review Advisor to the Fund II Limited Partner Advisory Committee (LPAC)"
+economic_value_rationale = "Evaluating a pre-emptive hotel disposition LOI on Call-for-Offers day against a Sponsor-affiliated Delaware Statutory Trust (DST) syndication model and a Hold counterfactual requires forensic extraction of multi-round Word OOXML tracked changes, cross-sheet DST fee waterfall aggregation, broker commission reconciliation, and senior loan maturity/prepayment analysis to protect institutional LPs from multi-million-dollar related-party proceeds haircuts."
+human_time_estimate_min = 210
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

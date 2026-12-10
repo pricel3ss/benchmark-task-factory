@@ -1,0 +1,65 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-06-strategic-hold-dst-sale-counterfactual",
+  "t0": "2025-08-14",
+  "scored_values": {
+    "exit06_marketing_cfo_process_and_preemptive_timing": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/01. Broker Related/Marketing Updates/Cumberland House Knoxville - HWE Marketing Update - 07-28[57].pdf",
+        "environment/dataroom/Asset Sale/04. LOI/2025-Aug-12-Cumberland House LOI - Fully Executed.pdf",
+        "environment/templates/hold_dst_sale_comparison_template.xlsx"
+      ],
+      "location": "HWE Marketing Update - 07-28[57].pdf p.1 ('CFO: August 14, 2025', 'PROCESS UPDATE: 0 Declines, 3 Tours, 112 Active CAs'); 2025-Aug-12 Executed LOI PDF; Alternatives!C5:C10",
+      "derivation": "Pre-emptive LOI executed 2025-08-12 (serial 45881), 2 calendar days before formal 2025-08-14 Call for Offers (serial 45883); 112 active CAs and 3 property tours."
+    },
+    "exit06_four_round_loi_ooxml_price_and_deposit_trajectory": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/04. LOI/Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "environment/dataroom/Asset Sale/04. LOI/7-28-25 Shailesh Patel - Cumberland House LOI - PG Comments (2025 07 25).docx",
+        "environment/dataroom/Asset Sale/04. LOI/Cumberland House LOI - PG Comments (2025 08 12).docx",
+        "environment/dataroom/Asset Sale/04. LOI/2025-Aug-12-Cumberland House LOI - Fully Executed.pdf"
+      ],
+      "location": "word/document.xml <w:del>/<w:ins> in PG Comments (2025 07 25).docx & 7-28-25...docx; 2025-Aug-12 Executed LOI PDF; Alternatives!C12:C24",
+      "derivation": "Round 1 (2025-07-21 <w:del>): $35,000,000 price, $200,000 deposit, 90d DD; Round 2 (2025-07-25 <w:ins> by Michael Bernath): $38,000,000 price, $380,000 deposit, 45d DD (deleting 15-yr Hilton out); Round 3 (2025-07-28 <w:ins> by Shailesh Patel): $36,500,000 price, $365,000 deposit; Round 4 (2025-08-12 Executed): $37,000,000 ($284,615.38/key, +$2,000,000 gain over Round 1), $370,000 initial deposit, $500,000 post-DD deposit, 45d DD."
+    },
+    "exit06_fy2025_forecast_and_may_t12_preemptive_valuation": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville May 2025 Act-Fcst.xlsx",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville May 2025 T12.xlsx",
+        "environment/dataroom/Asset Sale/01. Broker Related/Listing Agreement/HWE - Cumberland House - HWE ELA PHG Review 5.6.25 Final Fully Executed.pdf"
+      ],
+      "location": "May 2025 Act-Fcst.xlsx Sheet1!N16,N35,N47,N49,N51; May 2025 T12.xlsx Sheet1!N51; HWE ELA Exhibit B ('0.85% of the gross purchase price'); Alternatives!C26:C36",
+      "derivation": "FY25 Forecast Rev = $8,299,872, GOP = $3,992,524, EBITDA = $3,316,632, 4% FF&E Reserve = $331,995, NOI = $2,984,637 -> 0.080666 cap rate at $37M; May 2025 T-12 NOI = $2,804,546 -> 0.075799 cap rate; Net-of-broker proceeds to Fund II = $37,000,000 - ($37,000,000 * 0.0085 = $314,500) = $36,685,500.00."
+    },
+    "exit06_dst_syndication_load_and_gp_four_stream_fee_capture": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 09 16).xlsm",
+        "environment/dataroom/Asset Sale/00. Archive/DST/TAP - Knoxville, TN - DST Model (2024 05 22).xlsm"
+      ],
+      "location": "DST Model (2024 09 16).xlsm Assumptions!D9,D10,D16,D22,D24,E61, 'MT & AMF Inputs'!C5:L6, 'Inv Analysis'!D37,C44,P39; DST Model (2024 05 22).xlsm Assumptions!D9; Alternatives!C38:C49",
+      "derivation": "Latest 2024-09-16 DST model transfers hotel from Fund II at $33,850,000 (superseding 2024-05-22 $31,700,000 draft), raises $42,838,931.01 investor equity ($315,201.95 carry, $4,133,956.84 selling load, 0.209831 load fraction, 0.060009 Yr-1 CoC, 0.066803 10-yr XIRR), and pays Peachtree GP/affiliates $964,725.00 Acq Fee + $2,010,768.63 10-yr AMF + $2,010,768.63 10-yr Master Tenant splits + $1,316,756.22 3% Dispo Fee = $6,303,018.47/.48 while imposing a -$2,835,500.00 (-$21,811.54/key) proceeds delta on Fund II LPs."
+    },
+    "exit06_hold_case_senior_loan_maturity_and_prepayment_stepdown": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf"
+      ],
+      "location": "Cadence 5th Amendment (Fully Executed 07.27.2023).pdf \u00a72(b) & \u00a72(e); ApprovedPIP 04232025.pdf p.3 (PIPI-1463099 FRCM); Alternatives!C51:C53",
+      "derivation": "Extended Maturity Date = 2026-08-10 (serial 46244, 361 days from 2025-08-14); 1.0% Prepayment Make-whole Fee expires 2025-08-31 (serial 45900), steps down to 0.0% starting 2025-09-01, and is waived for a bona-fide third-party sale -> APPROVE_PREEMPTIVE_THIRD_PARTY_LOI."
+    }
+  },
+  "unscored_values": [
+    "as_of_cfo_date"
+  ],
+  "known_ambiguities": [
+    {
+      "issue": "Summing unrounded float DST fee components ($6,303,018.4727) vs summing cent-rounded components ($6,303,018.48)",
+      "treatment": "Allowed +/-$1.00 tolerance on 10-year DST fee sums so both unrounded Excel SUM formulas and cent-rounded inputs pass cleanly."
+    },
+    {
+      "issue": "Two DST underwriting workbooks in 00. Archive/DST (2024-05-22 vs 2024-09-16)",
+      "treatment": "Explicitly instructed to use the most recent DST underwriting model for counterfactual economics while recording the superseded archive draft's transfer price in its own disclosure field."
+    }
+  ]
+}

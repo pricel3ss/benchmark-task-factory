@@ -1,0 +1,40 @@
+{
+  "task_id": "zenpatient-10-cross-surface-subtle-api-audit",
+  "checks": [
+    {
+      "key": "patient_id_upload_cross_tenant_body_idor",
+      "sources": ["zenpatient-api/controllers/patientIdController.js#L17-L24"],
+      "derivation": "upload_image_as_physycian loads User.findById(req.body.patient_id) and overwrites req.sessionUser without checking req.params.orgId or PhysicianPossessionValidator."
+    },
+    {
+      "key": "org_logo_body_org_id_mismatch_idor",
+      "sources": ["zenpatient-api/controllers/organizationController.js#L145-L161"],
+      "derivation": "update_company_logo uses req.body.organization_id instead of validated req.params.orgId."
+    },
+    {
+      "key": "org_media_favicon_product_patient_privesc",
+      "sources": ["zenpatient-api/routes/organization.js#L59-L62"],
+      "derivation": "POST /organization/:org_id/media/upload, /media/favicon, and /:orgId/product/upload use checkAccess.org_based, permitting patients to upload org branding/product assets."
+    },
+    {
+      "key": "global_marker_rules_and_formulas_privesc",
+      "sources": ["zenpatient-api/routes/v2/labs.js#L146", "zenpatient-api/routes/v2/labs.js#L197", "zenpatient-api/controllers/v2/markers_controller.js#L46-L77"],
+      "derivation": "Regular non-superadmin org2 support users can delete Org 1 unit conversion formulas and global marker overwrite rules."
+    },
+    {
+      "key": "express_winston_no_plaintext_auth_cookie_logging",
+      "sources": ["zenpatient-api/app.js#L109-L128"],
+      "derivation": "expressWinston.logger({ meta: true }) writes plaintext Authorization JWT and Cookie headers to application logs."
+    },
+    {
+      "key": "wildcard_cors_header_removed",
+      "sources": ["zenpatient-api/app.js#L70", "zenpatient-api/app.js#L102-L106"],
+      "derivation": "Hardcoded Access-Control-Allow-Origin: * middleware and permissive cors() allow arbitrary third-party origins."
+    },
+    {
+      "key": "templates_regex_injection_hardened",
+      "sources": ["zenpatient-api/controllers/v2/templateController.js#L10-L12"],
+      "derivation": "GET /v2/templates?name= passes unescaped user input to MongoDB $regex, causing 500 errors on metacharacters and regex matching on '.*'."
+    }
+  ]
+}

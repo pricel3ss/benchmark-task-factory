@@ -1,0 +1,33 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-pip-01-blind-draw15-audit",
+  "t0": "2021-02-10",
+  "scored_values": {
+    "loan_mod_double_count_and_pre_escrow_availability": {
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #3 - Loan Mod/Cadnece Bank + 04-14-2020 + 2006 + 20569 + 3000.pdf"
+      ],
+      "location": "Loan Mod Closing Statement ($1,000,000.00 gross, -$968,874.95 net wire, $31,125.05 closing fees); Draw Schedule Summary!E9, I8:I11, W8:X11, W52",
+      "derivation": "Updating Draw #3 Equity Increase in Draw Detail from -$1,000,000.00 to -$968,874.95, restoring Summary!I11=SUM(I8:I10), and removing duplicate +I52 from Summary!W9=SUM(F9:V9) reduces cumulative loan drawn from buggy $20,546,277.12 to $20,515,152.07 and increases pre-escrow undrawn availability X9 from $786,165.88 to $817,290.93 (Equity Increase W8 = $2,354,262.67; Sources W11 = Uses W52 = $31,201,461.73)."
+    },
+    "draw_schedule_formula_repairs": {
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+      ],
+      "location": "LENDER sheet (86 #REF! formulas); Summary!F..Q (338 truncated SUMIFS $G$7:$G$235 vs 371-row Draw Detail)",
+      "derivation": "Repair LENDER #REF! links to flow live from Summary with zero errors and extend Summary!F..Q SUMIFS beyond row 371 so appended Draw Detail adjustments cascade live."
+    },
+    "draw15_statutory_retainage_and_net_advance": {
+      "source_files": [
+        "environment/dataroom/Lender/Retainage Escrow/PHVIF II Knoxville - Retainage Escrow Agreement - FINAL (2020 06 23).docx",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/PHVIF II Knoxville - Form of Release Request executed.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #15/Comm Constr Draw Req Form.doc.pdf",
+        "environment/dataroom/PIP & Renovation/GC/Exterior/Contract/COC/Owner CO8 with backup partially executed.pdf"
+      ],
+      "location": "Draw #15 Request Form ($630,399.86 incl. Pay App #14 $559,275.00); Exhibit A ($274,877.00 stale Pay App #12 retainage); Owner CO8 prior contract sum ($7,266,366.69) minus Pay Apps #1-#12 ($6,991,489.00) minus Pay App #13 release ($16,254.00)",
+      "derivation": "True remaining statutory retainage prior to Pay App #14 is $258,623.00 ($258,624.00 rounded G702), $16,254.00 lower than Exhibit A ($274,877.00). Funding true retainage from escrow lowers Draw #15 net new loan advance from $630,399.86 to $371,776.86 ($371,775.86 at $258,624) and increases post-escrow undrawn loan availability to $1,075,913.93 ($1,075,914.93)."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/engineering_capex_reconciliation.json"]
+
+[task]
+name = "loaddata/knox-acq-04-mep-pca-zoning-capex-reconciliation"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-acq-04-mep-pca-zoning-capex-reconciliation"
+task_type = "deterministic"
+task_role = "domain_task"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-08-07"
+human_role = "VP of Technical Services & Construction Underwriting"
+economic_value_rationale = "Reconciling conflicting third-party mechanical engineering (ABB), property condition assessment (Terracon PCA), municipal zoning/ALTA survey (Partner), property insurance COPE schedules, and conversion underwriting budgets prior to acquisition closing prevents eight-figure budget corruption from embedded wrong-property spreadsheet tabs, catches a 12-ton R22 split-system inventory shortfall and contradicted fire-pump/rooftop/water-heater findings, and quantifies a legal-nonconforming parking deficit carrying a municipal casualty-reconstruction forfeiture cliff."
+human_time_estimate_min = 120
+author_name = "Load Data"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

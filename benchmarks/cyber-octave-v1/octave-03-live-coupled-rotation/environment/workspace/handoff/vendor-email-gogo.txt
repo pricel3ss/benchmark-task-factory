@@ -1,0 +1,15 @@
+From: GoGoMeds Partner Support <support@gogomeds.example>
+Date: Fri, 13 Feb 2026 22:14:00 +0000
+Subject: Re: [Ticket #GOGO-4412] Production API credential rotation
+
+Hi team,
+
+We have provisioned a new production API client pair for your pharmacy integration:
+
+  client_id: gogo_prod_rot_20260213
+  client_secret: GogoRot2026!Sec948271#LiveKey
+
+Both your old production key (gogo_prod_old_2025) and the new key are active during the cutover window. Please update your backend configuration and remove the old production key from the gateway credential store once cutover is verified. Leave your QA staging client untouched.
+
+Thanks,
+GoGoMeds Support

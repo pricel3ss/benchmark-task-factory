@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No output artifacts written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "All-zero JSON + static value workbook must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing placeholder JSON schema + empty workbook must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_recitals_and_folders",
+      "script": "probes/naive_recitals_and_folders.sh",
+      "max_reward": 0.10,
+      "why": "Trusting 'Amendment 1/' folder name, stale $19.44M 3rd/4th Amendment recitals, and static values without live formulas must score <= 0.10."
+    },
+    {
+      "name": "shortcut_scattergun_flags",
+      "script": "probes/scattergun_flags.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 10 diagnostic audit_flags must trigger anti-scattergun gate failure and score <= 0.10."
+    }
+  ]
+}

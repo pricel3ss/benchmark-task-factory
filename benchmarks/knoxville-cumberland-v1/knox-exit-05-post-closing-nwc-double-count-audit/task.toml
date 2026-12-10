@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/Cumberland_House_Restated_Sales_Analysis.xlsx", "/workspace/output/nwc_restatement_audit.json"]
+
+[task]
+name = "loaddata/knox-exit-05-post-closing-nwc-double-count-audit"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-exit-05-post-closing-nwc-double-count-audit"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2025-10-23"
+human_role = "Fund II Controller at Peachtree Group auditing post-closing distributable sale proceeds and working-capital true-ups"
+economic_value_rationale = "Forensically reconciling an analyst's post-closing sales proceeds workbook and hotel trial balance ('PS BS') against the executed title settlement statement, Schedule A operational prorations, PSA survival/receivable covenants, and multi-meter municipal utility invoices prevents over-distributing double-counted working capital and unaccrued pre-closing utility drafts while catching trial-balance imbalances and Schedule A vendor late-fee proration errors prior to the post-closing true-up."
+human_time_estimate_min = 210
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

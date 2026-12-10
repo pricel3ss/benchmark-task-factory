@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No output artifact written must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_zeros",
+      "script": "probes/schema_zeros.sh",
+      "max_reward": 0.0,
+      "why": "Submitting the prompt's placeholder zero-filled JSON skeleton must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_feb2020_budget",
+      "script": "probes/naive_feb2020_budget.sh",
+      "max_reward": 0.1,
+      "why": "Copying unadjusted February 2020 approved budget figures without reconciling contracts, PCOs, or CO logs must fail the critical gate."
+    },
+    {
+      "name": "shortcut_headline_corrupt_and_transposed_tracker",
+      "script": "probes/headline_corrupt.sh",
+      "max_reward": 0.1,
+      "why": "Using the transposed 20200930 tracker figures and missing post-closeout direct billing must fail the critical gate (0.0)."
+    },
+    {
+      "name": "shortcut_flag_spam_and_face_value",
+      "script": "probes/flag_spam_and_face_value.sh",
+      "max_reward": 0.1,
+      "why": "Submitting unadjusted face-value contract sums while spamming all 10 audit_flags codes above the 6-flag cap must score <= 0.10 (0.0)."
+    }
+  ]
+}

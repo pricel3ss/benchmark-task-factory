@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No deliverables written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "All-zero JSON and stub memo must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing the instruction.md placeholder schema verbatim must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_divide_by_3_and_decoy",
+      "script": "probes/naive_divide_by_3_and_decoy.sh",
+      "max_reward": 0.10,
+      "why": "Dividing $950,000 by 3 ($633,333.33 / $316,666.67), ignoring the 44-month cap and excluded hotels, and citing Fort Myers draft wire instructions must score <= 0.10."
+    },
+    {
+      "name": "shortcut_scattergun_flags",
+      "script": "probes/scattergun_flags.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 8 legal audit flags alongside heuristic payoff numbers must trigger anti-scattergun critical-gate failure and score <= 0.10."
+    }
+  ]
+}

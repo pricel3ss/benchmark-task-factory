@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No output artifacts written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "All-zero JSON + static value workbook must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing placeholder JSON schema + empty workbook must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_reported_pnl",
+      "script": "probes/naive_reported_pnl.sh",
+      "max_reward": 0.10,
+      "why": "Taking unadjusted borrower P&L NOI ($1,610,786 -> 1.076x; $2,361,912 / fresh 300m amort -> 1.456x) without contractual NOI adjustments, 272m remaining amort, or live formulas must score <= 0.10."
+    },
+    {
+      "name": "shortcut_scattergun_flags",
+      "script": "probes/scattergun_flags.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 10 diagnostic anomaly codes must trigger anti-scattergun gate failure and score <= 0.10."
+    }
+  ]
+}

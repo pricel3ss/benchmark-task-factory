@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Submitting an empty JSON object must score 0.0."
+    },
+    {
+      "name": "sum_all_dm_xlsx_tabs_70m",
+      "script": "probes/sum_all_dm_xlsx_tabs_70m.sh",
+      "max_reward": 0.10,
+      "why": "Aggregating all tabs of Knoxville Deferred Maintenance.xlsx without filtering out the $70.06M Atlantic Station decoy tab must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "pca_numbers_only",
+      "script": "probes/pca_numbers_only.sh",
+      "max_reward": 0.10,
+      "why": "Relying only on Terracon PCA numbers (52 tons, electric fire pump, 4 stories / 80,872 SF, 79 parking spaces) without cross-checking ABB and Partner Zoning must score <= 0.10."
+    },
+    {
+      "name": "headline_corrupt",
+      "script": "probes/headline_corrupt.sh",
+      "max_reward": 0.10,
+      "why": "Corrupting ABB base MEP total (e.g., double-counting $120K alternate on top of $80K tanks = $494K) and missing the 50-space zoning deficit must fail the critical gate and score <= 0.10."
+    },
+    {
+      "name": "flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.10,
+      "why": "Submitting > 8 scattergunned flags alongside unadjusted Debt Memo / PCA numbers must score 0.0 flag credit and <= 0.10 total reward."
+    }
+  ]
+}

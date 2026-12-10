@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/deliverables/dual_gc_co_attribution_audit.json"]
+
+[task]
+name = "knoxville-cumberland-v1/knox-pip-03-dual-gc-ve-co-attribution"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-pip-03-dual-gc-ve-co-attribution"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2021-03-15"
+human_role = "Owner's Construction Claims & Cost-Recovery Auditor"
+economic_value_rationale = "Consolidating a separate interior renovation general contractor beneath an exterior prime contractor mid-renovation creates layered general-contractor fee markups, value-engineering scope gaps between exterior and interior trades, transposed owner budget trackers, and out-of-contract post-closeout direct billings. Reconciling executed contracts, SOV divisions, Procore PCOs, interior CO logs, and lender draw packages prevents misallocated loan draws, uncaught VE clawbacks, and misstated closeout capitalization."
+human_time_estimate_min = 150
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

@@ -1,0 +1,298 @@
+{
+  "source_file": "Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19) vDist.xlsm",
+  "source_sha256": "93d76f637a30d0f148296df441b26954321ea41a42405df216e9a85ab7d43937",
+  "output_file": "Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm",
+  "output_sha256": "b01dbd5059682576282473fad0a09aa2e10a16a673439b3a199daeac880a7cb7",
+  "calc_chain_removed": true,
+  "full_calc_on_load": true,
+  "counts": {
+    "addin_cells": 41,
+    "year_format": 13,
+    "patched": 1
+  },
+  "edits": {
+    "addin_cells": [
+      {
+        "sheet": "DC Push",
+        "cell": "F3",
+        "formula": "_xll.DCPush($C3,\"Real Estate Deal\",$C$2,$B3)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F4",
+        "formula": "_xll.DCPush($C4,\"Real Estate Deal\",$C$2,$B4)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F5",
+        "formula": "_xll.DCPush($C5,\"Real Estate Deal\",$C$2,$B5)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F6",
+        "formula": "_xll.DCPush($C6,\"Real Estate Deal\",$C$2,$B6)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F7",
+        "formula": "_xll.DCPush($C7,\"Real Estate Deal\",$C$2,$B7)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F8",
+        "formula": "_xll.DCPush($C8,\"Real Estate Deal\",$C$2,$B8)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F9",
+        "formula": "_xll.DCPush($C9,\"Real Estate Deal\",$C$2,$B9)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F10",
+        "formula": "_xll.DCPush($C10,\"Real Estate Deal\",$C$2,$B10)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F11",
+        "formula": "_xll.DCPush($C11,\"Real Estate Deal\",$C$2,$B11)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F12",
+        "formula": "_xll.DCPush($C12,\"Real Estate Deal\",$C$2,$B12)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F13",
+        "formula": "_xll.DCPush($C13,\"Real Estate Deal\",$C$2,$B13)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F14",
+        "formula": "_xll.DCPush($C14,\"Real Estate Deal\",$C$2,$B14)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F15",
+        "formula": "_xll.DCPush($C15,\"Real Estate Deal\",$C$2,$B15)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F16",
+        "formula": "_xll.DCPush($C16,\"Real Estate Deal\",$C$2,$B16)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F17",
+        "formula": "_xll.DCPush($C17,\"Real Estate Deal\",$C$2,$B17)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F18",
+        "formula": "_xll.DCPush($C18,\"Real Estate Deal\",$C$2,$B18)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F19",
+        "formula": "_xll.DCPush($C19,\"Real Estate Deal\",$C$2,$B19)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F20",
+        "formula": "_xll.DCPush($C20,\"Real Estate Deal\",$C$2,$B20)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F21",
+        "formula": "_xll.DCPush($C21,\"Real Estate Deal\",$C$2,$B21)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F22",
+        "formula": "_xll.DCPush($C22,\"Real Estate Deal\",$C$2,$B22)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F23",
+        "formula": "_xll.DCPush($C23,\"Real Estate Deal\",$C$2,$B23)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F24",
+        "formula": "_xll.DCPush($C24,\"Real Estate Deal\",$C$2,$B24)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F25",
+        "formula": "_xll.DCPush($C25,\"Real Estate Deal\",$C$2,$B25)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F26",
+        "formula": "_xll.DCPush($C26,\"Real Estate Deal\",$C$2,$B26)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F27",
+        "formula": "_xll.DCPush($C27,\"Real Estate Deal\",$C$2,$B27)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F28",
+        "formula": "_xll.DCPush($C28,\"Real Estate Deal\",$C$2,$B28)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F29",
+        "formula": "_xll.DCPush($C29,\"Real Estate Deal\",$C$2,$B29)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F30",
+        "formula": "_xll.DCPush($C30,\"Real Estate Deal\",$C$2,$B30)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F31",
+        "formula": "_xll.DCPush($C31,\"Real Estate Deal\",$C$2,$B31)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F32",
+        "formula": "_xll.DCPush($C32,\"Real Estate Deal\",$C$2,$B32)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F33",
+        "formula": "_xll.DCPush($C33,\"Real Estate Deal\",$C$2,$B33)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F34",
+        "formula": "_xll.DCPush($C34,\"Real Estate Deal\",$C$2,$B34)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F35",
+        "formula": "IF(C35<>\"\",_xll.DCPush($C35,\"Real Estate Deal\",$C$2,$B35),\"\")"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F36",
+        "formula": "IF(C36<>\"\",_xll.DCPush($C36,\"Real Estate Deal\",$C$2,$B36),\"\")"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F37",
+        "formula": "IF(C37<>\"\",_xll.DCPush($C37,\"Real Estate Deal\",$C$2,$B37),\"\")"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F38",
+        "formula": "IF(C38<>\"\",_xll.DCPush($C38,\"Real Estate Deal\",$C$2,$B38),\"\")"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F39",
+        "formula": "_xll.DCPush($C39,\"Real Estate Deal\",$C$2,$B39)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F40",
+        "formula": "_xll.DCPush($C40,\"Real Estate Deal\",$C$2,$B40)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F41",
+        "formula": "_xll.DCPush($C41,\"Real Estate Deal\",$C$2,$B41)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F42",
+        "formula": "_xll.DCPush($C42,\"Real Estate Deal\",$C$2,$B42)"
+      },
+      {
+        "sheet": "DC Push",
+        "cell": "F43",
+        "formula": "_xll.DCPush($C43,\"Real Estate Deal\",$C$2,$B43)"
+      }
+    ],
+    "year_format": [
+      {
+        "sheet": "Market Performance",
+        "cell": "S89",
+        "old": "TEXT(R89, \"yyy\")"
+      },
+      {
+        "sheet": "Market Performance",
+        "cell": "S90",
+        "old": "TEXT(R90, \"yyy\")"
+      },
+      {
+        "sheet": "Market Performance",
+        "cell": "H101",
+        "old": "TEXT(H95,\"YYY\")"
+      },
+      {
+        "sheet": "SSC Sensivity CF",
+        "cell": "D9",
+        "old": "TEXT(D7, \"yyy\")"
+      },
+      {
+        "sheet": "SSC Sensivity CF",
+        "cell": "H9",
+        "old": "TEXT(H7, \"yyy\")"
+      },
+      {
+        "sheet": "SSC Sensivity CF",
+        "cell": "L9",
+        "old": "TEXT(L7, \"yyy\")"
+      },
+      {
+        "sheet": "SSC Sensivity CF",
+        "cell": "P9",
+        "old": "TEXT(P7, \"yyy\")"
+      },
+      {
+        "sheet": "SSC Sensivity CF",
+        "cell": "T9",
+        "old": "TEXT(T7, \"yyy\")"
+      },
+      {
+        "sheet": "BOH",
+        "cell": "D6",
+        "old": "TEXT(D5, \"yyy\")"
+      },
+      {
+        "sheet": "BOH",
+        "cell": "E6",
+        "old": "TEXT(E5, \"yyy\")"
+      },
+      {
+        "sheet": "BOH",
+        "cell": "F6",
+        "old": "TEXT(F5, \"yyy\")"
+      },
+      {
+        "sheet": "BOH",
+        "cell": "G6",
+        "old": "TEXT(G5, \"yyy\")"
+      },
+      {
+        "sheet": "BOH",
+        "cell": "H6",
+        "old": "TEXT(H5, \"yyy\")"
+      }
+    ],
+    "patched": [
+      {
+        "sheet": "Project Costs",
+        "cell": "J16",
+        "old": "H16*J11",
+        "new": "N(H16)*J11",
+        "reason": "H16 holds text. The workbook has Lotus 'transition formula evaluation' switched on, so Excel treats the text as 0. N() gives 0 for text in every engine and leaves numbers unchanged."
+      }
+    ]
+  }
+}

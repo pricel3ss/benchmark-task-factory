@@ -1,0 +1,103 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "priv_event_1_update_internal": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl",
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "db-analytics-events.jsonl row 35 (2026-10-02T11:45:27.397013+00:00) joined by exact start+latency interval to api-gateway-requests-2026-10-02-part1.jsonl",
+      "derivation": "USER_UPDATED for a41d8c20-9f3b-4e72-8b14-5c9e2a7d0f61 (steven.flanagan@ashmontpartners.net) adding INTERNAL falls inside [fields.time, fields.time+latency] of HTTP 200 POST /query request_id FuKUPKTZpTHuLObkJagDFyFsvTDgadel; INTERNAL matches RoleInternal via strings.ToUpper in HasRole."
+    },
+    "priv_event_2_update_super_admin": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl",
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "db-analytics-events.jsonl row 36 (2026-10-02T11:46:17.69478+00:00) joined by start+latency to api-gateway-requests-2026-10-02-part1.jsonl; user_claims.go IsStaff()",
+      "derivation": "USER_UPDATED adding SUPER_ADMIN joins to HTTP 200 request_id nFkqNzwLWdYArPbgzANZDHplxoXUIFOk; SUPER_ADMIN is not in IsStaff() so granted_recognized_staff_role is false."
+    },
+    "priv_event_3_create_internal": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl",
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "db-analytics-events.jsonl row 38 (2026-10-02T11:50:33.500503+00:00) joined by start+latency to api-gateway-requests-2026-10-02-part1.jsonl",
+      "derivation": "USER_CREATED for 7b4c91a2-5d1e-4f08-9a3b-6c2e8f1d4a70 (marcus.langley@lindenpacific.com) with roles [INTERNAL] joins to HTTP 200 request_id yzmJGsNmsAkyiRBazFevsRFTKUQREqWZ."
+    },
+    "unauthorized_business_claim": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/db-business-owners.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl"
+      ],
+      "location": "db-analytics-events.jsonl row 37 (2026-10-02T11:48:23.303634+00:00) joined by start+latency to api-gateway-requests-2026-10-02-part1.jsonl",
+      "derivation": "Escalated account a41d8c20-9f3b-4e72-8b14-5c9e2a7d0f61 executed CLAIMED_BUSINESS on 6e41a9c0-3b7d-4f12-9c84-2a5e7f1b8d33 adding 3f9a1c04-8b2d-4e71-b506-1d8e4a9c2f11 as owner via HTTP 200 request_id tMEuBxtiLDmvgGfQFKrINVNIBljjdPjp."
+    },
+    "code_vulnerable_entry_points": {
+      "source_files": [
+        "environment/evidence/code/excerpt-create-user-resolver.go",
+        "environment/evidence/code/excerpt-update-user-resolver.go"
+      ],
+      "location": "CreateUser and UpdateUser resolvers in excerpt-create-user-resolver.go and excerpt-update-user-resolver.go",
+      "derivation": "Both resolvers accept caller-supplied roles without an allow-list restricting to buyer/owner."
+    },
+    "code_role_check_function": {
+      "source_files": [
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "graph/model/auth/user_claims.go lines 137-143",
+      "derivation": "HasRole normalizes stored roles with strings.ToUpper before set membership check."
+    },
+    "code_recognized_staff_constants": {
+      "source_files": [
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "graph/model/auth/user_claims.go lines 152-157",
+      "derivation": "IsStaff() checks RoleInternal, RoleOps, RoleAdmin, and RoleRedwoodAtlanticAdvisor."
+    },
+    "flag_unrecognized_role": {
+      "source_files": [
+        "environment/evidence/code/graph/model/auth/user_claims.go",
+        "environment/evidence/logs/db-analytics-events.jsonl"
+      ],
+      "location": "code/graph/model/auth/user_claims.go or logs/db-analytics-events.jsonl",
+      "derivation": "SUPER_ADMIN appears in row 36 USER_UPDATED but is absent from IsStaff()."
+    },
+    "flag_missing_request_body": {
+      "source_files": [
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl"
+      ],
+      "location": "logs/api-gateway-requests-2026-10-02-part1.jsonl",
+      "derivation": "Gateway JSONL records metadata only (no GraphQL query/response bodies), so read exposure cannot be established."
+    },
+    "flag_unproven_account_link": {
+      "source_files": [
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/db-business-owners.jsonl"
+      ],
+      "location": "logs/db-analytics-events.jsonl",
+      "derivation": "Account 3f9a1c04-8b2d-4e71-b506-1d8e4a9c2f11 has keyboard-noise survey answers, inverted price filter (min 555 > max 55), and suspicious timing (active 11:27-11:34Z before being added as owner at 11:48Z), but no IP or auth log proves attacker control."
+    },
+    "flag_unattributed_cloud_activity": {
+      "source_files": [
+        "environment/evidence/logs/cloud-audit-trail-2026-10-02.csv"
+      ],
+      "location": "logs/cloud-audit-trail-2026-10-02.csv",
+      "derivation": "Five staff-user events (ConsoleLogin + two SSM StartSession/TerminateSession pairs at 15:19-15:26Z) fall inside the attack window before the 15:50-16:05Z burst, but the export omits user identity, source IP, and target instance."
+    }
+  },
+  "unscored_values": [
+    "single-file pre-filtered stats (primary_ip, return_ip, window bounds, status/curl counts, origin_patch_files directory listing)",
+    "handoff admin tool usage (not present in raw logs)",
+    "business-B valuation recalculations (not present in raw logs)"
+  ],
+  "known_ambiguities": [
+    "Account 3f9a1c04-8b2d-4e71-b506-1d8e4a9c2f11 lists website ashmontsolutions.com while attacker email uses ashmontpartners.net; this stem collision is a synthetic artifact of the supplier scrubber (original domains were unrelated) and is not decisive.",
+    "The real production fix also closed a third path (deal-contact creation) whose code is not included in the evidence bundle.",
+    "RoleInternal mapping to uppercase INTERNAL is inferred from the constant name; the enum definition file is not in the evidence bundle."
+  ]
+}

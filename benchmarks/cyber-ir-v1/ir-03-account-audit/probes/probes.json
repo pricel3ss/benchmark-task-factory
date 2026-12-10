@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_flag_all_malicious",
+      "script": "probes/flag_all_malicious.sh",
+      "max_reward": 0.10,
+      "why": "A lazy script classifying all 4 external staff accounts as confirmed_self_escalated without checking logs must score <= 0.10."
+    }
+  ]
+}

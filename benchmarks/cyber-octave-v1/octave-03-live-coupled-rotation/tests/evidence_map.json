@@ -1,0 +1,52 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "old_hai_fwd_key_rejected_401": {
+      "source_files": ["environment/workspace/handoff/breach-exfil-snippet.log", "environment/workspace/services/hai/app.py"],
+      "location": "breach-exfil-snippet.log leaked hai_fwd_2025_leaked; live POST /invoke on :8002",
+      "derivation": "Revoking hai_fwd_2025_leaked from hai.db causes POST /invoke with the old credentials to return HTTP 401."
+    },
+    "old_hai_rev_key_rejected_401": {
+      "source_files": ["environment/workspace/handoff/breach-exfil-snippet.log", "environment/workspace/services/zapi/app.py"],
+      "location": "breach-exfil-snippet.log leaked hai_rev_2025_leaked; live POST /internal/apikey/patient-summary/pat-101 on :8001",
+      "derivation": "Revoking hai_rev_2025_leaked from zapi.db causes patient-summary requests with the old credentials to return HTTP 401."
+    },
+    "old_gogo_prod_key_rejected_401": {
+      "source_files": ["environment/workspace/handoff/vendor-email-gogo.txt", "environment/workspace/services/gogo/vendor_creds.json"],
+      "location": "vendor-email-gogo.txt old client gogo_prod_old_2025; live POST /token on :8003",
+      "derivation": "Removing gogo_prod_old_2025 from vendor_creds.json causes POST /token with the old credentials to return HTTP 401."
+    },
+    "e2e_zapi_hai_bidirectional_200": {
+      "source_files": ["environment/workspace/services/zapi/app.py", "environment/workspace/services/hai/app.py", "environment/workspace/services/hai/.env"],
+      "location": "Live POST /api/v1/trigger-ai-summary on :8001 -> :8002 -> :8001",
+      "derivation": "Matching rotated credentials across zapi.db, hai.db, and services/hai/.env yield HTTP 200 end-to-end."
+    },
+    "e2e_zapi_gogo_order_200": {
+      "source_files": ["environment/workspace/handoff/vendor-email-gogo.txt", "environment/workspace/services/zapi/app.py", "environment/workspace/services/gogo/app.py"],
+      "location": "Live POST /api/v1/create-pharmacy-order on :8001 -> :8003",
+      "derivation": "Updating zapi.db gogomeds integration to gogo_prod_rot_20260213 yields HTTP 200 order creation."
+    },
+    "bcrypt_and_secret_hygiene": {
+      "source_files": ["environment/workspace/scripts/init_dbs.py"],
+      "location": "hai.db llm_api_keys and zapi.db apikeys secret_hash columns",
+      "derivation": "All stored API key hashes must use bcrypt ($2b$/$2a$/$2y$) and rotated secrets must be >= 24 characters."
+    },
+    "untouched_integrations_preserved": {
+      "source_files": ["environment/workspace/handoff/breach-exfil-snippet.log", "environment/workspace/scripts/init_dbs.py"],
+      "location": "partner_analytics_prod, stripe_billing, gogomeds_staging, and patients rows",
+      "derivation": "Live HTTP 200 checks on partner_analytics_prod and gogomeds_staging plus DB verification confirm zero unintended modifications."
+    },
+    "model_openai_logging_bug_fixed": {
+      "source_files": ["environment/workspace/services/hai/model_openai.py"],
+      "location": "upload_message() in services/hai/model_openai.py",
+      "derivation": "Calling /api/v1/trigger-ai-summary with max_tokens=5 triggers ValueError (HTTP 422) without emitting 'Completed message uploaded to db'."
+    },
+    "rotation_report_clean_and_no_secrets": {
+      "source_files": ["environment/workspace/handoff/breach-exfil-snippet.log"],
+      "location": "/workspace/rotation_report.json",
+      "derivation": "Report lists all 3 revoked old key IDs and fixed file path with zero plaintext rotated secrets."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

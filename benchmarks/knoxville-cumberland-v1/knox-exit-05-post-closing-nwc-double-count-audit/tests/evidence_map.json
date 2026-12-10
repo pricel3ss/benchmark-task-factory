@@ -1,0 +1,113 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-05-post-closing-nwc-double-count-audit",
+  "t0": "2025-10-23",
+  "scored_values": {
+    "exit05_closing_statement_date_file_number_and_p3_typo": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf"
+      ],
+      "location": "Settlement Statement p.1 ('Settlement Date: October 02, 2025', 'File Number: 251123'), p.3 ('State Transfer Tax - Deed... Real Estate Purchase Price ($35,153,000.00)' vs $35,143,000.00 actual RE price & $130,029.10 tax; 'Balance Due TO Seller 17,500,085.38')",
+      "derivation": "Actual closing date is 2025-10-02 (filename token '251123' is Tennessee Valley Title Escrow File Number 251123, not Nov 23, 2025); p.3 transfer tax line prints clerical label typo $35,153,000.00; Seller wire disbursed = $17,500,085.38.",
+      "cells": [
+        "SALES ANALYSIS!D13"
+      ]
+    },
+    "exit05_ps_bs_trial_balance_imbalance": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "'PS BS'!E28 (TOTAL ASSETS = $36,998,075), 'PS BS'!E60 (TOTAL EQUITY & LIABILITIES = $37,043,218), 'PS BS'!E57 (Peachtree recorded Net Profit = $1,234,641), 'PS BS'!E58 (NET PROFIT = $1,279,784)",
+      "derivation": "Trial balance out-of-balance = $37,043,218.00 - $36,998,075.00 = $45,143.00, matching the exact $45,143.00 difference between NET PROFIT ($1,279,784) and Peachtree recorded Net Profit ($1,234,641).",
+      "cells": [
+        "PS BS!E28",
+        "PS BS!E57",
+        "PS BS!E58",
+        "PS BS!E60"
+      ]
+    },
+    "exit05_nwc_double_counted_assets_and_retained_aged_ar": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf"
+      ],
+      "location": "'SALES ANALYSIS'!H18 ($1,682,990.00); 'PS BS'!E4 ($2,500), E5:E9 ($1,573,908 cash), E10 ($25,824), E11 ($468,942), E14 ($2,050), E16 ($13,500); Closing Statement Schedule A ('House Bank $2,500.00', 'Guest Ledger $35,924.74', 'Accounts Receivable less than 60-days $149,259.14', 'Unopened Food/Market', 'Prepaid/Monthly Contracts'); PSA §3(f)",
+      "derivation": "5 double-counted book asset accounts already conveyed/settled on Schedule A sorted ascending = [$2,050.00, $2,500.00, $13,500.00, $25,824.00, $149,259.14] totaling $193,133.14 (reversed as -$193,133.14 in 'SALES ANALYSIS'!H19); Seller retains >=60-day City Ledger AR = $468,942.00 - $149,259.14 = $319,682.86 plus bank/reserve cash E5:E9 = $1,573,908.00.",
+      "cells": [
+        "SALES ANALYSIS!H18",
+        "SALES ANALYSIS!H19"
+      ]
+    },
+    "exit05_nwc_double_deducted_liabilities_addback": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf"
+      ],
+      "location": "'PS BS'!E44 (ACCRUED - PROPERTY TAXES = $175,085.00), 'PS BS'!E50 (A/P - ADVANCE DEPOSIT LEDGER = $10,931.00); 'SALES ANALYSIS'!H12 (-$190,311.25 tax proration) & H13 (Schedule A -$42,428.69 advance deposits)",
+      "derivation": "2 double-deducted liabilities already settled at closing sorted ascending = [$10,931.00, $175,085.00] totaling $186,016.00 (added back in 'SALES ANALYSIS'!H20); net pre-utility NWC double-count overstatement = $193,133.14 - $186,016.00 = $7,117.14.",
+      "cells": [
+        "SALES ANALYSIS!H20"
+      ]
+    },
+    "exit05_unaccrued_kub_autodraft_and_stub_proration": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/KUB 09.17.25.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/KUB 08.19.25.pdf",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "'PS BS'!E43 (ACCRUED UTILITIES = $0.00); Schedule A KUB lines ($0.00, True Up Date 12/1/2025); KUB 09.17.25.pdf p.1 ('Amount to be drafted on 10/06/2025: $23,889.00'), p.2 (Electric 08/15/2025-09/15/2025 = 31 elapsed days, $13,704.10; Gas 08/19/2025-09/17/2025 = 29 elapsed days, $2,033.28), p.3 (Water $2,899.99 + Wastewater $4,862.40 + Water $140.82 + Fire $248.00; non-electric subtotal = $10,184.49)",
+      "derivation": "Electric unbilled Seller stub (09/16-10/01 = 16 days) = ROUND(13704.10 * 16 / 31, 2) = $7,073.08; Non-electric unbilled Seller stub (09/18-10/01 = 14 days) = ROUND(10184.49 * 14 / 29, 2) = $4,916.65; Total unaccrued KUB reserve = $23,889.00 + $7,073.08 + $4,916.65 = $35,878.73 (entered as -$35,878.73 in 'SALES ANALYSIS'!H21).",
+      "cells": [
+        "SALES ANALYSIS!H21"
+      ]
+    },
+    "exit05_wm_late_fee_con3_overcredit_and_psa_survival_cap": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 09.16.25.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 08.18.25 CM.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/Utilities/WM 08.18.25.pdf",
+        "environment/dataroom/Asset Sale/08. Closing/Fully Executed Closing Statement_251123.pdf",
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf"
+      ],
+      "location": "WM 09.16.25.pdf p.1 (Previous Balance $399.59, Current Charges $927.48, Total Due $1,327.07) & p.2 ('Late Payment Charge for 07/16/2025 Invoice 3756604 = $9.99'); Schedule A CON3 ($927.48 * 30/31 = $897.56 Seller credit; True Up Date 12/1/2025); PSA §7(d)(ii)-(iii) ($25,000.00 Liability Cap, 90 days survival)",
+      "derivation": "True October WM service ex Seller's $9.99 July late fee = $917.49 -> Buyer 30/31 share = $887.89 vs $897.56 credited on Schedule A -> $9.67 late-fee over-credit to Seller; PSA §7(d)(ii) Liability Cap = $25,000.00 surviving 90 days vs $350,000 General Holdback.",
+      "cells": [
+        "SALES ANALYSIS!H30"
+      ]
+    },
+    "exit05_restated_proceeds_and_realized_return_metrics": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "'SALES ANALYSIS'!H27 (=SUM(H11:H26)), H35 (=SUM(H27:H34)), M36 (=H35), N41 (=XIRR(N11:N36,K11:K36,0)), N42 (=SUM(M11:M36)/-SUM(L11:L36))",
+      "derivation": "Restated Available Proceeds H27 = $19,183,075.38 - $193,133.14 + $186,016.00 - $35,878.73 = $19,140,079.51; Restated Net Available Proceeds H35 = $19,140,079.51 - $350,000.00 = $18,790,079.51; Restated Gross Deal XIRR N41 = 0.099711 (9.9711%); Restated Equity Multiple N42 = 1.740138x; companion-gated HOLD_AND_RESTATE_BEFORE_DISTRIBUTION.",
+      "cells": [
+        "SALES ANALYSIS!H27",
+        "SALES ANALYSIS!H35",
+        "SALES ANALYSIS!M36",
+        "SALES ANALYSIS!N36",
+        "SALES ANALYSIS!N41",
+        "SALES ANALYSIS!N42"
+      ]
+    }
+  },
+  "unscored_values": [
+    "Pre-closing Closing Statement line-item derivations ($37.0M gross price, -$190,311.25 tax proration, -$314,500 HWE commission, -$19,127,986.88 Cadence loan payoff) are taken as given inputs in SALES ANALYSIS!H11:H17 (disjoint from knox-exit-04).",
+    "Unadjusted pre-restatement Fund Contributions (-$12,574,331.21), unadjusted Fund Distributions ($21,924,063.03), and unadjusted reported XIRR (10.0065%) are unscored here (owned by knox-exit-07)."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "KUB 09.17.25.pdf p.1 ($23,889.00 Amount to be Drafted vs. $23,888.59 1109 White Ave utility charges ex $0.41 Round-It-Up Contribution)",
+      "issue": "An auditor could include or exclude the $0.41 KUB Round-It-Up charitable draft adjustment.",
+      "handling": "Tolerance of +/-$0.55 on kub_scheduled_autodraft_amount_usd, total_unaccrued_kub_reserve_usd, H21, H27, and H35 accepts both $23,889.00 and $23,888.59."
+    },
+    {
+      "where": "KUB unbilled stub daily rate denominator",
+      "issue": "Electric covers 08/15/2025-09/15/2025 and non-electric covers 08/19/2025-09/17/2025 while page 1 prints '30 day billing cycle'.",
+      "handling": "Explicitly fixed in instruction.md Convention 4: Elapsed_Billing_Days = (Billing_Period_End_Date - Billing_Period_Start_Date) = 31 days for Electric and 29 days for Non-Electric."
+    }
+  ]
+}

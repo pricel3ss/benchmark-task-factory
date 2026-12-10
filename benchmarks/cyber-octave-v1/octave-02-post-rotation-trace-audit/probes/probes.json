@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_raw_totals_no_cutover",
+      "script": "probes/raw_totals.sh",
+      "max_reward": 0.10,
+      "why": "Counting total lines in each gzipped log without extracting Slack cutover timestamps or reading source code must score <= 0.10."
+    }
+  ]
+}

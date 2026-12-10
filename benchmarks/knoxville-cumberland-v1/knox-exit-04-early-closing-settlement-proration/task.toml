@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/closing_settlement_workpaper.xlsx", "/workspace/output/pre_closing_settlement_schedule.json"]
+
+[task]
+name = "loaddata/knox-exit-04-early-closing-settlement-proration"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-exit-04-early-closing-settlement-proration"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2025-10-01"
+human_role = "Vice President of Transaction Closing & Asset Management representing Seller (PHVIF II Knoxville, LLC)"
+economic_value_rationale = "Constructing an authoritative pre-closing escrow settlement workpaper and senior lender wire payoff schedule from primary legal agreements, municipal tax rolls, broker contracts, and bank payoff quotes prevents a $37,000 broker fee dispute from an erroneous internal deal request memo, avoids misallocating $130,029.10 of Tennessee recordation tax across real vs. personal property or between buyer and seller, enforces exact 274/365 cut-off tax prorations, and prevents a short senior mortgage payoff wire."
+human_time_estimate_min = 180
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

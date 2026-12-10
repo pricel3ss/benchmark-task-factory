@@ -1,0 +1,41 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P01.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P02.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P03.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P04.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P04B.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P14.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P14B.STEP",
+  "/workspace/output/ASM-LIN-A064/LIN-A064-P15.STEP",
+  "/workspace/output/ASM-LIN-A064/assembly.step",
+  "/workspace/output/ASM-LIN-A064/bom.csv",
+  "/workspace/output/eco_report.json",
+]
+
+[task]
+name = "loaddata/xpert-02-visual-drawing-eco"
+
+[metadata]
+benchmark = "xpert-cad-v1"
+task_id = "xpert-02-visual-drawing-eco"
+task_type = "deterministic"
+world_id = "xpert-lin-a064-visual-eco"
+domain = "mechanical-3d-cad-vision"
+topology = "posed_change_eco"
+human_time_estimate_min = 120
+author_name = "Load Data"
+
+[agent]
+timeout_sec = 2400.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"

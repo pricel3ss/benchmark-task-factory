@@ -1,0 +1,109 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-07-lowvoltage-portmap-tech-buyout",
+  "t0": "2021-04-15",
+  "scored_values": {
+    "pip07_xlsm_live_recalc_and_zero_errors": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/PORT MAP_TEMPLATE V1 TAPESTRY.xlsm"
+      ],
+      "location": "Sheet 'Sheet1', cells G3:G4759 (specifically broken #REF! cells G75, G76, G189, G190, static overwrites G10 & G12:G45, and whitespace-padded spare ports in D3:D218)",
+      "derivation": "Replace broken/static/sort-dependent TV* cells with dynamic COUNTIF occurrence formulas returning '' on blank/whitespace ROOM # and CHAR(64+k) on populated ROOM #, verified via poisoned-cache LibreOffice 26.8.3.1 recalc and 3 orthogonal input perturbations."
+    },
+    "pip07_port_map_patch_panel_counts": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/PORT MAP_TEMPLATE V1 TAPESTRY.xlsm"
+      ],
+      "location": "Sheet 'Sheet1', rows 3-218, columns A ('JACK#') and D ('ROOM #')",
+      "derivation": "216 numbered MDF patch-panel ports (MDF 01-01 through MDF 09-24) split into 185 assigned ports (non-empty trimmed ROOM #) and 31 unassigned spare ports (1 blank D76 + 30 single-space ' ' cells)."
+    },
+    "pip07_port_map_guestroom_vs_nonguestroom_drops": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/PORT MAP_TEMPLATE V1 TAPESTRY.xlsm"
+      ],
+      "location": "Sheet 'Sheet1', rows 3-218, column D ('ROOM #')",
+      "derivation": "185 assigned drops comprise 160 numeric guestroom drops across 128 distinct 3-digit room numbers plus 25 non-numeric public/infrastructure drops across 8 labels (AP=11, FITNESS=7, FEED MDF=2, MDF1=1, MDF2=1, MDF3=1, MEETING ROOM=1, VOICE MEETING=1)."
+    },
+    "pip07_port_map_repaired_label_distribution": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/PORT MAP_TEMPLATE V1 TAPESTRY.xlsm"
+      ],
+      "location": "Sheet 'Sheet1', rows 3-218, columns D ('ROOM #') and G ('TV*')",
+      "derivation": "Across 185 assigned drops, 136 distinct labels (128 rooms + 8 non-numeric labels) produce 136 'A' drops, 35 multi-drop labels (32 two-drop rooms + AP + FITNESS + FEED MDF) produce 35 'B' drops, and AP (drops 3..11 = 9) + FITNESS (drops 3..7 = 5) produce 14 '>='C' drops (136 + 35 + 14 = 185)."
+    },
+    "pip07_fluke_certification_and_discrepancy_counts": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/Certifications 10.5.20.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Low Voltage/PORT MAP_TEMPLATE V1 TAPESTRY.xlsm"
+      ],
+      "location": "Certifications 10.5.20.pdf pages 1-179 ('Cable ID:') vs Sheet1 rows 3-218 columns B and D (specifically rows 78, 130, 136, 144, 178, 203)",
+      "derivation": "179 certified cables in Certifications 10.5.20.pdf; 2 Fluke-vs-Room mismatches (row 144 RM716 vs 416; row 203 RM325 vs 625); 2 duplicate Fluke IDs (RM716, RM725); and 4 literal missing certified Cable IDs ['FIT06', 'RM523', 'RM706', 'RM726'] (or 3 ['FIT06', 'RM706', 'RM726'] when reconciling row 136 typo RN523=RM523)."
+    },
+    "pip07_guestroom_key_count_reconciliation": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/KNOX Kaba Saflok Database Design 9-1.xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/Tapestry Collecion by Hilton Knoxville, TN door list .pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx"
+      ],
+      "location": "Saflok 9-1 Sheet1 cells B5:B21 (5 Floor-2 rooms + 5 floors x 25 rooms = 130); Door List p.1 (67 RH + 63 LH = 130); Draw Schedule Summary!D2 ('Keys' = 129)",
+      "derivation": "Authoritative guestroom count = 130 vs Draw Schedule header key count = 129, yielding +1 key variance."
+    },
+    "pip07_saflok_boh_design_revision": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/KNOX Kaba Saflok Database Design 8-31.xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/KNOX Kaba Saflok Database Design 9-1.xlsx"
+      ],
+      "location": "Sheet 'Sheet1', column E ('Back of House Locks'), rows 15-19",
+      "derivation": "5 BOH lock locations ('GM Office', 'Liquor Cabinet', 'Accounting/GSM', 'DOH', 'Kitchen') present in 8-31 E15:E19 were removed in 9-1."
+    },
+    "pip07_dormakaba_credits_restocking_and_net_funded": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/Credit Memo dormakaba CM081558.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/Credit Memo dormakaba CM081738.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Locksets/Invoice From dormakaba SI617536.pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx"
+      ],
+      "location": "CM081558 (-338.68), CM081738 (-338.68), SI617536 (203.21); Draw Detail rows 133, 241-243, 266-268, 292, 323-328",
+      "derivation": "Gross credit memos = -338.68 + -338.68 = -677.36; restocking fee SI617536 = 203.21; net return adjustment = -474.15; cumulative Dormakaba net funded across Draw Detail = 53,498.90."
+    },
+    "pip07_wifi_approved_exhibit9_and_hsia_spend": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Internet Service/TYSCH-GTK_Exhibit9 (UN204102020).xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/Internet Service/TYSCH-GTK_Exhibit9 (UN12102019).xlsx",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx"
+      ],
+      "location": "Approved UN204102020 'Hotel Property - Proposal' cells E21 (48), F29 (427.20), E35 (83), E38/E39/E43/E201/E202 (1+2+3+4+1=11), E121 (94), F250 (20,505.60) vs UN12102019 F250 (24,084.00); Draw Detail rows 125, 196, 198",
+      "derivation": "48-month term, 83 guestroom MR30H APs + 11 non-guestroom APs = 94 total APs and 94 5-yr MR licenses, $427.20/mo ($20,505.60 over term; $3,578.40 below draft's $24,084.00); HSIA funded = 36,834.50 + 22,100.70 + 13,790.47 = 72,725.67."
+    },
+    "pip07_television_buyout_and_retail_split": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TVs/#C-A07140-1_The Cumberland House - TV's REV EXECUTED.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TVs/TYSCH-Tapestry Knoxville-Internal (AO107292020).xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TVs/Sales-Invoice  USI00275114.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TVs/2020.10.23 Best Buy (Knoxville Tapestry).pdf",
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx"
+      ],
+      "location": "REV EXECUTED p.2 ('Total TVs 168', 166x55UT570H + 2x49UT567H); AO107292020 Sheet1!F46 (101,677.00); Draw Detail rows 137 (52,495.00), 199 (58,587.12), 230 (Best Buy 1,638.72); Summary!Y27",
+      "derivation": "168 executed LG TVs at $101,677.00 pre-tax; Guest-Tek funded = 52,495.00 + 58,587.12 = 111,082.12; Best Buy supplemental retail TVs = 1,638.72; Televisions line total = 112,720.84."
+    },
+    "pip07_ftg_vs_connected_room_ledger_decomposition": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TV Service/Connected Room/4027120 - TYSCH INSTALL INVOICE.pdf",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/TV Service/Connected Room/TYSCH Connected Room Bill of Materials.pdf"
+      ],
+      "location": "Summary!Y33 ('DirecTV' = 58,281.69); Draw Detail rows 126 (12,717.00), 197 (4,207.01), 200 (7,630.20), and 309 (Allbridge #20119837 = 33,727.48); Connected Room BOM p.1 (160 active + 16 spare Edge Controllers)",
+      "derivation": "DirecTV ledger line 58,281.69 decomposes into Guest-Tek FTG = 12,717.00 + 7,630.20 + 4,207.01 = 24,554.21 plus commingled Allbridge Connected Room = 33,727.48 (covering 160 active and 16 spare Edge Controllers)."
+    },
+    "pip07_pms_pos_and_working_capital_credit_offset": {
+      "source_files": [
+        "environment/deal/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 08).xlsx",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/PMS/TYSCH$20200815$EQP$CONSL-1361239.PDF",
+        "environment/deal/PIP & Renovation/Additional Owner Buyout/PMS/TYSCH$20201126$IMP$11155-1132253.PDF",
+        "environment/deal/PIP & Renovation/Draws/Draw #13/Draw #13 (Lender #10) Invoices/PHVIF II Knoxville + 12-07-2020 + 2006 + 20944 + 3000.pdf"
+      ],
+      "location": "Summary!Y36 ('Hotel PMS/MICROS' = 134,152.61); Draw Detail rows 176 (Hilton 92,142.22), 251 (Draw #13 Working Capital 200,000.00), 283 (Hilton credit -31,937.25 netted against Draw #13 WC), and rows 130, 173, 191, 271, 311-314 (Agilysys)",
+      "derivation": "Hotel PMS/MICROS funded = 134,152.61; Hilton OnQ initial 92,142.22 + credit -31,937.25 = 60,204.97 net; Draw #13 gross WC 200,000.00 - 31,937.25 = 168,062.75 net wire; Agilysys POS funded = 16,770.63 + 81.56 + 840.00 + 219.43 + 2,099.93 + 14,883.49 + 1,698.75 + 1,800.00 = 38,393.79."
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "acq04_abb_base_mep_total_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "PDF Page 12 Exhibit B (Summary of Recommendations) & PDF Page 13 Exhibit C (Split System Estimates SS1..SS16)",
+      "derivation": "Sum of base fixed-dollar ROM items: $1,000 + $2,500 + $10,000 + $1,000 + $7,500 + $80,000 + $500 + $75,000 + $30,000 + $161,500 (SS1..SS16) + $1,500 + $3,000 = $373,500.00."
+    },
+    "acq04_abb_alternate_dhw_option_mep_total_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "PDF Page 5 & PDF Page 12 Exhibit B ('Alternate - Consider replacing guestroom domestic hot water system with high efficiency instantaneous water heaters: $120,000')",
+      "derivation": "Substitute $120,000.00 instantaneous DHW alternate for $80,000.00 1-3 yr ST2/WH1/WH2 replacement: $373,500.00 - $80,000.00 + $120,000.00 = $413,500.00."
+    },
+    "acq04_abb_guestroom_ptac_allowance_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "PDF Page 2 ('129 guestrooms'), Page 6 & Page 12 Exhibit B ('$900/room')",
+      "derivation": "129 operating guestrooms * $900.00/room = $116,100.00."
+    },
+    "acq04_dm_workbook_subject_summary_total_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx"
+      ],
+      "location": "Summary!C8:C15 ('Total Project Cost')",
+      "derivation": "SUM(Summary!C8:C14) = $20,000 + $90,000 + $180,000 + $75,000 + $30,000 + $2,000 + $5,000 = $402,000.00."
+    },
+    "acq04_dm_workbook_vs_abb_base_delta_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx",
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "Knoxville Deferred Maintenance.xlsx Summary!C15 vs ABB Exhibit B & C",
+      "derivation": "$402,000.00 - $373,500.00 = +$28,500.00 net rounding markup less omitted $500 damper line."
+    },
+    "acq04_dm_workbook_omitted_abb_line_item_usd": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx"
+      ],
+      "location": "ABB PDF Page 6 & Page 12 Exhibit B ('Corridor MAU: Repair outside air dampers $500') vs Summary!B8:C14",
+      "derivation": "ABB's $500.00 ASAP MAU1 outside air damper repair is omitted from Summary!B8:C14 (which includes only the $75,000 3-5 yr MAU1 replacement)."
+    },
+    "acq04_debt_memo_dm_placeholder_and_overstatement": {
+      "source_files": [
+        "environment/dataroom/Debt Memo/Four Points - Knoxville, TN Conversion Budget.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx"
+      ],
+      "location": "Conversion Budget Page 1 ('Construction -> Deferred Maintenance: $550,000') vs Summary!C15 ($402,000)",
+      "derivation": "Debt Memo placeholder = $550,000.00; overstatement vs Knoxville DM Summary = $550,000.00 - $402,000.00 = $148,000.00."
+    },
+    "acq04_atlantic_station_decoy_tab_isolation": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx"
+      ],
+      "location": "'Project Cost'!A1:F2 & C48 ('Springhill Suites & Tapestry Atlantic Station')",
+      "derivation": "Wrong-property decoy worksheet 'Project Cost' has Total Project Cost C48 = $70,062,555.71, Keys B2 = 272, SF F2 = 146,707."
+    },
+    "acq04_abb_split_inventory_and_budget": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "PDF Pages 7-8 (AHU1..AHU16 / CU1..CU16), Page 10 Exhibit A, and Page 13 Exhibit C (SS1..SS16)",
+      "derivation": "16 split systems totaling 10+5+7.5+5+2+2+4+4+5+5+1.5+2.5+5+1.5+2+2 = 64.0 tons and $20k+$11.5k+$14k+$11.5k+$7k+$7k+$10k+$10k+$11.5k+$11.5k+$7k+$8k+$11.5k+$7k+$7k+$7k = $161,500.00 in Exhibit C."
+    },
+    "acq04_pca_split_inventory_and_budget": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "PDF Page 6 Table 1.2 Item R-17 ('52 TON @ $1,400 = $72,800') & PDF Page 20 Section 3.6 ('14 split systems ... total of approximately 52 tons')",
+      "derivation": "Terracon PCA reports 14 split systems totaling 52.0 tons with a $72,800.00 reserve budget."
+    },
+    "acq04_split_system_tonnage_and_budget_gap": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "ABB Pages 7-8 & 13 vs Terracon PCA Pages 6 & 20",
+      "derivation": "Tonnage gap = 64.0 - 52.0 = 12.0 tons; budget gap = $161,500.00 - $72,800.00 = $88,700.00."
+    },
+    "acq04_pca_immediate_and_12yr_reserves": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "PDF Pages 4-6 Sections 1.1 & 1.2 (Item I-1, Item R-15, Subtotal, Total with Escalation)",
+      "derivation": "Immediate Repairs = $5,000.00 (I-1 RTU 1); Evaluation Term = 12 years; Uninflated Total = $1,678,400.00; Inflated Total (3.0%) = $1,904,681.00; PTAC quantity R-15 = 155 units."
+    },
+    "acq04_abb_out_of_service_kitchen_wh_tags_and_btu": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf"
+      ],
+      "location": "PDF Page 4 Domestic Hot Water narrative ('199,000 BTU ... (WH4). ... out of service') vs PDF Page 5 & Page 11 equipment schedule ('WH3 | Kitchen | State SBD100199NET | 199,000 BTU | Out of Service')",
+      "derivation": "Out-of-service Kitchen water heater is cited as 'WH4' in narrative, duplicate-tagged 'WH3' in equipment table, and rated at 199,000 BTUH input."
+    },
+    "acq04_fire_pump_driver_contradiction": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "ABB PDF Page 9 Life Safety ('diesel powered fire pump') vs Terracon PCA PDF Page 4 & Page 21 Section 3.7 ('electric fire pump')",
+      "derivation": "ABB observed a diesel fire pump; Terracon PCA reported an electric fire pump."
+    },
+    "acq04_building_story_contradiction": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf",
+        "environment/dataroom/Due Diligence/Insurance/PHG/FP - Knoxville TN - Estimated Rates & Pricing (2018 05 30).xlsx",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "ABB Page 2 ('seven stories'), Partner Zoning Page 5 ('Seven (7)'), Insurance 'New Location Form '!O13 (7) vs Terracon PCA Page 8 Section 1.4 ('four-story hotel building')",
+      "derivation": "Authoritative story count = 7 vs PCA narrative = 4."
+    },
+    "acq04_building_square_footage_contradiction": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Insurance/PHG/FP - Knoxville TN - Estimated Rates & Pricing (2018 05 30).xlsx",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "Insurance 'New Location Form '!Q13 (105408) vs Terracon PCA PDF Page 4 Section 1.0 (80,872)",
+      "derivation": "Insurance COPE schedule square feet = 105,408 vs Terracon PCA reported Gross SF = 80,872."
+    },
+    "acq04_zoning_district_and_2005_co_rooms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf"
+      ],
+      "location": "PDF Pages 5-6 Sections 2.0, 3.0, 5.2 & 5.3 ('O-1, Office, Medical, and Related Services District'; 'Per Certificate of Occupancy issued 9/29/2005, 132 room hotel use was approved')",
+      "derivation": "Zoning district code = 'O-1'; 2005 Certificate of Occupancy approved room count = 132."
+    },
+    "acq04_partner_vs_pca_parking_inventory": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf"
+      ],
+      "location": "Partner Zoning PDF Page 7 Section 6.1 (Total 82: First Floor 21+3=24, Underground 57+1=58) vs Terracon PCA PDF Page 4 & Page 12 (79)",
+      "derivation": "Partner surveyed parking = 82 (24 first floor + 58 underground) vs PCA reported parking = 79."
+    },
+    "acq04_kzo_required_parking_and_nonconforming_deficit": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf"
+      ],
+      "location": "PDF Page 7 Section 6.2 ('Minimum: 132 (1) = 132'; 'Deficient Parking = 50 spaces'; 'LEGAL NONCONFORMING')",
+      "derivation": "KZO minimum required spaces = 132; legal nonconforming deficiency = 132 - 82 = 50 spaces."
+    },
+    "acq04_kzo_casualty_reconstruction_cliff_and_window": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf"
+      ],
+      "location": "PDF Page 8 Section 7.3 ('KZO § Article VI.F ... more than fifty (50) percent of its value ... completed within one (1) year')",
+      "derivation": "Casualty forfeiture threshold = 50.0% of value; repair completion deadline when <50% damaged = 1 year."
+    },
+    "acq04_companion_gated_contradiction_flags": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Third Parties/ABB/Knoxville Deferred Maintenance.xlsx",
+        "environment/dataroom/Due Diligence/Third Parties/ABB/FP - Knoxville, TN - ABB - Mechanical Assessment Report (2018 06 22).pdf",
+        "environment/dataroom/Due Diligence/Third Parties/Terracon/FP - Knoxville, TN - Terracon - PCA (2018 07 31) FINAL.pdf",
+        "environment/dataroom/Due Diligence/Insurance/PHG/FP - Knoxville TN - Estimated Rates & Pricing (2018 05 30).xlsx",
+        "environment/dataroom/Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - Zoning Report (2018 08 07)FINAL.pdf"
+      ],
+      "location": "Cross-consultant synthesis across ABB, Terracon PCA, Partner Zoning, Insurance COPE, and Deferred Maintenance workbook",
+      "derivation": "6 structured discrepancy/decoy flags capped at <= 8 total flags, companion-gated on exact primary and conflicting values."
+    }
+  },
+  "unscored_values": [
+    "SBT Executed Commitment Letter (2018-07-18) Page 2 pre-Franchise-Agreement Deferred Maintenance approved draw schedule total ($452,000.00 = $402,000 + $50,000 Misc) — kept unscored for strict key-disjointness with knox-pip-05.",
+    "Knoxville Deferred Maintenance.xlsx Tab 3 ('CIP 8.31.15') Prattville-Home2 Suites GL #10011599999.000 decoy total ($40,046.37) — kept unscored for strict key-disjointness with knox-pip-05."
+  ],
+  "known_ambiguities": [
+    "Out-of-service Kitchen water heater tag discrepancy inside ABB's own report (called 'WH4' in Section narrative on p. 4 vs duplicate-tagged 'WH3' in equipment table on p. 5 & p. 11): both tags are explicitly requested in separate schema fields.",
+    "Building square footage across disciplines (Insurance COPE 105,408 SF vs Terracon PCA 80,872 Gross SF vs Partner Zoning 51,100+- SF): schema explicitly binds insured_cope_square_feet to the PHG New Location Form COPE schedule and pca_reported_gross_sf to the Final PCA Executive Summary."
+  ]
+}

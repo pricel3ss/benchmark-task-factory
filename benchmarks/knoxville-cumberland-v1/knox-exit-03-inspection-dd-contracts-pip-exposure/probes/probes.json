@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "Submitting no JSON output must score 0.0."
+    },
+    {
+      "name": "unchanged",
+      "script": "probes/unchanged.sh",
+      "max_reward": 0.1,
+      "why": "Submitting the blank zero/empty placeholder schema from instruction.md must score <= 0.10."
+    },
+    {
+      "name": "partial_paste_or_defaults",
+      "script": "probes/partial_paste_or_defaults.sh",
+      "max_reward": 0.1,
+      "why": "Naively counting all 6 PIP items as uncured, summing all-time capex instead of 2025, and flagging the renewed 2025 Health Permit as expired must score <= 0.10."
+    },
+    {
+      "name": "headline_corrupt",
+      "script": "probes/headline_corrupt.sh",
+      "max_reward": 0.1,
+      "why": "Missing the 3 expiring elevator permits and pre-cured PIP item must trip critical_gate and score 0.0."
+    },
+    {
+      "name": "naive_first_file_or_flag_spam",
+      "script": "probes/naive_first_file_or_flag_spam.sh",
+      "max_reward": 0.1,
+      "why": "Dumping all 19 tracker vendors, citing the superseded 2022 archive PIP, guessing the recommendation enum, and spamming 12 flags (>6 cap) must score <= 0.10."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="python3"
+if ! "${PYTHON_BIN}" -c "import sys" >/dev/null 2>&1; then
+  PYTHON_BIN="/usr/bin/python3"
+fi
+"${PYTHON_BIN}" "${SCRIPT_DIR}/solve.py"

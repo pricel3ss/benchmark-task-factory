@@ -1,0 +1,76 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-02-draw-ledger-repair-closeout-recon",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "pip02_summary_full_range_sumifs_repair": {
+      "value": "Summary!F15:Q50 SUMIFS ranges expanded from $7:$235 to $7:$596",
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx"
+      ],
+      "location": "Summary sheet Columns F..Q vs Columns R..AB and Draw Detail Rows 7..377",
+      "derivation": "Columns F..Q truncated SUMIFS at row 235 whereas Draw Detail spans 377 items and Columns R..AB use $7:$596; expanding F..Q to $7:$596 ensures full-ledger aggregation."
+    },
+    "pip02_draw3_loan_mod_double_count_fix": {
+      "value": {
+        "draw3_gross_loan_proceeds_usd": 1000000.00,
+        "draw3_closing_fees_usd": 31125.05,
+        "draw3_net_equity_reimbursement_wire_usd": 968874.95,
+        "unrepaired_reported_cumulative_loan_drawn_usd": 20859282.50,
+        "repaired_true_cumulative_loan_drawn_usd": 20828157.45,
+        "repaired_true_undrawn_loan_commitment_usd": 504285.55,
+        "repaired_cumulative_equity_increase_contributed_usd": 2354262.67
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Draw #3 - Loan Mod/Cadnece Bank + 04-14-2020 + 2006 + 20569 + 3000.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx"
+      ],
+      "location": "Loan Mod Closing Statement page 1 ($1,000,000.00 disbursed = $31,125.05 Items A-G fees + $968,874.95 Item H Balance to Borrower); Draw Detail Rows 105-113; Summary Cells I8, I9, I11, AD8, AD9, AE9",
+      "derivation": "Updating Draw Detail!G105 from -$1,000,000.00 to -$968,874.95, restoring Summary!I11 to =SUM(I8:I10) ($31,125.05), and removing the duplicate +I52 from Summary!AD9 (=SUM(F9:AC9)) yields $20,828,157.45 true debt drawn and $504,285.55 undrawn commitment ($21,332,443.00 - $20,828,157.45)."
+    },
+    "pip02_lender_executive_sheet_rebuild": {
+      "value": "154 live formula cells across LENDER!C8:N32 with 0 #REF! errors and Row 32 reconciliation == 0.00",
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx"
+      ],
+      "location": "LENDER sheet Rows 7-32 Columns B-N linked to repaired Summary sheet Rows 8-10, 15-16, 19-22, 25-38, 41-46, 49-50, 52",
+      "derivation": "Partition-complete aggregation of Summary capital sources and all 29 project use lines across Original/Adjustments/Adjusted Budget, Closing, Equity Draws (1-2), Loan Mod (3), 2020 Draws (4-13), 2021 Draws (14-21), Final Draw (22), Spent to Date, and Remaining."
+    },
+    "pip02_macro_pip_closeout_bridge_1784_69": {
+      "value": {
+        "final_closeout_budget_total_pip_usd": 13049178.74,
+        "draw_schedule_pip_drawn_to_date_usd": 12930834.06,
+        "draw_schedule_pip_remaining_accrued_ffe_tax_usd": 116559.99,
+        "draw_schedule_pip_adjusted_subtotal_usd": 13047394.05,
+        "total_pip_variance_fb_minus_ds_usd": 1784.69
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx"
+      ],
+      "location": "Final Budget Budget!E43 ($13,049,178.737) vs Draw Schedule Summary Rows 19-22, 25-38, 41-44 Column E ($13,047,394.05 = $12,930,834.06 Column AD + $116,559.99 Cell AE25)",
+      "derivation": "$13,049,178.737 - $13,047,394.050 = +$1,784.687 (+$1,784.69 rounded to 2 decimal places)."
+    },
+    "pip02_five_category_closeout_variances_and_edward_don": {
+      "value": {
+        "nonzero_pip_category_variance_count": 5,
+        "ose_variance_edward_don_statement_usd": 1829.85,
+        "edward_don_open_invoices_gross_usd": 12921.51,
+        "edward_don_unapplied_draw17_payment_credit_usd": 11091.66,
+        "misc_reimbursables_variance_fb_minus_ds_usd": -45.35,
+        "remaining_three_nonzero_category_variances_sorted_asc_usd": [-0.10, -0.09, 0.38]
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/OS&E/Edward Don INV 1224339.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #16/Draw #16 Invoices/American Building Interior + 02-26-2021 + 2006 + 21167 + 3000.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #16/Draw #16 Invoices/Baskervill + 02-04-2021 + 2006 + 21103 + 3000.pdf",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/CUMBERLAND Sales Tax Statement 9.22.21docx.docx",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/Project Accounting Summary Sheet 9.22.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx"
+      ],
+      "location": "Edward Don Statement #1224339 page 1 ($12,921.51 open Aug-Oct 2021 invoices less -$11,091.66 05/21/2021 unapplied credit = $1,829.85); Final Budget Budget!E10:E38 vs Draw Schedule Summary!E19:E44",
+      "derivation": "Category-by-category Final Budget minus Draw Schedule Adjusted Budget: OS&E +$1,829.85, Misc Reimbursables -$45.35 (omitted Draw #9 $45.44 Ops travel + $0.09 rounding), FF&E -$0.09 ($116,559.90 vs $116,559.99 Carver tax accrual), GC +$0.38 ($59,320.38 formula vs $59,320.00 ABI Invoice 1906-PHG), Architecture -$0.10 (-$36,473.94 typo vs -$36,473.84 Baskervill refund)."
+    }
+  }
+}

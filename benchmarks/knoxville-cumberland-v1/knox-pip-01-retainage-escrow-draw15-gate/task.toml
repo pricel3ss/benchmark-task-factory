@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/retainage_escrow_disbursement_gate.json"]
+
+[task]
+name = "knoxville-cumberland-v1/knox-pip-01-retainage-escrow-draw15-gate"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-pip-01-retainage-escrow-draw15-gate"
+task_type = "deterministic"
+task_role = "step"
+world_id = "knoxville-cumberland-house"
+t0 = "2021-03-02"
+human_role = "Construction loan servicer and statutory retainage escrow officer at Cadence Bank, N.A."
+economic_value_rationale = "Auditing a commercial hotel renovation's substantial-completion draw package and Tennessee statutory retainage escrow release request against 14 progressive AIA G702/G703 payment applications, change orders, executed Exhibit F draw certificates, and the Retainage Escrow Agreement prevents six-figure duplicate disbursements across loan advances and escrow principal while enforcing lien-waiver and AIA G704 execution compliance."
+human_time_estimate_min = 120
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

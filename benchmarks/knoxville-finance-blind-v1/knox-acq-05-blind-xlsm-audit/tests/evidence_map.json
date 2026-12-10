@@ -1,0 +1,49 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-acq-05-blind-xlsm-audit",
+  "t0": "2018-08-06",
+  "scored_values": {
+    "ye2017_restated_pnl": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Financials/FP - Knoxville, TN - Full Service Profit and Loss Statement (2017 12).pdf",
+        "environment/dataroom/Model/working_model.xlsm"
+      ],
+      "location": "Restated 2017-12 P&L p.1 ('Other Revenue 313,229') & p.9 ('Operating Leases 110,145'); 'CF Analysis - Input'!P23, P25, P53, P58, P67",
+      "derivation": "Restated YE 2017 Other Revenue = $313,229 (-$1,125 vs prelim $314,354) and Operating Leases = $110,145 (-$1,125 vs prelim $111,270) -> Total Revenues P25 = $4,622,228, GOP P53 = $1,962,160, NOI P67 = $1,200,052.76 (8% mgmt+reserve formulas drop by $90 on -$1,125 revenue)."
+    },
+    "june2018_t12_audited_pnl": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Financials/FP - Knoxville, TN - Knoxville TT 0618.xls",
+        "environment/dataroom/Model/working_model.xlsm"
+      ],
+      "location": "Sheet1 N9:N15, N33, N51, N105, N164, N209, N231 (+$14,526 Telephone Costs vs N21 -$14,041 profit), N263, N422:N425; 'CF Analysis - Input'!S8:S67",
+      "derivation": "T-12 Rooms Occupied = 32,664; Total Revenues S25 = $4,520,291; Pre-GOP Operating Expenses S52 = $2,675,637 (entering +$14,526 Telephone Costs rather than -$14,041 profit sign-flip); Audited GOP S53 = $1,844,654; Fixed Expenses S60 = $492,870.28 (with 4% Mgmt/Reserve formulas); Combined PP+RE Taxes S64 = $246,332; Audited NOI S67 = $1,105,451.72."
+    },
+    "june2018_str_benchmark": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/STR/June 2018.xls",
+        "environment/dataroom/Model/working_model.xlsm"
+      ],
+      "location": "Table of Contents ('June 2018' -> 2018-06-30) & Comp sheet Running 12M 2016/2017/2018 rows 21-53; 'Market Performance - Input'!F9, C113:E145",
+      "derivation": "As-of end date = 2018-06-30; R12 2018 Subject/Comp Occ 69.18%/65.28% (MPI 105.98), ADR $117.43/$124.72 (ARI 94.15), RevPAR $81.24/$81.42 (RGI 99.78)."
+    },
+    "renovation_and_defeasance_updates": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Lender/CMBS Defeasance/FP - Knoxville, TN - Defeasance Fee Estimate Letter (2018 06 19).pdf",
+        "environment/dataroom/Model/working_model.xlsm"
+      ],
+      "location": "Executed SBT Commitment p.2 ('Deferred Maintenance Total Project Cost 452,000'); AST Fee Estimate p.1 ('Total Estimated Penalty $992,022'); 'Renovation & AP'!C13, C34, C39",
+      "derivation": "Deferred Maintenance C13 = $452,000, Defeasance C34 = $992,022 -> Total Renovation Expense C39 = $10,665,974.16."
+    },
+    "senior_debt_sizing_amort_and_returns": {
+      "source_files": [
+        "environment/dataroom/Lender/SBT Loan/FP - Knoxville, TN - SB&T - Commitment Letter (2018 07 18) - Executed.pdf",
+        "environment/dataroom/Model/working_model.xlsm"
+      ],
+      "location": "Executed SBT Commitment p.3-4 (5.0% fixed, 24-mo IO, 25-yr amort, 0.65% orig fee, 70% LTC); 'Scenarios'!E23:E27, 'Amort'!M9, AI8, 'Assumptions'!D16, D18, E39, E42, 'Summary'!D14, D23, D28, J11:J13, J42, J51",
+      "derivation": "Updating Fund scenario terms and repairing legacy Amort!M9 link (+'CMBS Amort Table'!B2 -> dynamic Scenarios!D25) under iterative recalc yields Total Basis $27,014,025.96, Sized Loan $18,909,818.17, Equity $8,104,207.79, Exit Loan Balance $17,714,634.21 (Exit LTV 51.2549%), Unleveraged IRR 13.3846%, Leveraged IRR 27.3269%, Equity Multiple 2.802341x."
+    }
+  }
+}

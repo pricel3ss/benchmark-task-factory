@@ -1,0 +1,31 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/contract_assumption_audit.json"]
+
+[task]
+name = "loaddata/knox-acq-06-vendor-contracts-transition-liability"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-acq-06-vendor-contracts-transition-liability"
+task_type = "deterministic"
+task_role = "domain_task"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-07-12"
+human_role = "Hospitality M&A Legal & Operations Transition Director"
+economic_value_rationale = "Auditing Seller's multi-stage contract assumption schedules against 75+ pages of scanned vendor contracts, unscheduled active procurement/HSIA/life-safety/waste agreements, initialed handwritten term overrides, and rejected noncancelable equipment finance leases prior to Inspection Period expiration prevents inadvertent buyer assumption of unwanted multi-year obligations, quantifies Seller's retained lease buyout exposure under PSA Section 4.8, and flags purchasing exclusivity covenants that conflict with post-closing brand conversion."
+human_time_estimate_min = 120
+author_name = "Load Data"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-02-aws-attack-graph-hardening"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-02-aws-attack-graph-hardening"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Cloud Security Architect"
+economic_value_rationale = "Auditing a 406-file multi-account AWS Terraform/Terragrunt repository (4 AWS accounts, 21 modules) with zero hints to sever real IAM privilege-escalation paths, wildcard GitHub OIDC trust, production ECS Exec, cross-account ECR deletion, direct ALB security-group bypasses, unprotected PHI backup S3 buckets, and deprecated TLS requires senior cloud-security engineering judgment."
+human_time_estimate_min = 240
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

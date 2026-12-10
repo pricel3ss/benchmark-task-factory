@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/mongo_data",
+  "/workspace/zenpatient-api/.env",
+  "/workspace/healthspan-ai/.env",
+  "/workspace/healthspan-ai/src/modelInvoke/model_openai.py"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-01-live-stack-remediation"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-01-live-stack-remediation"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Staff Security Engineer / SRE Incident Commander"
+economic_value_rationale = "Rotating and revoking compromised bidirectional cross-service API credentials across a real Node/Express + Python/FastAPI + MongoDB + Redis production stack while preserving untouched partner keys and fixing a false-positive DB-upload logging defect requires real multi-repo systems debugging and zero-regression execution."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

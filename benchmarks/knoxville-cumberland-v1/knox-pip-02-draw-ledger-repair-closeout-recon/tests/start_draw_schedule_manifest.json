@@ -1,0 +1,47 @@
+{
+  "schema": "knoxville_working_copy_manifest_v1",
+  "source_file": "Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx",
+  "source_sha256": "1f0bb7be8a22ca00de325dcf8c20d6826c837cee103213577743b13d4ef62f4d",
+  "output_file": "Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx",
+  "output_sha256": "6f0f84fe1fd70d61fb7c27d4623647ad701a2535474a10bde550eaa628c68816",
+  "calc_chain_removed": true,
+  "full_calc_on_load": true,
+  "iterate_restored": false,
+  "clock_pin_serial": 44589.0,
+  "clock_pin_source": "as_of:2022-01-28",
+  "pinned_docprops_modified": "2022-01-28T12:00:00Z",
+  "sync_cache": {
+    "stored_formula_results": 1752,
+    "recalc_seconds": 1.3,
+    "iteration": 1
+  },
+  "counts": {
+    "addin_cells": 0,
+    "patched": 0,
+    "lotus_neg_text": 0,
+    "negative_offset": 0,
+    "array_offset": 0,
+    "numbervalue_pct": 0,
+    "year_or_month_format": 0,
+    "text_date_eomonth": 0,
+    "clock_pinned": 1
+  },
+  "edits": {
+    "addin_cells": [],
+    "patched": [],
+    "lotus_neg_text": [],
+    "negative_offset": [],
+    "array_offset": [],
+    "numbervalue_pct": [],
+    "year_or_month_format": [],
+    "text_date_eomonth": [],
+    "clock_pinned": [
+      {
+        "sheet": "Draw Detail",
+        "cell": "N5",
+        "old": "+TODAY()",
+        "new": "+44589"
+      }
+    ]
+  }
+}

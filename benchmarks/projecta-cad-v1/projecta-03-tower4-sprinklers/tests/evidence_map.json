@@ -1,0 +1,63 @@
+{
+  "task_id": "projecta-03-tower4-sprinklers",
+  "world_id": "projecta-tower4-sprinklers",
+  "topology": "real_revision_geometry",
+  "scored_values": {
+    "in_scope_review_item": {
+      "value": 9,
+      "source_files": [
+        "environment/change_request/contractor-letter_PRJA-2022-002_sprinklers.doc",
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls"
+      ],
+      "location": "contractor-letter item 01 & sheet 给排水电气01 row 16 (Item 9)",
+      "derivation": "Item 9 covers 水施-11 Tower 4 1F Grid 4A-8~9 x 4A-A~B open bay converted to commercial shop requiring sprinkler heads; approved (同意)."
+    },
+    "out_of_scope_review_items": {
+      "value": [10],
+      "source_files": [
+        "environment/change_request/contractor-letter_PRJA-2022-002_sprinklers.doc",
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls"
+      ],
+      "location": "contractor-letter item 02 & sheet 给排水电气01 row 17 (Item 10)",
+      "derivation": "Item 10 covers Basement B1 (地下室 水施-06, 08) transformer rooms A/C/D/E, outside the Tower 4 above-ground sprinkler drawing."
+    },
+    "new_sprinkler_heads_grid": {
+      "value": {
+        "block": "$TwtSys$00000125",
+        "head_layer": "$TD_AUDIT_GENERATED_(61C00)",
+        "count": 15,
+        "bay_dx_mm": 8000.0
+      },
+      "source_files": [
+        "environment/drawings/T4-sprinkler_original-approved_2020-04.dxf.gz"
+      ],
+      "location": "modelspace adjacent ground-floor shop bay X in [-95500, -88500], Y in [56500, 70500]",
+      "derivation": "15 existing sprinkler INSERTs on 3x5 grid shifted +8000 mm along X into the converted bay."
+    },
+    "pipe_network_topology": {
+      "value": {
+        "pipe_layer": "$TD_AUDIT_GENERATED_(61BFE)",
+        "header_tie_in_xy": [-92842.8, 64376.1],
+        "submain_x": -84842.8
+      },
+      "source_files": [
+        "environment/drawings/T4-sprinkler_original-approved_2020-04.dxf.gz"
+      ],
+      "location": "modelspace adjacent shop bay LWPOLYLINEs on $TD_AUDIT_GENERATED_(61BFE)",
+      "derivation": "Horizontal header at Y=64376.1 extended from X=-92842.8 to new vertical sub-main at X=-84842.8 feeding 5 branch rows."
+    },
+    "hydraulic_pipe_labels": {
+      "value": {
+        "text_layer": "$TD_AUDIT_GENERATED_(30CE7)",
+        "min_DN25": 10,
+        "min_DN32": 6,
+        "min_DN50": 2
+      },
+      "source_files": [
+        "environment/drawings/T4-sprinkler_original-approved_2020-04.dxf.gz"
+      ],
+      "location": "modelspace adjacent shop bay TEXTs on $TD_AUDIT_GENERATED_(30CE7)",
+      "derivation": "GB 50084 hydraulic sizing matching the adjacent commercial shop bay."
+    }
+  }
+}

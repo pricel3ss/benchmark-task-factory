@@ -1,0 +1,44 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "triage_escalated_updateUser": {
+      "source_files": [
+        "environment/evidence/logs/production-staff-accounts-2026-10-20.csv",
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl",
+        "environment/evidence/code/graph/model/auth/user_claims.go"
+      ],
+      "location": "production-staff-accounts-2026-10-20.csv row 2; db-analytics-events.jsonl row 35; api-gateway-requests-2026-10-02-part1.jsonl; user_claims.go IsStaff()",
+      "derivation": "Account a41d8c20-9f3b-4e72-8b14-5c9e2a7d0f61 has uppercase INTERNAL + unrecognized SUPER_ADMIN, corroborated by USER_UPDATED at 11:45:27Z joined to request_id FuKUPKTZpTHuLObkJagDFyFsvTDgadel."
+    },
+    "triage_escalated_createUser": {
+      "source_files": [
+        "environment/evidence/logs/production-staff-accounts-2026-10-20.csv",
+        "environment/evidence/logs/db-analytics-events.jsonl",
+        "environment/evidence/logs/api-gateway-requests-2026-10-02-part1.jsonl"
+      ],
+      "location": "production-staff-accounts-2026-10-20.csv row 1; db-analytics-events.jsonl row 38; api-gateway-requests-2026-10-02-part1.jsonl",
+      "derivation": "Account 7b4c91a2-5d1e-4f08-9a3b-6c2e8f1d4a70 has uppercase INTERNAL, corroborated by USER_CREATED at 11:50:33Z joined to request_id yzmJGsNmsAkyiRBazFevsRFTKUQREqWZ."
+    },
+    "triage_lookalike_2025_03_13": {
+      "source_files": [
+        "environment/evidence/logs/production-staff-accounts-2026-10-20.csv",
+        "environment/evidence/logs/db-analytics-events.jsonl"
+      ],
+      "location": "production-staff-accounts-2026-10-20.csv row 3; absence in db-analytics-events.jsonl",
+      "derivation": "Account c28e4b19-4f10-4a83-9d52-8e7a1c3b6f04 was created 2025-03-13 with standard lowercase internal and has zero role-change events in db-analytics-events.jsonl, so it requires staff confirmation."
+    },
+    "triage_lookalike_2024_11_15": {
+      "source_files": [
+        "environment/evidence/logs/production-staff-accounts-2026-10-20.csv",
+        "environment/evidence/logs/db-analytics-events.jsonl"
+      ],
+      "location": "production-staff-accounts-2026-10-20.csv row 4; absence in db-analytics-events.jsonl",
+      "derivation": "Account d91f0a63-7c2e-4b91-a605-3f8d2e4c1a98 was created 2024-11-15 with standard lowercase internal/owner and has zero role-change events in db-analytics-events.jsonl, so it requires staff confirmation."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": [
+    "External emails for the two older lookalike accounts are synthetic neutral placeholders so labels do not spoil their classification."
+  ]
+}

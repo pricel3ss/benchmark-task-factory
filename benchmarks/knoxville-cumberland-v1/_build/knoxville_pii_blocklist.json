@@ -1,0 +1,508 @@
+{
+  "schema": "knoxville_pii_blocklist_v1",
+  "world_id": "knoxville-cumberland-house",
+  "max_environment_mb": 250,
+  "blocked_path_rules": [
+    {
+      "id": "hr_rosters_census_payroll",
+      "pattern": "(?i)(?:^|/)Due Diligence/Human Resources/",
+      "reason": "HR employee rosters with salaries, census, payroll register, benefits, and org chart."
+    },
+    {
+      "id": "buyer_dd_employee_census",
+      "pattern": "(?i)(?:^|/)08\\.\\s*Employee Info/",
+      "reason": "2025 buyer inspection DD employee census spreadsheet."
+    },
+    {
+      "id": "partnership_1065_tax_returns",
+      "pattern": "(?i)(?:^|/)Due Diligence/Taxes/.*\\b1065\\b",
+      "reason": "Seller partnership Form 1065 federal tax returns (2015-2017)."
+    },
+    {
+      "id": "personal_tax_folder",
+      "pattern": "(?i)(?:^|/)Due Diligence/Taxes/Personal Tax/",
+      "reason": "Due Diligence/Taxes/Personal Tax/* files (explicitly blocked per firewall spec; property-level Occupancy Tax & Real Estate Tax are kept)."
+    },
+    {
+      "id": "cmbs_assumption_personal_borrower_kyc",
+      "pattern": "(?i)(?:^|/)Lender/CMBS Assumption/.*(?:Borrower Information|Proposed Borrower info|005 Financial|006 Financial|Schedule of Real Estate|Buyer Contact)",
+      "reason": "CMBS assumption personal borrower info forms (Friedman/Desai/Patel), 005/006 personal financial statement forms, REO schedules, and buyer contact sheets."
+    },
+    {
+      "id": "sbt_cip_beneficial_ownership_kyc",
+      "pattern": "(?i)(?:^|/)Lender/SBT Loan/CIP",
+      "reason": "SBT Loan CIP, CDD, BAQ, and Beneficial Ownership KYC questionnaires."
+    },
+    {
+      "id": "all_w9_forms",
+      "pattern": "(?i)(?:^|/|\\s|_|-)(?:IRS\\s+Form\\s+)?W-?9(?:\\b|_|\\.|\\s)",
+      "reason": "All W-9 taxpayer identification forms across Lender, Due Diligence, Entity, Asset Sale, and PIP vendor folders."
+    },
+    {
+      "id": "entity_ein_letter",
+      "pattern": "(?i)PHVIF II Knoxville,\\s*LLC\\s*-\\s*EIN\\b",
+      "reason": "IRS EIN assignment document for PHVIF II Knoxville, LLC."
+    },
+    {
+      "id": "individual_drivers_license_scan",
+      "pattern": "(?i)(?:^|/)J Gauntt DL\\.pdf$",
+      "reason": "Scanned individual driver's license in Licenses and Permits/3. Follow-Up to First Turn/."
+    },
+    {
+      "id": "license_officer_gm_ssn_applications",
+      "pattern": "(?i)(?:^|/)Licenses and Permits/.*(?:ABC RLPS|RLPS ABC|RLPS LBD|Business Tax License Application|Application for Certificate of Registration|Beer Permit Application|Application for Beer Permit|TTB Form 5630|Revenue POA)",
+      "reason": "Liquor, beer, TTB, POA, and city/county business tax license application forms/questionnaires containing officer/owner/GM SSNs, DOBs, and home addresses (issued licenses, permits, receipts, engagement letters, and certificates of registration are kept)."
+    },
+    {
+      "id": "generic_pii_filename_guard",
+      "pattern": "(?i)(?:^|/)[^/]*(?:\\bpfs\\b|personal\\s+financial\\s+statement|\\bssn\\b|social\\s+security|\\bpassport\\b|driver'?s?\\s+licen[sc]e|employee\\s+roster|employee\\s+census|payroll\\s+register|\\b1040\\b|\\bw-2\\b)[^/]*$",
+      "reason": "Generic catch-all guard against staging any PFS, SSN, passport, driver's license, employee roster/census/payroll, Form 1040, or W-2 file."
+    },
+    {
+      "id": "hotel_guest_folio_pii_pdfs",
+      "pattern": "(?i)(?:^|/)(?:AR\\s*&\\s*Advance\\s*Deposits\\.pdf|FP\\s*-\\s*Knoxville,\\s*TN\\s*-\\s*Advance\\s*Deposits\\s*\\(2018\\s*06\\s*04\\)\\.pdf|Room\\s+Revenue\\s+Report\\.pdf|Tapestry\\s+Collection\\s+by\\s+Hilton\\s*-\\s*Cumberland\\s+House\\s*\\+\\s*02-17-2021\\s*\\+\\s*2006\\s*\\+\\s*21166\\s*\\+\\s*3000\\.pdf)$",
+      "reason": "OPERA guest-ledger, room-revenue, AR guest-folio, and advance-deposit reports containing individual hotel guest names."
+    },
+    {
+      "id": "personal_travel_meal_card_receipt_bundles",
+      "pattern": "(?i)(?:^|/)(?:Invoice_1644149_attachments|OS&E\\s+Invoices\\s*\\(OSE\\s+Tab\\))(?:/|\\.zip$)",
+      "reason": "Employee travel/Uber/hotel-folio receipts and partner credit-card receipt bundles."
+    },
+    {
+      "id": "draw_personal_card_home_address_and_concur_pdfs",
+      "pattern": "(?i)(?:^|/)(?:Peachtr?ee\\s+Hospit(?:ality|laity)\\s+Management\\s*\\+.*\\+\\s*3000\\.pdf|Guest\\s+Supply\\s*\\+\\s*09-14-2020\\s*\\+\\s*2006\\s*\\+\\s*208(?:18|19|20)\\s*\\+\\s*3000\\.pdf|West\\s+[Ee]lm\\s*\\+\\s*(?:06-12-2020\\s*\\+\\s*2006\\s*\\+\\s*20695|12-02-2020\\s*\\+\\s*2006\\s*\\+\\s*20945)\\s*\\+\\s*3000\\.pdf|Amazon\\s*\\+\\s*(?:09-30-2020\\s*\\+\\s*2006\\s*\\+\\s*20846|11-03-2020\\s*\\+\\s*2006\\s*\\+\\s*20922)\\s*\\+\\s*3000\\.pdf|Office\\s+Depot\\s*\\+\\s*(?:07-22-2020\\s*\\+\\s*2006\\s*\\+\\s*20744|07-20-2020\\s*\\+\\s*2006\\s*\\+\\s*20919)\\s*\\+\\s*3000\\.pdf|Best\\s+Buy\\s*\\+\\s*10-26-2020\\s*\\+\\s*2006\\s*\\+\\s*20920\\s*\\+\\s*3000\\.pdf|AquaVerve\\s*\\+\\s*10-29-2020\\s*\\+\\s*2006\\s*\\+\\s*20921\\s*\\+\\s*3000\\.pdf)$",
+      "reason": "Partner AMEX payment receipts (****5012/1094/7000), employee personal Visa-1647 / home-address / personal-email receipts, and Peachtree Hospitality Management Concur meal/mileage employee expense reports inside PIP Draw folders."
+    },
+    {
+      "id": "sale_analysis_v1_biloxi_lp_names",
+      "pattern": "(?i)(?:^|/)Cumberland\\s+House\\s+Knoxville\\s*-\\s*Sale\\s+Analysis\\s*\\(2022\\s*09\\s*01\\)\\.xlsx$",
+      "reason": "Wrong-property Biloxi/Round Rock v1 template containing individual LP investor and IRA names (v2.xlsx is clean)."
+    },
+    {
+      "id": "starr_workers_comp_gl_loss_runs",
+      "pattern": "(?i)(?:^|/)Starr\\s+Loss\\s+Run\\s+as\\s+of\\s+9-16-25.*\\.xlsx$",
+      "reason": "Insurance loss runs containing named employee Workers' Comp injury claims and GL claimant names."
+    },
+    {
+      "id": "gm_individual_info_form_and_cadin_sig_packet",
+      "pattern": "(?i)(?:^|/)(?:General\\s+Manager\\s+Individual\\s+Info\\s+Form\\.pdf|Tapestry\\s+Cumberland\\s+House\\s*-\\s*Signature\\s+Packet\\s*\\(Kevin\\s+M\\.\\s+Cadin\\)\\.pdf)$",
+      "reason": "GM personal background form and individual signature packet excluded by deal-room privacy policy."
+    }
+  ],
+  "blocked_media_extensions": [
+    ".jpg",
+    ".jpeg",
+    ".tif",
+    ".tiff",
+    ".psd",
+    ".mp4",
+    ".bmp"
+  ],
+  "blocked_junk_basenames": [
+    "Thumbs.db",
+    ".DS_Store",
+    "desktop.ini"
+  ],
+  "blocked_junk_extensions": [
+    ".lnk"
+  ],
+  "blocked_photo_zip_patterns": [
+    "(?i)^Due Diligence/Photos/.*\\.zip$",
+    "(?i)^PIP & Renovation/Photos/.*\\.zip$",
+    "(?i)^PIP & Renovation/Additional Owner Buyout/Exterior Signage/2021-02-01 install progress photos\\.zip$",
+    "(?i)^PIP & Renovation/Additional Owner Buyout/Roof/TapestryRepair_702_712\\.zip$",
+    "(?i)^PIP & Renovation/Architectural/Renderings/Final/Tapestry Knoxville - Updated \\(2020 02 18\\)\\.zip$"
+  ],
+  "blocked_content_rules": [
+    {
+      "id": "ssn_number_with_context",
+      "pattern": "(?is)(?:social\\s+security|\\bssn\\b).{0,120}\\b(?!000|666|9\\d\\d)\\d{3}-\\d{2}-\\d{4}\\b|\\b(?!000|666|9\\d\\d)\\d{3}-\\d{2}-\\d{4}\\b.{0,120}(?:social\\s+security|\\bssn\\b)",
+      "reason": "Formatted SSN value adjacent to SSN / Social Security label."
+    },
+    {
+      "id": "irs_form_w9_header",
+      "pattern": "(?i)Request\\s+for\\s+Taxpayer\\s+Identification\\s+Number\\s+and\\s+Certification",
+      "reason": "IRS Form W-9 content."
+    },
+    {
+      "id": "irs_form_1065_header",
+      "pattern": "(?i)U\\.S\\.\\s+Return\\s+of\\s+Partnership\\s+Income",
+      "reason": "IRS Form 1065 partnership tax return content."
+    }
+  ],
+  "exact_blocked_archive_count": 93,
+  "exact_blocked_archive_paths": [
+    {
+      "path": "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/08. Employee Info/Blind Census_Cumberland House.xls",
+      "rule_id": "buyer_dd_employee_census"
+    },
+    {
+      "path": "Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/W9 Ecolab USA Inc 2022.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - Benefit Summary.pdf",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - Employee Census File (2018 07 30).xls",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - Employee Roster with salary.xls",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - GSS_Assoc Sat.msg.pdf",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - Org Chart.docx",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Human Resources/FP - Knoxville, TN - Payroll Register With YTD (2018 05 31).PDF",
+      "rule_id": "hr_rosters_census_payroll"
+    },
+    {
+      "path": "Due Diligence/Sellers Debt/CMBS Docs (2014)/15. Executed W9.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Due Diligence/Taxes/FP - Knoxville, TN - 2016 1065 partnership return White Ave (2018 06 05).pdf",
+      "rule_id": "partnership_1065_tax_returns"
+    },
+    {
+      "path": "Due Diligence/Taxes/FP - Knoxville, TN - 2017 1065 partnership return White Ave (2018 06 05).pdf",
+      "rule_id": "partnership_1065_tax_returns"
+    },
+    {
+      "path": "Due Diligence/Taxes/FP - Knoxville, TN - White Ave 2015 1065 tax return (2018 06 05).pdf",
+      "rule_id": "partnership_1065_tax_returns"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - City PP Tax (2014).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - City PP Tax (2014, 2016, 2016).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - City PP Tax (2016).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - City Tangible PP Tax (2017).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - County PP Tax (2014).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - County PP Tax (2014, 2016, 2016).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - County PP Tax (2015).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - County PP Tax (2016).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Due Diligence/Taxes/Personal Tax/FP - Knoxville, TN - County Tangible PP Tax (2017).pdf",
+      "rule_id": "personal_tax_folder"
+    },
+    {
+      "path": "Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC - EIN (2018 06 18).PDF",
+      "rule_id": "entity_ein_letter"
+    },
+    {
+      "path": "Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC - W9 (2018 06 22).pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/Complete - Not Executed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Greg Friedman.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/Complete - Not Executed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Jatin Desai.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/Complete - Not Executed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Mitul Patel.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18) vFixed.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville, TN - Buyer Contact Information Sheet (2018 06 19).xls",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18).pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Greg Friedman_EXECUTED.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Jatin Desai_EXECUTED.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs Completed/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015 (2018 06 18)_Mitul Patel_EXECUTED.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - 005 Financial Statement FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - 006 Financial Stament Schedules FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - Buyer Contact Information Sheet.xls",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - Proposed Borrower Information Form - Revised Dec 2015.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - Schedule of Real Estate Owned FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Assumption Docs/FP - Knoxville, TN - W-9.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Lender/CMBS Assumption/FP - Knoxville, TN - Assump Appl Req Ltr - WHITE AVENUE HOTEL PARTNERS LLC (with Proposed Borrower info) (2018 05 31).docx",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/005 Financial Statement FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/006 Financial Stament Schedules FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/Buyer Contact Information Sheet.xls",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/Proposed Borrower Information Form - Revised Dec 2015.pdf",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/Schedule of Real Estate Owned FORM.PDF",
+      "rule_id": "cmbs_assumption_personal_borrower_kyc"
+    },
+    {
+      "path": "Lender/CMBS Assumption/Initial Package from Wells Fargo (2018 06 06)/W-9.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Lender/CMBS Defeasance/IRS Form W-9_2.PDF",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "Lender/SBT Loan/CIP's & Beneficial Interest Forms/Beneficial Ownership Certification- BLANK.pdf",
+      "rule_id": "sbt_cip_beneficial_ownership_kyc"
+    },
+    {
+      "path": "Lender/SBT Loan/CIP's & Beneficial Interest Forms/PHVIF II Knoxville, LLC - BAQ & BOC - 7.20.18.pdf",
+      "rule_id": "sbt_cip_beneficial_ownership_kyc"
+    },
+    {
+      "path": "Lender/SBT Loan/CIP's & Beneficial Interest Forms/PHVIF II Knoxville, LLC - Business Loan Questionaire Addendum #2 (2018 08 07).pdf",
+      "rule_id": "sbt_cip_beneficial_ownership_kyc"
+    },
+    {
+      "path": "Lender/SBT Loan/CIP's & Beneficial Interest Forms/PHVIF II Knoxville, LLC - Business Loan Questionaire Addendum (2018 08 07).pdf",
+      "rule_id": "sbt_cip_beneficial_ownership_kyc"
+    },
+    {
+      "path": "Lender/SBT Loan/CIP's & Beneficial Interest Forms/PHVIF II Knoxville, LLC - Business Loan Questionnaire - New Business CIP CDD (2018 08 07) Executed.pdf",
+      "rule_id": "sbt_cip_beneficial_ownership_kyc"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN -  PHM - RLPS LBD Application Info Form (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - ABC RLPS Questionnaire - Officers  Owner Individuals - GF (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - ABC RLPS Questionnaire - Officers  Owner Individuals - JD (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - ABC RLPS Questionnaire - Officers  Owner Individuals - KP (2018 07 18).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - ABC RLPS Questionnaire - Officers  Owner Individuals - MP (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - ABC RLPS Questionnaire - Officers & Owner Individuals 4834-7682-9277 v1.pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - Knoxville TN Application for Beer Permit (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - RLPS ABC Questionnaire - Business Owner Organization - PHVIF II Knoxville, LLC (2018 07 02).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/FP - Knoxville, TN - RLPS LBD Application Info Form 4815-0437-6158 v1.pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/Knoxville TN Application for Beer Permit 4812-5034-8385 v1.pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/1. Completed Files for Application/RLPS ABC Questionnaire - Business Owner Organization 4834-8978-8510 v1.pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/ABC RLPS General Manager Individual Info Form (1).docx",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - Application for Certificate of Registration - PHVIF II Knoxville, LLC (2",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - Application for Certificate of Registration - Peachtree Hospitality Mgmt, LLC (1) (2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - Beer Permit Application (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - City Business Tax License Application - PHVIF II Knoxville, LLC (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - City Business Tax License Application - Peachtree Hospitality Mgmt, LLC (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - County Business Tax License Application - PHVIF II Knoxville, LLC (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - County Business Tax License Application - Peachtree Hospitality Mgmt, LLC (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - Revenue POA Power of Attorney - Page 1 (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - Revenue POA Power of Attorney - Page 1 - PHVIF II Knoxville, LLC (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - TTB Form 5630.5d (1)(2018 07 23)",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application Docs Executed/FP - Knoxville, TN - TTB Form 5630.5d (1)(2018 07 23).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application for Certificate of Registration - PHVIF II Knoxville, LLC (property owner) (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Application for Certificate of Registration - Peachtree Hospitality Mgmt, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Beer Permit Application (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/City Business Tax License Application - PHVIF II Knoxville, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/City Business Tax License Application - Peachtree Hospitality Mgmt, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/County Business Tax License Application - PHVIF II Knoxville, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/County Business Tax License Application - Peachtree Hospitality Mgmt, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Revenue POA Power of Attorney - Page 1 (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/Revenue POA Power of Attorney - Page 1 - PHVIF II Knoxville, LLC (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/2. Draft Application from Counsel/TTB Form 5630.5d (1).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/3. Follow-Up to First Turn/FP - Knoxville, TN - ABC RLPS General Manager Individual Info Form (2).docx",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/3. Follow-Up to First Turn/FP - Knoxville, TN - ABC RLPS General Manager Individual Info Form (2018 07 26).docx",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/3. Follow-Up to First Turn/FP - Knoxville, TN - Application for Certificate of Registration - PHVIF II Knoxville, LLC (property owner) (2).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "Licenses and Permits/3. Follow-Up to First Turn/J Gauntt DL.pdf",
+      "rule_id": "individual_drivers_license_scan"
+    },
+    {
+      "path": "Licenses and Permits/FP - Knoxville, TN - RLPS ABC Questionnaire - Business Owner Organization (2018 07 16).pdf",
+      "rule_id": "license_officer_gm_ssn_applications"
+    },
+    {
+      "path": "PIP & Renovation/Additional Owner Buyout/Photography/W-9_2020.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "PIP & Renovation/HVAC/Contract/ABB/Subcontractors/2021 W-9.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "PIP & Renovation/HVAC/Invoices/Chancey & Reynolds W9.pdf",
+      "rule_id": "all_w9_forms"
+    },
+    {
+      "path": "PIP & Renovation/HVAC/Invoices/DGS Energy LLC W-9 7-16-2019.pdf",
+      "rule_id": "all_w9_forms"
+    }
+  ]
+}

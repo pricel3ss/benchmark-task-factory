@@ -1,0 +1,523 @@
+{
+  "schema": "knoxville_task_pitches_v1",
+  "shard_id": "shard2_legal",
+  "author": "excavator-legal",
+  "world_id": "knoxville-cumberland-house",
+  "era": "Era 2 (2018-08..2019-12 Franchise Exit & Hilton Tapestry #54762 Rebrand), Cross-Era Legal/Title/Easements/Permits/QA (2003-2025), and Era 4 (2020-04..2023-09 COVID Loan Mods #1-#5, Relief Stack & Covenant Surveillance)",
+  "archive_coverage": {
+    "primary_folders": [
+      "Franchise/",
+      "Legal/",
+      "Title/",
+      "Licenses and Permits/",
+      "QA/",
+      "Short Term Rental Application/",
+      "Supply Notification Letter/",
+      "PPP Promissory Note/",
+      "Lender/Corona/",
+      "Lender/Loan Mod/",
+      "Lender/Retainage Escrow/",
+      "Management Agreement/",
+      "Cumberland House Tussie Mussie Repeat Violation.pdf"
+    ],
+    "cross_folder_tie_ins": [
+      "Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm",
+      "Model/Four Points - Knoxville, TN Budget (2019 07 31) Mitul updated.xlsm",
+      "Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm",
+      "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx",
+      "Lender/Loan Documents/",
+      "Lender/SSB Environmental Questionnaire 1.23 FILLABLE FORM - Knoxville - Executed (2023 06 19).pdf",
+      "Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - ALTA Survey (2018 08 09)FINAL.pdf",
+      "PIP & Renovation/PIP/UP CUMBERLAND HOUSE KNOXVILLE, TN_FinalApproved_54762.pdf",
+      "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx",
+      "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2022.xlsx",
+      "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2023.xlsx"
+    ],
+    "total_shard2_zip_entries_cataloged": 469,
+    "safe_commercial_files_extracted_and_parsed": 279,
+    "formats_inspected": [
+      ".pdf (vector + scanned deeds, policies, surveys, redlines, health notices, franchise & loan agreements)",
+      ".doc / .docx (management agreements, franchise memos, retainage escrow, loan mod drafts)",
+      ".xlsm (macro-enabled hotel underwriting & renovation models)",
+      ".xlsx (monthly operating P&Ls, COVID reforecasts, budget comparisons, franchise scorecard)",
+      ".msg (MAPI/OLE Debt Capital Markets loan extension summary)",
+      ".png (restricted area map with downtown hotel pins)"
+    ]
+  },
+  "firewall_audit": {
+    "pii_blocked_paths_in_shard2": [
+      "Licenses and Permits/3. Follow-Up to First Turn/J Gauntt DL.pdf",
+      "Licenses and Permits/3. Follow-Up to First Turn/General Manager Individual Info Form.pdf",
+      "Licenses and Permits/**/ABC RLPS Questionnaire - Officers*.pdf",
+      "Licenses and Permits/**/RLPS ABC Questionnaire*.pdf",
+      "Licenses and Permits/**/RLPS LBD Application*.pdf",
+      "Licenses and Permits/**/Business Tax License Application*.pdf",
+      "Licenses and Permits/**/Beer Permit Application*.pdf",
+      "Licenses and Permits/**/TTB Form 5630*.pdf",
+      "Licenses and Permits/**/Revenue POA*.pdf",
+      "Lender/SBT Loan/CIP's & Beneficial Interest Forms/*",
+      "Entity/PHVIF II Knoxville, LLC - EIN.pdf",
+      "All W-9, 1065, Personal Tax, Human Resources, and CMBS Assumption 005/006/Borrower Info/REO files"
+    ],
+    "post_t0_metadata_and_timestamp_hazards": [
+      {
+        "path": "Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm",
+        "date": "2025-07-24T21:06:41Z",
+        "hazard": "Internal docProps/core.xml has dcterms:modified=2025-07-24T21:06:41Z and cp:lastModifiedBy='Alexander Leblanc' (re-saved during 2025 asset sale DD). For T0 <= 2019-12-03 tasks, stage clean Closingv2.xlsm (mod 2018-09-27) + Budget (2019 07 31) Mitul updated.xlsm (mod 2019-07-31) + Budget Comparison (2019 12 03)v2.xlsx (mod 2019-12-03) instead."
+      },
+      {
+        "path": "Franchise/Termination Agreement and Release.pdf",
+        "date": "2025-05-24",
+        "hazard": "Top-level duplicate of Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf carrying a 2025-05-24 archive mtime. Stage only the canonical 2019-10-31 Termination/ folder files for pre-2025 tasks."
+      },
+      {
+        "path": "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2023.xlsx",
+        "date": "2024-01+",
+        "hazard": "Contains Sep-Dec 2023 operating actuals; for T0=2023-09-15 covenant audit (knox-legal-01), strip cols J..N (Sep-Dec 2023 + FY Total) into a clean YTD Aug 2023 workbook during environment build so zero post-Aug-2023 actuals leak."
+      }
+    ]
+  },
+  "answer_key_disjointness_guarantee": "All 7 Shard 2 task pitches target mutually disjoint scored answer keys, distinct eras/personas, and zero key overlap with Shard 1 (2018 acquisition/PCA/CMBS defeasance), Shard 3 (AIA G702-G703 Pay Apps #1-#14, Retainage Escrow Draw #15 gate, 22-draw PIP ledger repair, CAD/FF&E buyout), and Shard 4 (2024 DST models, 2025 buyer DD re-trades, Nov 2025 sale closing & GP/LP waterfall).",
+  "pitches": [
+    {
+      "task_id": "knox-legal-01-dscr-covenant-surveillance-cure-2023",
+      "recommended_priority_rank": 1,
+      "title": "Syndicated Loan Section 9.23 DSCR & Section 9.24 Reserve Surveillance Audit Across Mod #4 Waiver & Mod #5 Rate Reset",
+      "era": "Era 4 (2022-08 Breach/Mod #4 Waiver -> 2023-07 Mod #5 6.50% Extension -> 2023-08-31 Live DSCR Test)",
+      "persona": "Portfolio Surveillance Officer at Administrative Agent Cadence Bank (for itself and Co-Lender SouthState Bank, N.A.)",
+      "t0_cutoff_date": "2023-09-15",
+      "topology": "Tier 4 Cross-Document Reconciliation + Multi-Amendment Contract State Machine",
+      "deliverable_type": "Multi-period Excel covenant compliance workbook + structured JSON credit surveillance & §9.23 cure-sizing audit",
+      "output_artifacts": [
+        "deliverables/dscr_surveillance_schedule.xlsx",
+        "deliverables/covenant_compliance_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires reconciling 32 months of hotel operating P&Ls (.xlsx) against a 2018 Syndicated Loan Agreement, five sequential Loan Amendments (.pdf/.doc), a 2018 Hotel Management Agreement, an intercompany PPP Promissory Note, and an Outlook .msg extension summary.",
+        "q2_distributed_domain_judgment": "The officer must detect that the sponsor-supplied P&Ls were restated to a 3.0% management fee (vs contractual 4.0% under Mgmt Agmt §10.1), bury a -$191,352 Second-Draw PPP forgiveness credit inside Nov 2021 Non-Operating Expenses (falling inside T-12 Aug 31, 2022!), deduct a 4.0% FF&E reserve on Total Revenue instead of §9.24's 4.0% Gross Room Revenue reserve, shift row indices between 2022 and 2023, and apply 272 remaining amortization months (per Conversion Date March 10, 2021 + 5th Amendment) rather than a fresh 300-month schedule.",
+        "q3_economic_or_safety_stakes": "Miscomputing Annualized NOI and Annualized Debt Service misstates the Aug 31, 2022 covenant breach ($5,355,788.59 commitment-basis / $5,045,577.34 UPB-basis penalty-free cure paydown waived by Mod #4) and could falsely trigger or miss a default on the $20,012,787.03 syndicated loan at the Aug 31, 2023 test."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Lender/Loan Documents/ (2018-08-10 Executed Loan Agreement, SBT & ACB Notes, Closing Statement)",
+          "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) Executed.pdf",
+          "Lender/Loan Mod/Amendment 1/ (Executed April 2020 Second Amendment ['Loan Mod #1'] Loan Agmt, Notes, Closing Statement + Archive drafts)",
+          "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+          "Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+          "Lender/Loan Mod/Loan Extension/ (Executed 5th Amendment 07.27.2023, Modification Closing Statement, Cadence Bank - Loan Extension Summary.msg)",
+          "Management Agreement/ (Executed 2018-08-10 Management Agreement + 2018-08-01 Redline)",
+          "PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf",
+          "Lender/Corona/CH Knoxville 6-24-2020ii.xlsx (includes FY2019 actuals proving 4.0% management fee)",
+          "Financials/Cumberland House Knoxville 2021.xlsx, 2022.xlsx, and 2023_YTD_Aug.xlsx (cols J..N stripped at build time to enforce T0=2023-09-15)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "Sep-Dec 2023 columns of Cumberland House Knoxville 2023.xlsx",
+          "All 2024-2025 Asset Sale / DST / McMurry Easement files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 42,
+        "distinct_authoritative_sources_count": 14,
+        "formats_covered": [".xlsx", ".pdf", ".doc/.docx", ".msg"]
+      },
+      "traps_used_count": 5,
+      "cognitive_failure_mechanics": [
+        "1. Buried non-operating debt-forgiveness distortion: 2021.xlsx Row 45 ('Non Operating Income' inside NON-OPERATING EXPENSES) contains two -$191,352.00 credits in Aug 2021 (I45) and Nov 2021 (L45) matching the $191,352.00 intercompany PPP Note to Peachtree Hospitality Management, LLC; Nov 2021 falls inside T-12 Aug 31, 2022 (Sep 2021-Aug 2022) and must be stripped under Loan Agmt §1.1.",
+        "2. Double basis mismatch (Management Fee & Reserve): 2021-2023 P&Ls carry a bottom footnote restating Management Fees to 3.0% and deducting 4.0% FF&E Reserve on Total Hotel Revenue, whereas Loan Agmt §1.1 + Mgmt Agmt §10.1 require 4.0% of Gross Revenues (-$51,173.24 in T-12 Aug 2022; -$74,476.44 in T-12 Aug 2023) and Loan Agmt §9.24 requires 4.0% of Gross Hotel Room Revenues (+$32,707.20 in T-12 Aug 2022; +$53,573.32 in T-12 Aug 2023).",
+        "3. Silent row-index & key-count drift: Deleting empty 'Non Operating Income' in 2023 shifts NOI from Row 52 (2021/2022) to Row 51 (2023); meanwhile P&Ls run on 130 rooms (47,450 room-nights) while the July 27, 2023 Closing Statement still recites '129-room Tapestry by Hilton'.",
+        "4. Sequential amendment & remaining-amortization math: Second Amendment ('Loan Mod #1') shifted Conversion Date to March 10, 2021 (28 P&I payments Apr 2021-Jul 2023 -> 272 months remaining on Aug 10, 2023 per .msg summary, giving $1,689,551.91 annual DS at 6.50% on $20,012,787.03 vs naive 300-month $1,621,533.25); Fourth Amendment waived Aug 31, 2022 test.",
+        "5. Exact §9.23 cure paydown sizing: Linear P&I scaling determines exact penalty-free principal paydown required within 30 days on Aug 31, 2022 had Mod #4 not waived the breach."
+      ],
+      "verified_ground_truth_anchors": {
+        "t12_aug2022_room_rev_and_total_rev": [4299695.00, 5117381.00],
+        "t12_aug2022_ppp_credit_stripped": 191352.00,
+        "t12_aug2022_noi_reported_vs_loan_agmt_exact": [1610786.00, 1400968.96],
+        "t12_aug2022_annual_ds_commitment_vs_backsolved_upb": [1496488.05, 1474726.48],
+        "t12_aug2022_dscr_exact_commitment_vs_upb": [0.9362, 0.9500],
+        "t12_aug2022_cure_paydown_avoided_by_mod4_commitment_vs_upb": [5355788.59, 5045577.34],
+        "t12_aug2023_room_rev_and_total_rev": [6108242.00, 7447561.00],
+        "t12_aug2023_noi_reported_vs_loan_agmt_exact": [2361912.00, 2341007.88],
+        "t12_aug2023_annual_ds_272m_vs_300m": [1689551.91, 1621533.25],
+        "t12_aug2023_dscr_exact_272m_vs_300m": [1.3856, 1.4437]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses 2021, 2022, and 2023_YTD_Aug .xlsx workbooks by semantic label matching (never hardcoded row numbers), strips Row 45 PPP credits, recomputes 4.0% Mgmt Fee and 4.0% Room-Rev Property Reserve per Loan Agmt §§1.1/9.24, computes exact P&I debt service and §9.23 cure paydowns from the loan parameters, and writes both deliverables.",
+      "verifier_and_shortcut_defense": {
+        "one_reading_or_every_reading": "Prompt specifies using the ongoing Conversion-Date 25-year amortization schedule documented in the Loan Extension Summary (272 remaining months at 5th Amendment) and commitment-vs-drawn conventions, or grades coherent convention sets.",
+        "shortcut_probes_cap_le_0_10": "Taking reported P&L NOI ($1,610,786 / $2,361,912) or fresh 300m debt service without stripping Nov 2021 PPP forgiveness and adjusting 3%->4% Mgmt Fee / Room-Rev Reserve misses every NOI, DSCR, and cure key; empty/zeros/unchanged score 0.00."
+      }
+    },
+    {
+      "task_id": "knox-legal-02-rebrand-underwriting-revision-2019",
+      "recommended_priority_rank": 2,
+      "title": "Era 2 Marriott Exit Settlement, Hilton Tapestry #54762 Fee-Ramp & Underwriting Model (.xlsm) Revision",
+      "era": "Era 2 (2019-02 Hilton FA -> 2019-08 Supply Encroachment & LD Negotiation -> 2019-10-31 Marriott Termination -> 2019-12-03 Budget Reset)",
+      "persona": "VP of Investments & Asset Management at Peachtree Hotel Group",
+      "t0_cutoff_date": "2019-12-03",
+      "topology": "Tier 1 Real Revision (2018 Closing Model .xlsm + 2019 Executed Rebrand/Termination Docs -> Dec 2019 Revised Model & IC Package)",
+      "deliverable_type": "Surgically updated macro-enabled underwriting workbook (.xlsm) + structured JSON Investment Committee rebrand & funding-gap memo",
+      "output_artifacts": [
+        "deliverables/knoxville_rebrand_model_2019_12.xlsm",
+        "deliverables/rebrand_ic_summary.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires cross-reading 133-page 2006 Four Points License Agreement, Aug 16, 2018 Executed A&A, 51-page Executed Hilton Tapestry FA (#54762), Oct 31, 2019 Executed Marriott Termination Agreement & $950k Promissory Note, Restricted Area Map PNG, Supply Notification Letter, 7 LD memo drafts, and Budget Comparison v2, then mutating a 33-tab live .xlsm underwriting model without breaking downstream formulas.",
+        "q2_distributed_domain_judgment": "The VP must discard the unexecuted 'TVA (2019 10 24)' Fort Myers draft decoy and superseded v1 budget/LD memos, derive Marriott's $1,700,859 Consequential Termination claim (§16.4.1(c) 200% = 72 mos at unreduced 7.148% fees) vs $965,000 closing budget vs $450,000 cash + $950,000 contingent waiver note + $10,000 removal fee settlement, replace Four Points ongoing fees with Tapestry's 3%/4%/5% Royalty ramp + 4% Program Fee, and update the Renovation & AP tab to surface the $3,784,838.23 Uses-Sources funding gap.",
+        "q3_economic_or_safety_stakes": "Getting the cash LD ($450k vs $965k/$1.4M/$1.7M), contingent $950k note treatment, CapEx overrun ($13,431,361.63 vs $10,844,530.56), or Year 1-2 Hilton royalty ramp wrong misstates the required 2020 debt upsize/equity call by millions and corrupts fund-level IRR/waterfall projections."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Model/Four Points - Knoxville, TN Model (2018 09 24)Closingv2.xlsm (clean dcterms:modified=2018-09-27)",
+          "Model/Four Points - Knoxville, TN Budget (2019 07 31) Mitul updated.xlsm (clean dcterms:modified=2019-07-31)",
+          "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx & Budget Comparison (2019 12 03)v2.xlsx",
+          "Franchise/Marriott/FP - Knoxville, TN - Executed Franchise Agreement (2018 05 14).pdf",
+          "Franchise/Marriott/Assignment & Assumption/ (2018-08-10 Executed, 2018-08-14 Redline) + FP - Knoxville, TN - Four Points - Assignment and Assumption (2018 08 16)Executed.pdf",
+          "Franchise/Marriott/Marriott LD Memo/ (all 7 drafts 08-08..08-13-2019)",
+          "Franchise/Knoxville Four Point Restricted Area Map 08092019 with Hotels.png",
+          "Supply Notification Letter/Peachtree Hotel Group, LLC - SHS TN-Knoxville-Downtown 09-2019.pdf",
+          "Legal/FP - Knoxville, TN - TVA (2019 10 24).pdf & Promissory Note (2019 10 24).pdf (in-period unexecuted Fort Myers draft decoys!)",
+          "Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf & Prom. Note (Executed) - 2019_10_31.pdf",
+          "Franchise/Letter enclosed...pdf (Nov 1, 2019 cover letter)",
+          "Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+          "PIP & Renovation/PIP/UP CUMBERLAND HOUSE KNOXVILLE, TN_FinalApproved_54762.pdf"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "Model/Four Points - Knoxville, TN Model (2019 07 31) Mitul Updated.xlsm (withheld BOTH because it is a partial answer spoiler AND has 2025-07-24 dcterms:modified!)",
+          "Franchise/Termination Agreement and Release.pdf (2025-05-24 duplicate)",
+          "All 2020-2025 Loan Mod, PIP Draw, COVID, and Asset Sale files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 54,
+        "distinct_authoritative_sources_count": 13,
+        "formats_covered": [".xlsm", ".xlsx", ".pdf", ".docx", ".png"]
+      },
+      "traps_used_count": 6,
+      "cognitive_failure_mechanics": [
+        "1. Misnamed draft decoy: Legal/TVA (2019 10 24).pdf & Promissory Note (2019 10 24).pdf look like a TVA utility loan by filename, but are unexecuted Oct 24 Marriott termination drafts carrying wrong 'Ref: FP Fort Myers (DK-S79)' wire instructions.",
+        "2. Superseding memo & budget chains: 7 Marriott LD Memo drafts (fixing downtown new-supply count from 976 rooms incl. Delta to 718 new Marriott rooms) and Budget Comparison v1 vs v2.",
+        "3. Four Points contractual LD & expiration traps: Exhibit F sets actual Expiration Date at Nov 15, 2026 (not Oct 16, 2026 in cell R28); §16.4.1(a)+(c) disallows the 1% §3.1.2 License Fee credit and applies a 200% Consequential Termination multiplier (72 mos * 7.148% GRR = $1,700,859).",
+        "4. Cash vs contingent note split in CapEx Uses: Executed Oct 31, 2019 TA splits $1,400,000 Termination Fee into $450,000 cash (wired Nov 1, 2019, cutting budgeted cash LDs by -$515,000 from $965,000) + $950,000 0% earn-out waiver Note (+ $10,000 System Removal Fee).",
+        "5. Brand transition & fee-ramp mechanics: Updating Four Points (5% net License + 1% Mktg + 0.148% GSO) to Hilton Tapestry #54762 (3% Yr1 / 4% Yr2 / 5% Yr3-20 Royalty + 4% Program Fee) and 1-mile Tapestry-only Restricted Area expiring Feb 5, 2023.",
+        "6. Surgical .xlsm mutation: Updating Closingv2.xlsm Renovation & AP / Assumptions tabs ($13,431,361.63 Tapestry renovation cost; $31,556,885.23 Total Project Cost; $3,784,838.23 Uses-Sources funding gap) while keeping LibreOffice formula evaluation intact."
+      ],
+      "verified_ground_truth_anchors": {
+        "marriott_consequential_ld_claim_72m": 1700859.00,
+        "closing_budgeted_ld_vs_executed_cash_ld": [965000.00, 450000.00, -515000.00],
+        "marriott_contingent_note_and_system_removal_fee": [950000.00, 10000.00],
+        "downtown_new_marriott_supply_rooms_corrected": 718,
+        "four_points_actual_expiration_date_exhibit_f": "2026-11-15",
+        "marriott_system_departure_date": "2019-12-02",
+        "tapestry_royalty_ramp_yr1_yr2_yr3plus_and_program_fee": [0.03, 0.04, 0.05, 0.04],
+        "revised_construction_ffe_contingency": [7965000.00, 4485000.00, 454200.64],
+        "revised_total_project_cost_and_funding_gap": [31556885.23, 3784838.23]
+      },
+      "computing_oracle_plan": "solution/solve.sh loads Closingv2.xlsm, reads exact revised CapEx line items from Budget Comparison (2019 12 03)v2.xlsx and fee/settlement terms from the executed Tapestry FA and Oct 31, 2019 Marriott TA, surgically mutates input cells on Renovation & AP and Assumptions, recalculates via LibreOffice headless, and emits deliverables/rebrand_ic_summary.json.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly Era 2 rebrand underwriting, Marriott LD derivation ($1.70M -> $1.40M/$450k), Tapestry fee ramp, and Dec 2019 $3.78M funding gap (zero overlap with 2020-2023 loan mods, P&L DSCRs, or 2020-2022 AIA construction draws).",
+        "shortcut_probes_cap_le_0_10": "Submitting Closingv2.xlsm unchanged scores 0.00; using v1 budget or $1.4M/$965k cash LDs corrupts Total Project Cost, Funding Gap, Equity Requirement, and IRR."
+      }
+    },
+    {
+      "task_id": "knox-legal-03-syndicated-debt-state-machine-2023",
+      "recommended_priority_rank": 3,
+      "title": "6-State Syndicated Senior Loan Ledger, Co-Lender Note/Fee Allocation & Recorded Security Audit (2018–2023)",
+      "era": "Era 4 (2018-08-10 Origination -> 1st..5th Amendments through 2023-07-27 Extension)",
+      "persona": "Syndicated Loan Agency Counsel & Debt Operations Controller",
+      "t0_cutoff_date": "2023-08-15",
+      "topology": "Tier 4 Multi-Contract State Machine + Syndicate Accounting Reconciliation",
+      "deliverable_type": "Multi-tab syndicate loan & fee ledger (.xlsx) + structured JSON legal-collateral audit",
+      "output_artifacts": [
+        "deliverables/syndicate_loan_state_ledger.xlsx",
+        "deliverables/agency_legal_collateral_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires reconstructing 6 sequential legal states across 60+ loan documents, archive redlines, recorded county instruments, closing statements, an environmental questionnaire, and an Outlook .msg summary spanning two bank mergers (SBT -> Cadence; ACB -> SouthState).",
+        "q2_distributed_domain_judgment": "Counsel must untangle the off-by-one folder mislabeling ('Amendment 1/' = Second Amendment), catch the $7.55 executed Note rounding shift ($15,845,696 / $5,486,747 vs exact pro-rata $15,845,703.55 / $5,486,739.45), reject stale $19,440,000 principal recitals in the 3rd & 4th Amendments, flag the recorded Deed of Trust Modification citing 'Knox County, Georgia Records', track the 4th Amendment's release of non-NFIP personal property/FF&E collateral, and allocate closing/extension fees and frozen $20,012,787.03 UPB across Cadence and SouthState.",
+        "q3_economic_or_safety_stakes": "Misallocating syndicated principal or fees breaches Administrative Agent fiduciary duties under Article 14, relying on released FF&E collateral misstates secured recovery, and missing recorded instrument defects clouds title priority on a $20.01M loan."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Lender/Loan Documents/ (Executed 2018-08-10 Loan Agmt, SBT & ACB Notes, Deed of Trust, ALR, Guaranty, Closing Statement + Drafts)",
+          "Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF & (2018 08 08).doc",
+          "Lender/Corona/ (2020-04-04 1st Amendment Draft/Redline/Executed/Recorded + 2020-07-09 3rd Amendment Executed)",
+          "Lender/Loan Mod/Amendment 1/ (all 20 Executed, Recorded & Archive Redline files for April 14, 2020 Second Amendment ['Loan Mod #1'])",
+          "Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf",
+          "Lender/Loan Mod/Loan Extension/ (Executed 5th Amendment 07.27.2023, Recorded Deed of Trust Mod 2, Closing Statement, .msg summary)",
+          "Lender/SSB Environmental Questionnaire 1.23 FILLABLE FORM - Knoxville - Executed (2023 06 19).pdf"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "All 2024-2025 Asset Sale payoff statements, DST models, and McMurry Easement"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json (strictly excluding Lender/SBT Loan/CIP's & Beneficial Interest Forms/*).",
+        "estimated_staged_mb": 38,
+        "distinct_authoritative_sources_count": 18,
+        "formats_covered": [".pdf (executed + recorded + redlines)", ".doc/.docx", ".msg"]
+      },
+      "traps_used_count": 5,
+      "cognitive_failure_mechanics": [
+        "1. Off-by-one folder & filename misdirection: Folder 'Lender/Loan Mod/Amendment 1/' and filenames 'Loan Mod #1' actually contain the SECOND Amendment (dated April 14, 2020), because the April 4, 2020 Corona deferral in 'Lender/Corona/' was legally the First Amendment; Corona 2nd Deferral (July 9, 2020) is the Third Amendment.",
+        "2. Syndicate pro-rata vs executed Note $7.55 rounding drift: Initial Notes ($14,440,000 SBT / $5,000,000 ACB = 74.27983539% / 25.72016461%) applied to $21,332,443 yield $15,845,703.55 / $5,486,739.45, whereas the Executed Modified Notes rounded the factor to 4 decimals (0.742798 / 0.257202) to set face amounts at $15,845,696.00 and $5,486,747.00.",
+        "3. Dual successor-bank identity drift: SBT -> Cadence Bank, N.A. -> Cadence Bank (Mississippi); Atlantic Capital Bank -> SouthState Bank, N.A. (evidenced in 07.27.2023 Closing Statement Stipulation #2 and 06.19.2023 SSB Environmental Questionnaire).",
+        "4. Stale recital copy-paste & recorded county defects: Both the 3rd and 4th Amendments erroneously recite $19,440,000 principal after the upsize to $21,332,443; Recorded DOT Mod (Inst. 202004160068611) cites 'Knox County, Georgia Records' and '$1,892,443.00.00' while paying $2,176.31 TN recording tax.",
+        "5. Collateral carve-out & equity-overfunding net cash math: 2nd Amendment hikes required equity to $10,224,443 while reimbursing $1,000,000 ($968,874.95 net wire after $31,125.05 fees); 4th Amendment releases all non-NFIP personal property/FF&E collateral; 5th Amendment freezes UPB at $20,012,787.03 and collects $106,145.44 equity at closing."
+      ],
+      "verified_ground_truth_anchors": {
+        "origination_2018_disbursed_and_remaining": [9033476.60, 10406523.40],
+        "origination_2018_fee_split_sbt_acb": [93860.00, 32500.00],
+        "second_amendment_upsize_and_total_commitment": [1892443.00, 21332443.00],
+        "second_amendment_executed_notes_cadence_acb": [15845696.00, 5486747.00],
+        "second_amendment_equity_reimbursement_gross_fees_net": [1000000.00, 31125.05, 968874.95],
+        "second_amendment_loan_fee_split_cadence_acb": [9136.42, 3163.58],
+        "second_amendment_tn_mortgage_recording_tax_and_fee": [2176.31, 45.00],
+        "fifth_amendment_frozen_upb_and_rate": [20012787.03, 0.065],
+        "fifth_amendment_fee_split_cadence_southstate_and_total_closing_check": [74327.33, 25736.61, 106145.44]
+      },
+      "computing_oracle_plan": "solution/solve.sh extracts exact dollar amounts, dates, instrument numbers, and lender shares from the executed closing statements, notes, and amendments in environment/, computes all syndicate allocations and state transitions, and writes deliverables/syndicate_loan_state_ledger.xlsx and agency_legal_collateral_audit.json.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly lender commitment/note/fee allocations, closing-statement cash flows, collateral scope, and recorded instrument audit (zero overlap with hotel operating P&L NOI/DSCR ratios in knox-legal-01 or AIA construction draws in Shard 3).",
+        "shortcut_probes_cap_le_0_10": "Relying on folder names ('Amendment 1'), 3rd/4th Amendment recitals ($19.44M), or unrounded pro-rata shares misses Note face amounts, state sequence, and collateral status; naive/empty probes <= 0.05."
+      }
+    },
+    {
+      "task_id": "knox-legal-04-marriott-ld-note-milestone-audit-2025",
+      "recommended_priority_rank": 4,
+      "title": "Marriott $950,000 Liquidated Damages Promissory Note Section 4(b) Pipeline Qualification, Waiver & Default Payoff Audit",
+      "era": "Era 2 / Era 4 Bridge (2019-10-31 Termination Note -> 2021-12-02 Milestone 1 -> 2025-08-02 Outside Due Date Evaluation)",
+      "persona": "Franchise & Debt Special Counsel to Guarantor Peachtree Hotel Group II, LLC",
+      "t0_cutoff_date": "2025-08-15",
+      "topology": "Tier 2 Posed Counterfactual / Sponsor Pipeline Schedule Applied to Real Multi-Contract State Machine",
+      "deliverable_type": "Structured JSON deal-by-deal qualification & payoff schedule + formal legal opinion memo",
+      "output_artifacts": [
+        "deliverables/marriott_note_payoff_audit.json",
+        "deliverables/guarantor_liability_memo.md"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires applying a five-pronged contractual earn-out waiver state machine across an Executed Termination Agreement, an Executed Promissory Note, a surviving 2018 Franchise Guarantee, and unexecuted draft decoys to a multi-hotel development pipeline.",
+        "q2_distributed_domain_judgment": "Counsel must reject the unexecuted 'TVA (2019 10 24)' draft note carrying Fort Myers (DK-S79) wire instructions, test each posed sponsor deal against all 5 Section 4(b) gates (Oct 31, 2019–Dec 2, 2021 submission window; new-build only vs disqualified conversions/relicensings; 10 explicitly excluded Peachtree pipeline hotels; 150-day FA execution rule; MIN(submission + 44 months, Aug 2, 2025) Milestone 2 opening cap), apply the contract's explicit $633,333 / $316,666 / $0 step-down balances ($1 truncation asymmetry!), and compute 18% Actual/360 default interest from each tranche's acceleration date plus Guarantor exposure.",
+        "q3_economic_or_safety_stakes": "Misqualifying a conversion or excluded pipeline hotel, missing an earlier Milestone 1 / 44-month acceleration date, or wiring payoff funds to the Fort Myers draft account exposes Peachtree Hotel Group II, LLC to 18% Actual/360 default interest ($475.00/day on full balance) and litigation."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf",
+          "Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - Prom. Note (Executed) - 2019_10_31.pdf",
+          "Franchise/Letter enclosed...pdf (Nov 1, 2019 Laura Faibish transmittal letter)",
+          "Legal/FP - Knoxville, TN - TVA (2019 10 24).pdf & FP - Knoxville, TN - Promissory Note (2019 10 24).pdf (unexecuted Fort Myers draft decoys!)",
+          "Franchise/Marriott/FP - Knoxville, TN - Four Points - Assignment and Assumption (2018 08 16)Executed.pdf (contains surviving Exhibit I Guarantee by Peachtree Hotel Group II, LLC)",
+          "Franchise/Marriott/Marriott LD Memo/ (7 negotiation memos showing original 2-hotel ask vs final 3-hotel executed deal)",
+          "Sponsor Development Pipeline Schedule (posed 6-hotel submission/FA-signing/opening schedule embedded in prompt/companion attachment)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "Nov 2025 Asset Sale closing statements"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 14,
+        "distinct_authoritative_sources_count": 8,
+        "formats_covered": [".pdf", ".docx"]
+      },
+      "traps_used_count": 5,
+      "cognitive_failure_mechanics": [
+        "1. Wrong-property wire & draft decoy: Legal/Promissory Note (2019 10 24).pdf lists BNY Mellon Swift MELNUS3P and 'Ref: FP Fort Myers (DK-S79)', whereas Executed 2019_10_31 Promissory Note requires Swift IRVTUS3N and 'Ref: FP Knoxville Cumberland House, TN (Unit DK-SKW)'.",
+        "2. Multi-condition disqualification traps in §4(b): Posed 6-hotel pipeline includes (a) one of the 10 named excluded Peachtree hotels, (b) an existing-hotel conversion (barred by new-construction requirement), (c) a new-build submitted after Dec 2, 2021, (d) a new-build submitted Jan 15, 2021 that opened Oct 1, 2024 (> 44 months after submission -> missed Sept 15, 2024 Milestone 2 Date even though before Aug 2, 2025!), and (e) qualifying new-builds.",
+        "3. Explicit $1 truncation step-down quirk: §4(b) hardcodes post-waiver balances of $633,333 (1st opening, waiving $316,667) and $316,666 (2nd opening, waiving $316,667), NOT exact $950,000/3 = $316,666.67.",
+        "4. Tranche-specific acceleration vs Outside Due Date: Under Note §4(a)-(b), any 1/3 tranche for which a Qualifying Application was NOT submitted by Dec 2, 2021 or which failed its hotel-specific 44-month Milestone 2 Date became due on that earlier breach date (triggering 18% Actual/360 default interest early!), rather than waiting until Aug 2, 2025.",
+        "5. Corporate Guarantor vs Property Lien distinction: Note is unsecured by the Knoxville real estate but unconditionally guaranteed by Peachtree Hotel Group II, LLC (surviving termination under Exhibit I §1(a) & §6(a))."
+      ],
+      "verified_ground_truth_anchors": {
+        "note_face_amount_and_outside_due_date": [950000.00, "2025-08-02"],
+        "milestone_1_deadline_and_max_months_to_open": ["2021-12-02", 44],
+        "explicit_stepdown_balances_after_1_2_3_openings": [633333.00, 316666.00, 0.00],
+        "excluded_named_pipeline_hotels_count": 10,
+        "default_interest_rate_and_basis": [0.18, "Actual/360"],
+        "per_diem_default_interest_on_950k_633333_316666": [475.00, 316.6665, 158.3330],
+        "authoritative_wire_swift_and_ref": ["IRVTUS3N", "FP Knoxville Cumberland House, TN (Unit DK-SKW)"]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses the executed Termination Agreement, Promissory Note, and posed pipeline schedule, evaluates all 5 §4(b) eligibility/timing rules per hotel, computes exact tranche acceleration dates, principal waivers ($633,333/$316,666/$0), and 18% Actual/360 accrued default interest through T0=2025-08-15, and writes the JSON + legal memo.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly Marriott $950,000 Note §4(b) milestone qualification, acceleration dates, 18% Actual/360 default accrual, wire instructions, and Guarantor exposure (disjoint from Era 2 CapEx/underwriting in knox-legal-02).",
+        "shortcut_probes_cap_le_0_10": "Dividing $950,000 by 3 ($316,666.67), ignoring the 44-month Milestone 2 cap or 10 excluded hotels, or citing Fort Myers wire instructions misses every scored key."
+      }
+    },
+    {
+      "task_id": "knox-legal-05-title-survey-easement-compliance-dd",
+      "recommended_priority_rank": 5,
+      "title": "Pre-Disposition Title, ALTA Survey Nonconforming Parking, Recorded Easement, Litigation & Municipal Permit Scrub",
+      "era": "Cross-Era Legal / Title / Land Use / Regulatory (2003 Deeds & Variances -> 2018 ALTA Survey & Policy -> 2019 Subpoena -> 2023 Health Violation -> 2025 McMurry Easement)",
+      "persona": "Real Estate M&A & Land Use Diligence Counsel to Seller (PHVIF II Knoxville, LLC)",
+      "t0_cutoff_date": "2025-06-15",
+      "topology": "Tier 4 Cross-Modal Legal, Survey, Title & Regulatory Reconciliation",
+      "deliverable_type": "Structured JSON legal/land-use diligence matrix + curative action & disclosure schedule",
+      "output_artifacts": [
+        "deliverables/seller_legal_diligence_matrix.json",
+        "deliverables/curative_disclosure_memo.md"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires synthesizing architectural/engineering callouts on a large-format ALTA/NSPS Land Title Survey PDF, a $23.2M Owner's Title Policy & Title Commitment, Title Objection/Response letters, a 2025 recorded easement, federal litigation/subpoena files, liquor interim/DBA records, a county health department repeat-violation notice, and franchise/operating room-count records.",
+        "q2_distributed_domain_judgment": "Counsel must connect the ALTA Survey's Zoning Table (52-space nonconforming parking deficit + 7/15/2003 BZA 0' setback / 105' height variances) to Parcel 2's Appurtenant Parking Easement (Inst. 200401300073723), reconcile 0.6600 acres (Survey) vs 0.637 acres (2023 SSB Env Form), flag that the April 24, 2025 McMurry Easement expired June 1, 2025 yet claims to 'run with the land' while misspelling 'PHFIV', catch the unapproved 129 -> 130 guest room expansion under Hilton FA §6.6.3, surface the March 9, 2023 Tussie Mussie Repeat Priority Health Violation (T.C.A. § 68-14-709(a)), catch Peachtree GC's 'August 10, 2019' acquisition-date error in the Executed Jackson subpoena letter, and filter out the inapplicable residential STRU permit packet.",
+        "q3_economic_or_safety_stakes": "Missing the existential 52-space parking easement, unapproved 130th Hilton room, Tussie Mussie permit-revocation warning, or defective 2025 recorded McMurry easement triggers buyerPSA representation breaches, title objections, or franchise/health-permit shutdowns during a ~$30M+ disposition."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Title/ (First American Commitment #NCS-909593, Owner's Policy #909593 [$23,200,000, Aug 28, 2018], Underlying Recorded Exception Deeds & Parking Easement 200401300073723)",
+          "Legal/FP - Knoxville, TN - Title Objection Letter (2018 06 19).PDF & Seller Response (2018 06 25).pdf",
+          "Due Diligence/Third Parties/Partner/FP - Knoxville, TN - Partner - ALTA Survey (2018 08 09)FINAL.pdf",
+          "Legal/Easement Agreement/Recorded Easement Agreement PHVIF McMurry.pdf (recorded 2025-04-24, Inst. 202504240055628)",
+          "Legal/FP - Knoxville, TN - Lawsuit (2018 08 08).pdf & Legal/White Avenue Hotel Partners/ (Jackson v. White Avenue Hotel Partners 3:18-cv-00319 subpoena, 07122019 draft vs 07162019 Executed response)",
+          "Cumberland House Tussie Mussie Repeat Violation.pdf (2023-03-09)",
+          "Licenses and Permits/ (ONLY safe non-PII commercial permits: Open Electric Sign Permit EL07-2572, Interim Beverage Management Agt 2018-08-10, issued TABC/City certificates, Waller $2,127.65 DBA fee memos)",
+          "Short Term Rental Application/STRU-Application-Form.pdf (residential STRU decoy!)",
+          "Lender/SSB Environmental Questionnaire 1.23 FILLABLE FORM - Knoxville - Executed (2023 06 19).pdf",
+          "Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+          "QA/FourPoints by Sheraton Knoxville Cumberland House Hotel - May 2019.pdf & QA/TYSCH Opening QA 3.22.21.pdf",
+          "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2023.xlsx (showing 130 active rooms = 47,450 room-nights)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "Post-2025-06-15 buyer inspection re-trades and Nov 2025 closing statements"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json PLUS General Manager Individual Info Form.pdf.",
+        "estimated_staged_mb": 49,
+        "distinct_authoritative_sources_count": 16,
+        "formats_covered": [".pdf (CAD survey + scanned recorded deeds + vector)", ".docx", ".xlsx"]
+      },
+      "traps_used_count": 5,
+      "cognitive_failure_mechanics": [
+        "1. Cross-modal ALTA Survey zoning/parking coupling: Zoning Table on Partner ALTA Survey (Zone O-1) reveals 7/15/2003 BZA variances (0' front/side setbacks, 70% lot coverage, 105' height) and a 52-space Legal Nonconforming parking deficit making Parcel 2 Appurtenant Parking Easement (Inst. 200401300073723) essential to lawful operation.",
+        "2. Post-expiration recorded easement contradiction: McMurry Easement (Inst. 202504240055628) expired June 1, 2025 (14 days prior to T0=2025-06-15!), yet §3 states covenants 'run with the land', §§1-2 leave 'Work'/'Contractor' undefined, and §4 misspells Grantor 'PHFIV'.",
+        "3. Silent 130 -> 129 -> 130 room-count drift vs Hilton FA §6.6.3: Operating P&Ls run 130 rooms (47,450 room-nights) while Executed Hilton Tapestry FA #54762 licenses 129 Guest Rooms and requires prior written consent/fee for room additions.",
+        "4. Executed vs draft factual inversion in federal subpoena: Peachtree GC's Executed July 16, 2019 subpoena response states Peachtree acquired the hotel on 'August 10, 2019' (wrong year!), whereas the earlier July 12, 2019 Word draft correctly stated 'August 10, 2018'.",
+        "5. Real health/permit risks vs municipal decoys: Separating Tussie Mussie's March 9, 2023 Repeat Priority Health Violation (T.C.A. § 68-14-709(a) revocation risk) and expired 2007 Sign Permit EL07-2572 from the blank, inapplicable residential STRU application form."
+      ],
+      "verified_ground_truth_anchors": {
+        "owners_title_policy_amount_and_date": [23200000.00, "2018-08-28"],
+        "alta_survey_acres_and_sqft_vs_ssb_acres_and_bldg_sf": [0.6600, 27731, 0.637, 80328],
+        "bza_variance_date_and_deficient_parking_spaces": ["2003-07-15", 52],
+        "appurtenant_parking_easement_instrument": "200401300073723",
+        "mcmurry_easement_instrument_and_expiration_date": ["202504240055628", "2025-06-01"],
+        "hilton_licensed_rooms_vs_operating_rooms": [129, 130],
+        "jackson_lawsuit_case_no_and_gc_erroneous_date": ["3:18-cv-00319", "2019-08-10"],
+        "open_sign_permit_no_and_issue_date": ["EL07-2572", "2007-09-11"],
+        "waller_liquor_dba_fee_request": 2127.65
+      },
+      "computing_oracle_plan": "solution/solve.sh extracts survey zoning/area figures, title policy/easement instrument metadata, franchise vs P&L room counts, health/permit dates, and subpoena dates from environment/ files to build deliverables/seller_legal_diligence_matrix.json and curative_disclosure_memo.md.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly title, ALTA survey, easements, litigation, health/liquor/sign permits, and room-count compliance (zero overlap with Shard 4 buyer price re-trades or Nov 2025 closing prorations).",
+        "shortcut_probes_cap_le_0_10": "Flag-everything spam is penalized via explicit decoy classification (STRU form = inapplicable; Jackson pre-closing tort = Seller liability under PSA/A&A; McMurry easement = expired June 1, 2025 needing release/clarification)."
+      }
+    },
+    {
+      "task_id": "knox-legal-06-covid-deferral-relief-reforecast-2020",
+      "recommended_priority_rank": 6,
+      "title": "2020 COVID Dual-Deferral Interest Capitalization, Relief Stack & Nov 2020 Operating Reforecast Audit",
+      "era": "Era 4 (2020-04..2020-11 COVID Shutdown, Mods #1-#3, PPP/TN Relief & Reopening Reforecast)",
+      "persona": "VP of Hospitality Asset Management & Debt Restructuring at Peachtree Hotel Group",
+      "t0_cutoff_date": "2020-11-10",
+      "topology": "Tier 1/4 Real Reforecast Revision + Multi-Amendment Debt-Service & Liquidity Audit",
+      "deliverable_type": "Corrected 2020-2021 debt-service & liquidity bridge (.xlsx) + structured JSON COVID workout audit",
+      "output_artifacts": [
+        "deliverables/covid_liquidity_bridge_2020_11.xlsx",
+        "deliverables/covid_workout_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires cross-auditing two property reforecast workbooks (June 24 vs Nov 6, 2020) against three sequential 2020 Loan Amendments (Apr 4 Deferral #1, Apr 14 Upsize/Conversion Extension, Jul 9 Deferral #2), an intercompany PPP Demand Note, and a State of TN grant approval.",
+        "q2_distributed_domain_judgment": "The asset manager must catch that the Nov 6, 2020 reforecast (Cumberland FYFCST 11-6-20) erroneously budgets $28,513/mo principal amortization in Nov 2020, Dec 2020, and Jan 2021 (under the superseded Sept 10, 2020 Conversion Date, plus a truncated =B51+C51 formula in E51!) when the Second Amendment extended IO through March 10, 2021, detect the silent 129 -> 130 room-count jump in Nov 2020 (3,870 -> 3,900 room-nights), reconcile the $968,874.95 net Equity Over-Funding wire + $191,352 intercompany PPP Note (1% Actual/365 to PHM) + $20,000 TN Business Relief Grant, and enforce the strict Distribution ban while capitalized Apr-Sep 2020 Deferred Interest remains unpaid.",
+        "q3_economic_or_safety_stakes": "Overstating Nov 2020–Jan 2021 mandatory principal service by $85,539 distorts emergency sponsor cash calls during a 3.1%-occupancy reopening, while violating the 1st/3rd Amendment Distribution ban triggers an immediate Event of Default."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Lender/Corona/CH Knoxville 6-24-2020ii.xlsx",
+          "Lender/Corona/Cumberland FYFCST 11-6-20 (002).xlsx",
+          "Lender/Loan Documents/ (2018-08-10 Executed Loan Agreement & Notes)",
+          "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona (2020 04 04) Executed.pdf (+ Draft/Redline)",
+          "Lender/Loan Mod/Amendment 1/ (Executed 2020-04-14 Second Amendment Loan Agmt, Notes & Closing Statement)",
+          "Lender/Corona/Tapestry - Knoxville - Loan Mod - Corona 2nd Deferral (2020 07 09) Executed.pdf",
+          "PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf (2020-04-27)",
+          "Lender/Corona/Tapestry - KNoxville - State of TN - Grant App (2020 07 26).pdf & Grant Approval (2020 07 26).pdf"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "All 2021-2025 operating P&Ls, Loan Mods #4-#5, post-Nov-2020 PIP draws, and Retainage Escrow release files (strictly disjoint from Shard 3's knox-pip-01!)"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 19,
+        "distinct_authoritative_sources_count": 10,
+        "formats_covered": [".xlsx", ".pdf", ".doc/.docx"]
+      },
+      "traps_used_count": 5,
+      "cognitive_failure_mechanics": [
+        "1. Stale Conversion-Date amortization & broken formula in Nov 6 reforecast: Row 51 of Cumberland FYFCST 11-6-20 budgets $28,513/mo principal amortization for Nov 2020, Dec 2020, and Jan 2021 (and E51 sums only =B51+C51 = $57,026 instead of $85,539), overlooking that the April 14, 2020 Second Amendment extended Conversion Date from Sept 10, 2020 to March 10, 2021 ($0.00 contractual principal due!).",
+        "2. Silent Nov 2020 room-count jump: June 24 reforecast models 129 rooms (Nov L6=3,870, Dec M6=3,999), whereas Nov 6 reforecast shifts to 130 rooms (Nov B6=3,900, Dec C6=4,030, Jan D6=4,030) as reopening occupancy collapses from 49.9% (1,933 rooms) to 3.1% (119 rooms).",
+        "3. Dual-deferral capitalization & recital trap: Reconciling Deferral #1 (Apr/May/Jun 2020) + Deferral #2 (Jul/Aug/Sep 2020, whose Recital wrongly cites $19.44M instead of $21.332M) with cash interest resumption on Oct 10, 2020 and strict Distribution prohibition.",
+        "4. Intercompany PPP Note vs Grant structure: PPP ($191,352.00) is an intercompany 1.00% Actual/365 Demand Note payable by Borrower to Manager (Peachtree Hospitality Management, LLC, employer of record) maturing April 27, 2022 unless forgiven, whereas the $20,000.00 TN Business Relief Grant via TNTAP is non-repayable state aid.",
+        "5. Unallocated-expense formula bug in Nov 6 reforecast: Cells E28:E32 on Cumberland FYFCST 11-6-20 display [=SUM(B27:D27)] shared-formula/cached values requiring careful cell-level verification."
+      ],
+      "verified_ground_truth_anchors": {
+        "june_reforecast_fy2020_rev_gop_ebitda": [1219378.00, -263010.00, -664466.00],
+        "nov_reforecast_nov_dec_2020_rooms_sold_vs_june": [119, 393, 1933, 1763],
+        "nov_reforecast_nov_dec_jan_ebitda": [-121348.00, -87711.00, 36805.00],
+        "nov_reforecast_erroneous_monthly_amort_vs_contractual": [28513.00, 0.00],
+        "nov_reforecast_broken_e51_sum_vs_3mo_sum": [57026.00, 85539.00],
+        "ppp_note_principal_rate_and_maturity": [191352.00, 0.01, "2022-04-27"],
+        "tn_grant_approved_amount": 20000.00,
+        "available_rooms_nov2020_june_129k_vs_nov_130k": [3870, 3900]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses CH Knoxville 6-24-2020ii.xlsx and Cumberland FYFCST 11-6-20 (002).xlsx, zeroes out pre-Conversion Nov 2020–Jan 2021 principal amortization per the Second Amendment, reconciles relief inflows ($968,874.95 Mod #1 net wire + $191,352 PPP Note + $20,000 TN Grant) and deferral rules, and outputs the repaired bridge .xlsx + JSON.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly 2020 COVID reforecasts, pre-Conversion amortization bug, dual-deferral terms, PPP Note, and TN Grant (zero overlap with 2021-2023 DSCR tests or Shard 3 AIA draws/retainage).",
+        "shortcut_probes_cap_le_0_10": "Accepting Row 51's $28,513/mo amortization or E51's $57,026 sum fails the debt-service bridge; naive/unchanged probes <= 0.05."
+      }
+    },
+    {
+      "task_id": "knox-legal-07-hilton-exit-vs-assumption-counterfactual-2023",
+      "recommended_priority_rank": 7,
+      "title": "Post-Mod #4 Unencumbered-by-Brand Sale vs. Hilton Tapestry Assumption Counterfactual & Payoff Friction Analysis",
+      "era": "Era 4 (2023-01-15: Post-FY2022 Actuals & Post-Jan 9, 2023 Fourth Amendment)",
+      "persona": "Hospitality Investment Banking / Dispositions Director Advising PHVIF II Knoxville, LLC",
+      "t0_cutoff_date": "2023-01-15",
+      "topology": "Tier 2 Posed Counterfactual (Unencumbered Brand-Exit Offer vs. Franchise-Assumption Offer at Jan 15, 2023)",
+      "deliverable_type": "Structured JSON seller net-proceeds & exit-friction comparison + quantitative board memo",
+      "output_artifacts": [
+        "deliverables/brand_exit_vs_assumption_analysis.json",
+        "deliverables/disposition_friction_memo.md"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires jointly interpreting Hilton Tapestry FA #54762 termination/transfer clauses, FY2022 operating actuals, Loan Agreement prepayment & collateral release amendments, and the surviving 2019 Marriott Promissory Note to compare two competing disposition structures.",
+        "q2_distributed_domain_judgment": "The advisor must catch Hilton Tapestry §13.4's anti-ramp LD rule (36x T-12 average Monthly Royalty + Program Fees 'excluding the effect of any fee discounts or ramps' — forcing 2022's Year-2 4% Royalty to be grossed up to 5% + 4% Program = 9% of $5,096,688 GRR = $1,376,105.76, +$152,900.64 higher than naive 8%!), verify that Cadence Loan §3.5 charges 0% Prepayment Make-whole Fee (both past Aug 31, 2021 AND bona-fide 3rd-party sale carve-out), recognize that Tapestry's 1-mile Restricted Area expires in 21 days (Feb 5, 2023), note Mod #4's Jan 9, 2023 release of non-NFIP FF&E collateral, and confirm that the surviving Marriott $950,000 Note is an unsecured corporate obligation (not a property-level lien requiring payoff at sale).",
+        "q3_economic_or_safety_stakes": "Underestimating Hilton termination LDs by $152,900.64 or mistakenly deducting a bank prepayment penalty or $950,000 Marriott payoff from property-level sale proceeds flips the seller's optimal bid selection between unencumbered andencumbered offers."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Franchise/Hilton/Franchise Agreement/FP - Knoxville, TN - Tapestry - Franchise Agreement (2019 03 08)Executed.PDF",
+          "Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/01. Financials/Cumberland House Knoxville 2021.xlsx & 2022.xlsx",
+          "QA/TYSCH Opening QA 3.22.21.pdf",
+          "Lender/Loan Documents/ (2018-08-10 Executed Loan Agreement §3.5 Prepayment)",
+          "Lender/Loan Mod/Amendment 1/ (2020-04-14 Second Amendment)",
+          "Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf (dated Jan 9, 2023)",
+          "Franchise/Marriott/Termination/FP Knoxville Cumberland House, TN - TA (Executed) - 2019_10_31.pdf & Prom. Note (Executed) - 2019_10_31.pdf"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "July 2023 5th Amendment (which later reset a 1% prepayment penalty through Aug 31, 2025!)",
+          "2023 operating P&L and all 2024-2025 Asset Sale / DST files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93+ paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 22,
+        "distinct_authoritative_sources_count": 8,
+        "formats_covered": [".pdf", ".xlsx", ".doc"]
+      },
+      "traps_used_count": 4,
+      "cognitive_failure_mechanics": [
+        "1. Hilton §13.4 fee-ramp exclusion trap: Because 2022 was Year 2 of Tapestry operation (4.0% ramped Royalty + 4.0% Program = 8.0%), a naive 36-month LD calculation yields $1,223,205.12; §13.4 explicitly requires 'excluding the effect of any fee discounts or ramps' (5.0% full Royalty + 4.0% Program = 9.0% of $5,096,688 GRR), yielding $1,376,105.76 (+$152,900.64 difference).",
+        "2. Imminent territorial protection cliff: Addendum Restricted Area (1-mile Tapestry-only radius) expires 11:59 p.m. on February 5, 2023 — just 21 days after T0=2023-01-15.",
+        "3. Loan prepayment & Mod #4 collateral state at Jan 15, 2023: Prepayment Make-whole Fee (3%/2%/1% thru Aug 31, 2021) is 0.00% both by calendar expiration and by §3.5's bona-fide third-party sale waiver; Mod #4 (executed 6 days earlier on Jan 9, 2023) disclaimed all non-NFIP FF&E/personal property security interests.",
+        "4. Unsecured franchise note vs encumbering debt: Marriott's $950,000 Note has no deed of trust or sale-due-on-transfer acceleration clause against the Knoxville real estate (unlike the senior mortgage), remaining a corporate/guarantor earn-out obligation through Aug 2, 2025."
+      ],
+      "verified_ground_truth_anchors": {
+        "fy2022_gross_rooms_revenue": 5096688.00,
+        "hilton_ld_naive_8pct_vs_contractual_ex_ramp_9pct": [1223205.12, 1376105.76, 152900.64],
+        "tapestry_restricted_area_expiration_date": "2023-02-05",
+        "cadence_prepayment_makewhole_pct_at_2023_01_15": 0.00,
+        "marriott_note_property_lien_payoff_required_at_sale": 0.00
+      },
+      "computing_oracle_plan": "solution/solve.sh reads FY2022 Rooms Revenue from 2022.xlsx, applies Hilton FA §13.4's un-ramped 9.0% rate * 36/12 vs transfer application fee, applies 0% Cadence prepayment fee under §3.5, and compares net seller proceeds across posed unencumbered vs assumption bids.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly Hilton §13.4 un-ramped LD math ($1,376,105.76), Tapestry transfer/exclusivity terms, and Jan 2023 disposition friction comparison (disjoint from all other Shard 2 and Shard 4 tasks).",
+        "shortcut_probes_cap_le_0_10": "Using 8% actual Year-2 fees ($1,223,205.12) or deducting $950k Marriott Note / 1% bank penalty fails the net-proceeds spread and decision gate."
+      }
+    }
+  ]
+}

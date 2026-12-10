@@ -1,0 +1,40 @@
+{
+  "task_id": "xpert-03-sheetmetal-pem-eco",
+  "world_id": "xpert-sm01-sheetmetal-eco",
+  "topology": "posed_change_visual_brep_eco",
+  "scored_values": {
+    "outer_m4_pem_stations": {
+      "value": [[170.0, 215.0], [170.0, 105.0], [330.0, 215.0], [330.0, 105.0]],
+      "source_files": [
+        "environment/cad/SM-01.STEP",
+        "environment/drawings/ECO-SM01-RevB_Drawing.pdf"
+      ],
+      "location": "Top View (+Z), Detail A, General Note 1",
+      "derivation": "4 outer PEM stations upgraded to M4 PEM (head DIA 8.00 Z=[-1.5,0], shank DIA 5.40 Z=[0,+1.5], bore DIA 4.00) with chassis holes enlarged to DIA 5.40."
+    },
+    "untouched_center_pem": {
+      "value": {"xy": [250.0, 160.0], "volume_mm3": 51.832},
+      "source_files": [
+        "environment/cad/SM-01.STEP",
+        "environment/drawings/ECO-SM01-RevB_Drawing.pdf"
+      ],
+      "location": "Top View (+Z) center callout & General Note 2",
+      "derivation": "Center M2.5 PEM solid body retained unmodified from SM-01.STEP."
+    },
+    "asymmetric_backwall_cutouts": {
+      "value": {
+        "wall": "+Y (Y=[321.2, 322.4])",
+        "iec_c14_center_xz": [215.0, 20.0],
+        "iec_c14_size_mm": [27.5, 19.5],
+        "m3_holes_xz": [[195.0, 20.0], [235.0, 20.0]],
+        "ground_lug_xz": [255.0, 15.0]
+      },
+      "source_files": [
+        "environment/cad/SM-01.STEP",
+        "environment/drawings/ECO-SM01-RevB_Drawing.pdf"
+      ],
+      "location": "+Y Back Wall View & General Notes 3-4",
+      "derivation": "Asymmetric IEC C14 inlet, 2x DIA 3.40 M3 holes, and 1x DIA 4.20 ground-lug hole cut strictly through +Y back wall."
+    }
+  }
+}

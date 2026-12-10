@@ -1,0 +1,106 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-04-early-closing-settlement-proration",
+  "t0": "2025-10-01",
+  "scored_values": {
+    "exit04_gross_purchase_price_and_deposits": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/dataroom/Asset Sale/04. LOI/2025-Aug-12-Cumberland House LOI - Fully Executed.pdf"
+      ],
+      "location": "Executed PSA Header, §1(e), §2(a), §2(b)(i)-(ii), and §4(c)",
+      "derivation": "Gross Purchase Price = $37,000,000.00; Escrow Agent = Tennessee Valley Title Insurance Company; Initial Deposit = $370,000.00 posted upon PSA execution; $500,000.00 Additional Deposit is due only within 2 business days after expiration of the 45-day Inspection Period (~Oct 30, 2025) and is therefore bypassed by early closing on Oct 2, 2025.",
+      "cells": [
+        "Settlement!C13",
+        "Settlement!C17",
+        "Settlement!C18"
+      ]
+    },
+    "exit04_irc_1060_allocation_and_tn_transfer_tax": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/templates/Settlement_Workpaper_Template.xlsx"
+      ],
+      "location": "Executed PSA §2(c) and §9(a)(vi); Settlement_Workpaper_Template.xlsx cell Settlement!C11 (0.0037) and Settlement!C15 ($1,857,000.00)",
+      "derivation": "Real Property Allocation = $37,000,000.00 - $1,857,000.00 = $35,143,000.00; TN Recordation Transfer Tax = ROUND($35,143,000.00 * 0.0037, 2) = $130,029.10, payable by Purchaser under PSA §9(a)(vi) (excluded from Seller debits).",
+      "cells": [
+        "Settlement!C14",
+        "Settlement!C16"
+      ]
+    },
+    "exit04_broker_commission_and_memo_variance": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/01. Broker Related/Listing Agreement/HWE - Cumberland House - HWE ELA PHG Review 5.6.25 Final Fully Executed.pdf",
+        "environment/dataroom/Asset Sale/01. Broker Related/Listing Agreement/HWE Invoice - Cumberland House Knoxville 9.pdf",
+        "environment/dataroom/Asset Sale/05. PSA/Cumberland House Knoxville - Disposition Contract Request.docx"
+      ],
+      "location": "HWE Exclusive Listing Agreement Exhibit B ('0.85% of the gross purchase price'); HWE Invoice dated Sept 29, 2025 ('$314,500'); Disposition Contract Request.docx ('Commission: 0.75% of Purchase Price')",
+      "derivation": "Authoritative HWE fee = ROUND($37,000,000.00 * 0.0085, 2) = $314,500.00 vs. erroneous internal memo 0.75% ($277,500.00) -> variance = $37,000.00.",
+      "cells": [
+        "Settlement!C27",
+        "Settlement!C28",
+        "Settlement!C29",
+        "Settlement!C30"
+      ]
+    },
+    "exit04_cutoff_274_day_property_tax_proration": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2022.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2023.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Knoxville 2024.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/01. Cumberland House Knoxville Initial DD/06. Taxes/Cumberland House Knoxville Appeal Summary.pdf",
+        "environment/templates/Settlement_Workpaper_Template.xlsx"
+      ],
+      "location": "PSA §3(a) & §3(b) (Cut-Off Time 11:59 p.m. Oct 1, 2025 = 274/365 days); Knoxville 2022.pdf p.1 ($105,594.00 County RE); Knoxville 2024.pdf p.1 ($145,007.44 1%-discounted City RE / $146,472.16 gross City RE); Settlement_Workpaper_Template.xlsx Settlement!C22:C23 ($1,221.00 County PP & $1,694.37 City PP)",
+      "derivation": "Seller proration days = 274 / 365 (2025-01-01 through 2025-10-01 inclusive). Prorated debits: County RE = ROUND(105594.00 * 274 / 365, 2) = $79,267.82; City RE discounted = ROUND(145007.44 * 274 / 365, 2) = $108,854.90 (gross memo = $109,954.44); County PP = ROUND(1221.00 * 274 / 365, 2) = $916.59; City PP = ROUND(1694.37 * 274 / 365, 2) = $1,271.94; Total Seller Tax Proration Debit = $190,311.25.",
+      "cells": [
+        "Settlement!C7",
+        "Settlement!C8",
+        "Settlement!C20:D25"
+      ]
+    },
+    "exit04_cadence_senior_payoff_and_oct3_per_diem": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/08. Closing/PHVIF Knoxville - Payoff Quote eff. 10.02.2025.pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/templates/Settlement_Workpaper_Template.xlsx"
+      ],
+      "location": "Cadence Payoff Quote p.1 (Loan #11 000107007: Principal $19,048,880.92, Interest through 10/2/2025 $75,666.38, Total Due $19,124,547.30, Per Diem $3,439.38); 5th Loan Amendment §2(b)-(e) (6.5% per annum; 1.0% make-whole expired Aug 31, 2025 & third-party sale exempt); Settlement!C10 (1 extra wire cutoff day)",
+      "derivation": "Make-whole fee = $0.00; Quoted Oct 2 payoff = $19,048,880.92 + $75,666.38 = $19,124,547.30; Actual/360 daily per diem = ROUND($19,048,880.92 * 0.065 / 360, 2) = $3,439.38; Total Oct 3 wire payoff = $19,124,547.30 + 1 * $3,439.38 = $19,127,986.68.",
+      "cells": [
+        "Settlement!C32:C39"
+      ]
+    },
+    "exit04_pre_operational_net_proceeds_and_curative_gate": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/dataroom/Asset Sale/05. PSA/Cumberland House Knoxville - Disposition Contract Request.docx",
+        "environment/dataroom/Asset Sale/11. Consent/PHVIF II Knoxville, LLC - Written Consent (sale).docx(204326615.1).docx",
+        "environment/templates/Settlement_Workpaper_Template.xlsx"
+      ],
+      "location": "Settlement!C41 (=C13-D24-C28-C39); Disposition Contract Request.docx; Written Consent (sale).docx p.1 ('Effective October ___, 2025')",
+      "derivation": "Pre-operational Net Seller Proceeds = $37,000,000.00 - $190,311.25 - $314,500.00 - $19,127,986.68 = $17,367,202.07; 6 true curative/conflict flags trigger companion-gated AUTHORIZE_WITH_CURATIVE_ADJUSTMENTS.",
+      "cells": [
+        "Settlement!C41"
+      ]
+    }
+  },
+  "unscored_values": [
+    "Operational working-capital prorations (Schedule A guest ledgers, inventories, vendor contracts), legal fees, and title recording fees are explicitly excluded at T0=2025-10-01 because Fully Executed Closing Statement 251123.pdf and Final Sales Analysis.xlsx are strictly withheld.",
+    "Template label cells in Columns B and E are checked only for untouched structural preservation."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "Settlement!C21 / D21 vs. C25 / D25 (City of Knoxville 1% early-payment discount)",
+      "issue": "Knoxville 2024.pdf shows both the $146,472.16 gross base levy and the $145,007.44 1%-discounted amount due if paid in October.",
+      "handling": "Resolved unambiguously in instruction.md: C21/D21 uses the 1% early-payment discounted basis ($145,007.44 -> $108,854.90) for the primary settlement total D24, while C25/D25 records the gross base levy ($146,472.16 -> $109,954.44) as an explicit memo line."
+    },
+    {
+      "where": "Settlement!C36 (Cadence Bank Actual/360 daily per diem)",
+      "issue": "An analyst may either type the quoted $3,439.38 per diem from Payoff Quote p.1 or enter the formula =ROUND(C32*C35/360,2).",
+      "handling": "Both yield $3,439.38 and both pass all 6 verifier layers (C36 is optional in REQUIRED_FORMULA_CELLS, and all 3 Tickmark perturbations leave C32 and C35 fixed)."
+    }
+  ]
+}

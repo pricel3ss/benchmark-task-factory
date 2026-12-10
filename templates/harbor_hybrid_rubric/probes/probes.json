@@ -1,0 +1,11 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    }
+  ]
+}

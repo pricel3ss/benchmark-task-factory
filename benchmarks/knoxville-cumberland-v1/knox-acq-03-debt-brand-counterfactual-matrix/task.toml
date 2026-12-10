@@ -1,0 +1,31 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/counterfactual_matrix.json"]
+
+[task]
+name = "loaddata/knox-acq-03-debt-brand-counterfactual-matrix"
+
+[metadata]
+benchmark = "knoxville-cumberland-v1"
+task_id = "knox-acq-03-debt-brand-counterfactual-matrix"
+task_type = "deterministic"
+task_role = "domain_task"
+world_id = "knoxville-cumberland-house"
+t0 = "2018-08-06"
+human_role = "Hospitality Private Equity Investment Committee Director"
+economic_value_rationale = "Evaluating a coupled 2x2 debt-structure (Assume 2014 CMBS vs. Defease + Senior Construction/Bridge Loan) by brand-strategy (Retain Four Points vs. Convert to Hilton Tapestry) sizing and covenant matrix prior to acquisition closing prevents an almost $900K+ senior loan LTV over-sizing error on the retain-flag option, isolates a misnamed five-year property-tax forecast PDF carrying a $357.7K cumulative tax overstatement, quantifies eight-figure equity starvation under CMBS assumption on a conversion plan, and verifies Month-36 amortizing DSCR covenant compliance before committing non-refundable defeasance and closing funds."
+human_time_estimate_min = 150
+author_name = "Load Data"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

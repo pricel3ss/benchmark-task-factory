@@ -1,0 +1,104 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-06-ffe-carver-tax-bankruptcy-sofa-audit",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "pip06_carver_biff8_closeout_and_cash_refund": {
+      "value": {
+        "final_guestrooms_and_corridors_merchandise_usd": 1902881.43,
+        "final_public_space_and_boh_merchandise_usd": 413651.28,
+        "final_total_ffe_merchandise_usd": 2316532.71,
+        "final_actual_taxable_freight_usd": 95063.78,
+        "final_vendor_invoiced_sales_tax_paid_usd": 106512.68,
+        "final_total_paid_to_vendors_usd": 2518109.17,
+        "purchasing_agent_contract_fee_total_usd": 75000.00,
+        "purchasing_agent_draw_count": 10,
+        "purchasing_agent_total_cash_draws_received_usd": 2518763.77,
+        "purchasing_agent_cash_refund_due_owner_usd": 654.60,
+        "refund_source_vendor_credit_manufacturer": "Serta Mattress"
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/CUMBERLAND HOUSE TAPESTRY COLLECITON BY HILTON- BUDGET  9.22.21 TO ACTUALS AND ACCRUALS.xls",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/Project Accounting Summary Sheet 9.22.21.xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/CUMBERLAND Project Reconciliation Summary  9.22.21.xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/Contract/Knoxville KY Tapestry Collection by Hilton 09202019 Rev 10.4.19 SH EXECUTED.docx"
+      ],
+      "location": "9.22.21 .xls WorkSheet1 Row 14 (-$654.60 Serta Credit), Row 159 ($1,765,724.92) + Row 195 ($137,156.51) = $1,902,881.43, Row 522 ($413,651.28), Row 523 ($2,316,532.71), Row 524 ($95,063.78), Row 525 ($106,512.68); Accounting Summary C21:C25; Reconciliation Summary C29:C54",
+      "derivation": "Merchandise ($2,316,532.71) + Freight ($95,063.78) + Vendor-paid tax ($106,512.68) = $2,518,109.17 paid vs 10 cash draws totaling $2,518,763.77 ($2,510,000 + $2,882.50 + $5,881.27), yielding $654.60 refund check from Serta Queen Mattress credit; procurement fee = $75,000.00."
+    },
+    "pip06_freight_and_tn_use_tax_drift_and_9_cent_split": {
+      "value": {
+        "baseline_feb_2020_estimated_freight_rate_pct": 9.0,
+        "baseline_feb_2020_estimated_freight_usd": 198807.97,
+        "baseline_feb_2020_estimated_sales_tax_rate_pct": 9.5,
+        "baseline_feb_2020_estimated_sales_tax_usd": 228739.62,
+        "year_end_2020_revised_freight_rate_pct": 6.0,
+        "year_end_2020_revised_freight_usd": 138459.08,
+        "year_end_2020_revised_sales_tax_rate_pct": 9.25,
+        "year_end_2020_revised_sales_tax_usd": 226265.21,
+        "preliminary_2021_closeout_accrued_use_tax_usd": 115950.24,
+        "final_2021_accounting_summary_accrued_use_tax_usd": 116559.99,
+        "final_2021_sales_tax_statement_accrued_use_tax_usd": 116559.90,
+        "internal_accrued_use_tax_discrepancy_usd": 0.09,
+        "theoretical_statutory_total_tax_on_merchandise_plus_freight_usd": 223072.68
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/FFE/Budget/CUMBERLAND HOUSE TAPESTRY COLLECITON BY HILTON- BUDGET  2.17.20.xls",
+        "environment/dataroom/PIP & Renovation/FFE/Budget/CUMBERLAND HOUSE TAPESTRY COLLECITON BY HILTON- BUDGET  11.23.20 FREIGHT CHANGED TO 6%.xls",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/Project Accounting Summary Sheet 4.13.21.xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/Project Accounting Summary Sheet 9.22.21.xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/CUMBERLAND Sales Tax Statement 9.22.21docx.docx"
+      ],
+      "location": "2.17.20 .xls Rows 434-435; 11.23.20 .xls Rows 505-506; 4.13.21 Summary!C28; 9.22.21 Summary!C28 ($116,559.99) vs 9.22.21 Sales Tax Statement ($116,559.90)",
+      "derivation": "Assumptions drifted from 9% freight / 9.5% tax (2.17.20) to 6% freight / 9.25% tax (11.23.20) to $115,950.24 accrued tax (4.13.21) and $116,559.99 vs $116,559.90 ($0.09 discrepancy) on 9.22.21; ($2,316,532.71 + $95,063.78) * 9.25% = $223,072.68."
+    },
+    "pip06_hallmark_bankruptcy_sofa_error_and_dl_holdbacks": {
+      "value": {
+        "bankrupt_lighting_vendor_name": "Hallmark",
+        "bankrupt_lighting_vendor_original_po_total_usd": 7614.50,
+        "bankrupt_lighting_vendor_unpaid_balance_credit_usd": 3807.25,
+        "bankrupt_lighting_vendor_forfeited_deposit_usd": 3807.25,
+        "replacement_lighting_vendor_fixture_cost_usd": 6895.00,
+        "lighting_bankruptcy_net_incremental_overrun_usd": 3087.75,
+        "sofa_error_reorder_qty": 15,
+        "sofa_error_ffe_replacement_cost_usd": 44767.00,
+        "sofa_error_interior_gc_swap_co_usd": 825.00,
+        "sofa_error_gross_cost_usd": 45592.00,
+        "sofa_error_architect_refund_credit_usd": 36473.84,
+        "sofa_error_net_unrecovered_owner_loss_usd": 9118.16,
+        "unreported_dl_item_spec_code": "CSG-103",
+        "unreported_dl_item_qty": 19,
+        "undelivered_ffe_item_spec_code": "UPH-603",
+        "undelivered_ffe_item_remaining_needed_qty": 3
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/FFE/CLOSE OUT/CUMBERLAND HOUSE TAPESTRY COLLECITON BY HILTON- BUDGET  9.22.21 TO ACTUALS AND ACCRUALS.xls",
+        "environment/dataroom/PIP & Renovation/Estimates/Archive/Knoxville Tapestry Budget 20211031.xlsx",
+        "environment/dataroom/PIP & Renovation/GC/Interior/Contract/COC/Knoxville CO Log 2020.12.21.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 09 20).xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/D&L/Running Damage and Loss Report - Knoxville Tapestry.xlsx",
+        "environment/dataroom/PIP & Renovation/FFE/Knoxville Outstanding FFE 11.30.21.xlsx"
+      ],
+      "location": "9.22.21 .xls Rows 103-105, 317-331, 512-513 (Hallmark $7,614.50 POs, -$3,807.25 bankruptcy credit, Scott Lamp $6,895.00); Budget 20211031 Invoices!T36 ($44,767 15 sofas) & Q38/Q42; CO Log Sheet1 Row 59 (CO #51 $825.00); Draw Schedule Draw Detail Row 321 (-$36,473.84); Running D&L Row 5 (CSG-103 qty 19); Outstanding FFE 11.30.21 Row 10 (UPH-603 3 more still needed)",
+      "derivation": "Hallmark forfeited deposit ($3,807.25) + Scott Lamp replacement fixtures ($6,895.00) - original POs ($7,614.50) = +$3,087.75 net overrun; 15-sofa replacement ($44,767.00 + $825.00 = $45,592.00; coherent 9.22.21 .xls & CO#50 variants pre-keyed in variants.json) less $36,473.84 Baskervill refund = $9,118.16 net Owner loss."
+    },
+    "pip06_shaw_carpet_xlsm_and_aj_logistics_warehouse_overrun": {
+      "value": {
+        "field_carpet_net_square_yards": 3654.00,
+        "guestroom_lvt_net_square_feet": 9923.00,
+        "guestroom_lvt_embedded_overage_pct": 5.0,
+        "warehouse_3pl_vendor_name": "AJ Logistics",
+        "warehouse_approved_feb_2020_budget_usd": 87805.00,
+        "warehouse_actual_cumulative_paid_usd": 117738.24,
+        "warehouse_cost_overrun_usd": 29933.24
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/FFE/Specs/Carpet/email-736999 Tapestry, Knoxville-EQ (1).xlsm",
+        "environment/dataroom/PIP & Renovation/Estimates/Knoxville Tapestry Budget 20200221 - APPROVED.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 09 20).xlsx"
+      ],
+      "location": "Shaw .xlsm EQ-Cover!D61 (3,654.00 SY), D75 (9,923.00 SF), C76 (additional 5%); Budget 20200221 APPROVED Budget!E20 ($87,805.00); Draw Schedule Summary!AD26 & Draw Detail AJ Logistics rows ($117,738.24)",
+      "derivation": "AJ Logistics actual cumulative spend ($117,738.24) minus February 2020 approved Warehouse budget ($87,805.00) = +$29,933.24 overrun."
+    }
+  }
+}

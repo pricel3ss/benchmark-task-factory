@@ -1,0 +1,40 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw client data, third-party task samples, private held-out splits, and rollout traces (NEVER commit)
+raw_data/*
+!raw_data/.gitkeep
+task_samples/
+private_splits/*
+!private_splits/.gitkeep
+runs/*
+!runs/.gitkeep
+
+# Staged proprietary benchmark datarooms, repos, and raw log archives (rebuilt from raw_data/)
+benchmarks/*/*/environment/dataroom/
+benchmarks/*/*/environment/dataroom_parts/
+benchmarks/*/*/environment/deal/
+benchmarks/*/*/environment/assets/
+benchmarks/*/*/environment/evidence/
+benchmarks/*/*/environment/drawings/
+
+# Packaging artifacts
+*.egg-info/
+
+# Large raw Exa dumps (keep curated catalog & playbooks tracked)
+second_brain/raw_exa/search_raw.json
+second_brain/raw_exa/contents_raw.json
+second_brain/raw_exa/similar_raw.json
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db

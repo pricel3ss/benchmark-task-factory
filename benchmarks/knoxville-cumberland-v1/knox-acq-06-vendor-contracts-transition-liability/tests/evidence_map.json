@@ -1,0 +1,149 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "acq06_inspection_deadline_date": {
+      "source_files": [
+        "environment/dataroom/PSA/FP Knoxville - PSA Amendment #1 (2018 06 27) Fully Executed.PDF"
+      ],
+      "location": "Page 1, Section 1 (Inspection Period amendment)",
+      "derivation": "First Amendment replaces PSA Section 1.1 Inspection Period expiration with Thursday, July 12, 2018 at 7:00 p.m. EST -> 2018-07-12."
+    },
+    "acq06_psa_closing_days_after_inspection_end": {
+      "source_files": [
+        "environment/dataroom/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "PDF Page 7 (Agreement Page 3), Section 1.1 Definition of 'Closing Date'",
+      "derivation": "Closing Date is defined as thirty (30) days after the expiration of the Inspection Period."
+    },
+    "acq06_scheduled_closing_month": {
+      "source_files": [
+        "environment/dataroom/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf",
+        "environment/dataroom/PSA/FP Knoxville - PSA Amendment #1 (2018 06 27) Fully Executed.PDF"
+      ],
+      "location": "PSA Section 1.1 (PDF Page 7) + First Amendment Section 1 (Page 1)",
+      "derivation": "2018-07-12 + 30 days = 2018-08-11 -> scheduled Closing Month 2018-08."
+    },
+    "acq06_listed_vendor_count": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Vendor Summary (2018 06 14).docx",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 06 18).xlsx",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Sheet1!A4:A19 in Contracts Assumption workbooks & 16 paragraphs in Vendor Summary.docx",
+      "derivation": "Count of listed contract rows across Seller's summary and assumption schedules = 16."
+    },
+    "acq06_preliminary_counts": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 10)PSCompleted.xlsx"
+      ],
+      "location": "Sheet1!A4:I19",
+      "derivation": "Count of 'Y' in I4:I19 = 10 assumed; count of 'N' in I4:I19 = 6 rejected (Ambius, Printworks, ACFN, JBI, Alsco, Gordon Food)."
+    },
+    "acq06_final_counts": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.pdf"
+      ],
+      "location": "Sheet1!A4:B19 / Page 1 table",
+      "derivation": "Count of 'Y' in B4:B19 = 11 assumed; count of 'N' in B4:B19 = 5 rejected."
+    },
+    "acq06_assumed_vendors_final_set": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Sheet1!A4:B19 rows where Column B == 'Y'",
+      "derivation": "11 assumed vendors: Ambius, Ecolab, National Elevator, Uniguest, DarPro, Elavon, Stanley Doors, AAA, Prudential Security, Cardiac Science, Oracle."
+    },
+    "acq06_rejected_vendors_final_set": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Sheet1!A4:B19 rows where Column B == 'N'",
+      "derivation": "5 rejected vendors: Printworks, ACFN, JBI, Alsco, Gordon Food."
+    },
+    "acq06_flipped_vendor_preliminary_to_final": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 10)PSCompleted.xlsx",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx"
+      ],
+      "location": "Row 4 (Sheet1!A4/I4 in 07-10 vs Sheet1!A4/B4 in 07-12)",
+      "derivation": "Ambius flipped from 'N' on 2018-07-10 to 'Y' on 2018-07-12; all other 15 vendors unchanged."
+    },
+    "acq06_omitted_vendors_exact_set": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Avendra 1-17.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - safetynet access Knoxville.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Simplex 1 - 2012 Bundle & Backflow Agreements - signed.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Waste Management.pdf"
+      ],
+      "location": "Due Diligence/Contracts/ active agreements vs Sheet1!A4:A19",
+      "derivation": "Set difference between active hotel agreements in Due Diligence/Contracts/ and Seller's 16-row assumption schedule yields 4 omitted vendors: Avendra, Safety NetAccess, SimplexGrinnell, Waste Management."
+    },
+    "acq06_omitted_avendra_terms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Avendra 1-17.pdf"
+      ],
+      "location": "Page 1 Intro, Section 2(b) ('80% Requirement'), Section 5 ('Term'), and Page 3 Schedule 1 Section 6 ('Assignment')",
+      "derivation": "Effective 2017-01-01, 1-yr initial & auto-renewal terms, 60-day non-renewal notice, 80.0% minimum purchasing requirement, and asset-sale successor assignment carve-out (30-day post-notice, no prior consent required)."
+    },
+    "acq06_omitted_safety_netaccess_terms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - safetynet access Knoxville.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Safety_NetAccess_Inc.pdf"
+      ],
+      "location": "Contract Page 2 Intro, Section 1 (handwritten 'ONE (1)' initialed 'DAM' over 'three (3)'), Section 3 ($296.56/mo), Page 4 Section 8(h) Assignment; Invoice #175447 Page 1 ($296.56)",
+      "derivation": "Effective 2014-11-13, $296.56/mo ($3,558.72/yr), 1-yr modified initial term (printed 3-yr), 1-yr auto-renewals, 90-day termination notice, prior SNA written consent required to assign."
+    },
+    "acq06_omitted_simplexgrinnell_terms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Simplex 1 - 2012 Bundle & Backflow Agreements - signed.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Simplex 2 - Full Bundle Agreement.pdf"
+      ],
+      "location": "Simplex 1 Pages 1-2 (signed Proposals #125538 $7,230.00 & #156652 $200.00); Simplex 2 Page 1-2, Page 6 Section 1 (Term), Page 9 Section 29 (Assignment)",
+      "derivation": "Effective 2011-11-01 to 2016-10-31 (5-yr initial term, auto-renewing for successive 5-yr terms unless 30-day notice), $7,230.00 + $200.00 = $7,430.00/yr combined, prior written consent required to assign."
+    },
+    "acq06_omitted_waste_management_terms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Waste Management.pdf"
+      ],
+      "location": "Page 1 Header (Effective Date 6/22/2018), Rate Table ($200.00 + $78.33 + $5.50 = $283.83/mo), Contract Term box (handwritten '1 YEAR' / '12' mos over printed '3' yr / '36' mos), Page 2 Section 2(a), Page 4 Section 11(b)",
+      "derivation": "Effective 2018-06-22, $283.83/mo ($3,405.96/yr; pre-keyed variants $278.33/$200.00), 1-yr modified initial term (printed 3-yr), 1-yr (12-mo) auto-renewal, 90-day minimum termination notice (90-180 days), binds successors/assigns without prior consent gate."
+    },
+    "acq06_printworks_lease_terms": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Leases/FP - Knoxville, TN - printworks knoxville.pdf"
+      ],
+      "location": "Page 1 Equipment Description ('Lease # 500-0510609 new', 'Begin June 2017 - 2020', 'value - $10,200.00'), Term & Payment Schedule ('36 Payments of $473.00'), Noncancelable banner; Page 2 Section 1 ('between 90 and 150 days')",
+      "derivation": "Active Lease #500-0510609 is noncancelable, $10,200.00 stated value, $473.00/mo x 36 months from 2017-06 through 2020-05, with a [90, 150]-day non-renewal notice window."
+    },
+    "acq06_printworks_remaining_seller_liability": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Leases/FP - Knoxville, TN - printworks knoxville.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx",
+        "environment/dataroom/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "Printworks Page 1; Contracts Assumption Final Row 6 (Printworks = 'N'); PSA PDF Page 24 Section 4.8",
+      "derivation": "Printworks is rejected ('N'); remaining monthly payments from 2018-08 through 2020-05 inclusive = 22 months * $473.00 = $10,406.00 retained by Seller under PSA Section 4.8."
+    },
+    "acq06_companion_gated_risk_flags": {
+      "source_files": [
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Contracts Assumption (2018 07 12)Final.xlsx",
+        "environment/dataroom/Due Diligence/Leases/FP - Knoxville, TN - printworks knoxville.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - safetynet access Knoxville.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Avendra 1-17.pdf",
+        "environment/dataroom/Due Diligence/Contracts/FP - Knoxville, TN - Simplex 1 - 2012 Bundle & Backflow Agreements - signed.pdf"
+      ],
+      "location": "Cross-document discrepancy synthesis across assumption schedules, omitted contracts, and rejected lease",
+      "derivation": "Up to 6 flags capturing Ambius 07-10->07-12 flip (1), Printworks noncancelable Seller obligation ($10,406.00), Safety NetAccess handwritten 1-yr override (1), Avendra 80% mandate (80.0), and SimplexGrinnell omitted $7,430/yr bundle (7430.0)."
+    }
+  },
+  "unscored_values": [
+    "FP - Knoxville, TN - Safety Net W-Fi Access Points.pdf floorplan topology diagrams (not a service contract)",
+    "Vendor 1 (2018 06 05).pdf and Vendor 2 (2018 06 05).pdf individual pricing terms for the 16 already-scheduled vendors"
+  ],
+  "known_ambiguities": [
+    "Waste Management monthly charge ($283.83 grand total incl. $5.50 removable admin fee vs $278.33 monthly subtotal vs $200.00 base rate): resolved in instruction.md Rule 4 AND pre-keyed in tests/variants.json.",
+    "Printworks post-closing payment count: disambiguated in instruction.md Rule 5 as full monthly payment periods remaining from scheduled Closing Month (2018-08) through lease_end_month (2020-05) inclusive = 22 months."
+  ]
+}

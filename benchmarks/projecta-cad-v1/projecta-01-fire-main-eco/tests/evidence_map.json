@@ -1,0 +1,53 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "gate_item6_fire_main_dn150": {
+      "source_files": [
+        "environment/change_requests/contractor-letter_PRJA-2021-001_hydrant-main-size.doc",
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/site-water_original-approved_2020-01.dxf.gz"
+      ],
+      "location": "PRJA-2021-001 body; sheet 给排水电气01 row 12 (Item 6); modelspace layer 管道-室内给水-标注 TEXT entities within 200mm of pipe layer 管道-室外消火栓 (11 handles: 2E043, 32863, 32864, 32866, 32869, 3286A, 39927, 39929, 3992B, 39932, 39935)",
+      "derivation": "Approved Item 6 resolves the outdoor fire hydrant main conflict to DN150; exactly 11 active DN200 TEXT entities on 管道-室内给水-标注 lie 148-150mm from pipe layer 管道-室外消火栓."
+    },
+    "gate_item6_non_fire_dn200_preserved": {
+      "source_files": [
+        "environment/drawings/site-water_original-approved_2020-01.dxf.gz"
+      ],
+      "location": "modelspace layer 管道-室内给水-标注 handle 2BE62 (150mm from 管道-室内给水, 11736mm from 管道-室外消火栓); frozen layer 管道-1.2室内给水-标注 (25 entities); active layers 管道-室外污水-标注 (4), layer 0 Note 7.8 (4B93C), layer 管道 legend (4BAAF)",
+      "derivation": "All 32 non-fire-main DN200 labels (1 same-layer domestic inlet + 25 frozen archive + 6 other active non-fire utilities/notes/legend) are outside the outdoor fire hydrant main scope and must remain DN200."
+    },
+    "gate_item7_pipe_material_note": {
+      "source_files": [
+        "environment/change_requests/contractor-letter_PRJA-2021-002_pipe-materials.doc",
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/site-water_original-approved_2020-01.dxf.gz"
+      ],
+      "location": "PRJA-2021-002 item 2; sheet 给排水电气01 row 13 (Item 7); modelspace layer 0 handle 4B9BF at (76349275, 82787240) in SZS-01 General Notes section 6.1.1",
+      "derivation": "Approved Item 7 changes outdoor fire water supply pipe material in SZS-01 note 6.1.1 (handle 4B9BF) from ductile iron (球墨铸铁管) to steel-wire-mesh composite pipe (钢丝网骨架复合管); verifier accepts either in-place update or adjacent revision callout."
+    },
+    "gate_collateral_damage_zero": {
+      "source_files": [
+        "environment/drawings/site-water_original-approved_2020-01.dxf.gz"
+      ],
+      "location": "all 113 layers, all 管道* LINE/LWPOLYLINE geometry, and all 2,771 untouched TEXT/MTEXT entities in modelspace",
+      "derivation": "All non-target entities, layer table frozen states, and pipe geometry from the approved baseline drawing must remain 100% preserved."
+    },
+    "gate_eco_summary_json": {
+      "source_files": [
+        "environment/change_requests/contractor-letter_PRJA-2021-001_hydrant-main-size.doc",
+        "environment/change_requests/contractor-letter_PRJA-2021-002_pipe-materials.doc",
+        "environment/designer_response/design-review-record_above-ground_round-2_2020-08-30.xls",
+        "environment/drawings/site-water_original-approved_2020-01.dxf.gz"
+      ],
+      "location": "PRJA-2021-001, PRJA-2021-002 (items 1 & 2), sheet 给排水电气01 rows 12-14 (Items 6, 7, 8), and baseline DXF handles",
+      "derivation": "ECO register records the 11 updated fire-main handles, Item 7 target handle 4B9BF, preserved domestic inlet 2BE62 + frozen (25) + other active (6) DN200 counts, and explicitly flags PRJA-2021-002 item 1 (indoor T1/水施-T101, Review Item 8) as out of scope."
+    }
+  },
+  "unscored_values": [
+    "Unrelated 2022 as-built field modifications (Design Review Items 2-5 stormwater/sewage rerouting) not requested by contractor letters PRJA-2021-001 or PRJA-2021-002."
+  ],
+  "known_ambiguities": [
+    "Item 7 CAD drafting convention (in-place text edit of 4B9BF vs adjacent as-built revision callout): both conventions are explicitly documented in instruction.md and accepted by tests/grade.py."
+  ]
+}

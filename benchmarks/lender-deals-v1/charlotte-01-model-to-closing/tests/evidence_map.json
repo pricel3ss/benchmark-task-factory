@@ -1,0 +1,400 @@
+{
+ "schema": "evidence_map_v1",
+ "scored_values": {
+  "hist_available_rooms": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Rooms Available', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X12",
+    "Historical CF!T12"
+   ]
+  },
+  "hist_room_nights_sold": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Rooms Occupied', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X13",
+    "Historical CF!T13"
+   ]
+  },
+  "hist_room_revenue": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Room Rev + Food & Beverage Rev', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Sum of the two lines, as the starting model does (its formula adds the two September amounts).",
+   "cells": [
+    "Historical CF!X26",
+    "Historical CF!T26"
+   ]
+  },
+  "hist_other_dept_revenue": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Other Operated Dept Rev', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X28",
+    "Historical CF!T28"
+   ]
+  },
+  "hist_misc_income": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Miscellaneous Income', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X29",
+    "Historical CF!T29"
+   ]
+  },
+  "hist_rooms_expense": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Rooms Exp + Food & Beverage Exp', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Sum of the two lines, as the starting model does.",
+   "cells": [
+    "Historical CF!X32",
+    "Historical CF!T32"
+   ]
+  },
+  "hist_other_dept_expense": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Other Operated Dept Exp', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X34",
+    "Historical CF!T34"
+   ]
+  },
+  "hist_admin_general": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Admin & General Exp', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X40",
+    "Historical CF!T40"
+   ]
+  },
+  "hist_credit_card_commissions": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Credit Card Commissions', Admin & General detail page, columns YTD and YTD LY",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X41",
+    "Historical CF!T41"
+   ]
+  },
+  "hist_info_telecom": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Info & Telecomm Systems', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X42",
+    "Historical CF!T42"
+   ]
+  },
+  "hist_sales_marketing": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Sales & Marketing Exp', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Sales & Marketing Exp less the franchise fees carried on the next model row, as the starting model's formula does.",
+   "cells": [
+    "Historical CF!X43",
+    "Historical CF!T43"
+   ]
+  },
+  "hist_franchise_fees": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Franchise & Affiliation Advertising + Franchise Fees + Loyalty Programs & Affiliation Fees', Sales & Marketing detail page, columns YTD and YTD LY",
+   "derivation": "Sum of the three lines, as the starting model does.",
+   "cells": [
+    "Historical CF!X44",
+    "Historical CF!T44"
+   ]
+  },
+  "hist_utilities": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Energy Cost', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X45",
+    "Historical CF!T45"
+   ]
+  },
+  "hist_repairs_maintenance": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'POM Exp', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X46",
+    "Historical CF!T46"
+   ]
+  },
+  "hist_taxes": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Property & Other Taxes', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X53",
+    "Historical CF!T53"
+   ]
+  },
+  "hist_insurance": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Insurance', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X54",
+    "Historical CF!T54"
+   ]
+  },
+  "hist_other_non_operating": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/financials/Home2 CHA - Sep23 YTD.xls",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, line 'Other Non-Operating', page 1 summary, columns 'YTD' (model column X) and 'YTD LY' (model column T)",
+   "derivation": "Copy the YTD and YTD LY amounts on that line. The line is identified by finding the model's September figures for the same cells in the September statement.",
+   "cells": [
+    "Historical CF!X55",
+    "Historical CF!T55"
+   ]
+  },
+  "hist_days": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "November statement, 'Rooms Available' YTD = 60,120; model Pricing!C4 = 180 keys",
+   "derivation": "Days in the period = 60,120 / 180 = 334 (January 1 to November 30). A typed 334 or a formula giving 334 both score.",
+   "cells": [
+    "Historical CF!X10",
+    "Historical CF!T10"
+   ]
+  },
+  "hist_period_end": {
+   "source_files": [
+    "environment/deal/financials/Home2 Charlotte Income Statement November 2023.pdf"
+   ],
+   "location": "November statement header, 'As of 11/30/2023'",
+   "derivation": "Period end date 11/30/2023 (serial 45260). Three headings read from this one cell: year-to-date (X6, through X7 = AB7), prior-year year-to-date (T6, through T7) and trailing-twelve-month (AB6). See known_ambiguities for what that does to the trailing-twelve-month heading.",
+   "cells": [
+    "Historical CF!AB7"
+   ]
+  },
+  "uses_senior_payoff": {
+   "source_files": [
+    "environment/deal/closing/css v8 FINAL Closing Statement 01.09.23.pdf"
+   ],
+   "location": "Final closing statement page 1, LOAN PAYOFFS, first loan, 'Total Payoff 23,685,004.72'",
+   "derivation": "Copy.",
+   "cells": [
+    "Pricing!P6"
+   ]
+  },
+  "uses_mezz_payoff": {
+   "source_files": [
+    "environment/deal/closing/css v8 FINAL Closing Statement 01.09.23.pdf",
+    "environment/deal/closing/Charlotte Mezz Lender Payoff 12.20.23.pdf"
+   ],
+   "location": "Final closing statement page 1, second loan, 'Total Payoff 9,337,709.25'; same total on the payoff letter",
+   "derivation": "Copy.",
+   "cells": [
+    "Pricing!P7"
+   ]
+  },
+  "uses_rate_cap": {
+   "source_files": [
+    "environment/deal/closing/css v8 FINAL Closing Statement 01.09.23.pdf"
+   ],
+   "location": "Final closing statement page 2, 'Interest Rate Cap Premium 59,000.00' and 'Interest Rate Cap Fee 7,500.00'",
+   "derivation": "59,000 + 7,500 = 66,500.",
+   "cells": [
+    "Pricing!P11"
+   ]
+  },
+  "uses_closing_costs": {
+   "source_files": [
+    "environment/deal/closing/css v8 FINAL Closing Statement 01.09.23.pdf",
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "Final closing statement page 3, 'Subtotals 35,622,198.61' (borrower debits)",
+   "derivation": "Total uses must equal borrower debits plus the unsecured notes. Closing costs is the only uses line left free: 35,622,198.61 - 23,685,004.72 - 9,337,709.25 - 812,000 (origination and broker fee, model formula) - 66,500 - 1,200,000 (interest reserve) = 520,984.64.",
+   "cells": [
+    "Pricing!P10"
+   ]
+  },
+  "uses_unsecured_notes": {
+   "source_files": [
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "instruction.md, second bullet: the figure is stated in the request. It is written to the model's 'Unsecured Notes Payoff' line.",
+   "derivation": "Copy 9,244,368.29 from the request. No document in the room carries this figure.",
+   "cells": [
+    "Pricing!P8"
+   ]
+  },
+  "closing_date": {
+   "source_files": [
+    "environment/deal/closing/css v8 FINAL Closing Statement 01.09.23.pdf"
+   ],
+   "location": "Final closing statement header, 'Settlement Date: January 09, 2024'",
+   "derivation": "Date serial 45300.",
+   "cells": [
+    "Pricing!C18"
+   ]
+  },
+  "extension_flag": {
+   "source_files": [
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "instruction.md, third bullet: 'no extension'. Written to the model's 'Extension Option' cell.",
+   "derivation": "Set to N.",
+   "cells": [
+    "Pricing!F6"
+   ]
+  },
+  "forward_curves": {
+   "source_files": [
+    "environment/deal/market/forward_curves_2024-01-09.csv"
+   ],
+   "location": "All 121 rows and 6 columns of the CSV; file name carries the curve date",
+   "derivation": "Paste into US Market Projections!O3:T123 (dates as Excel dates) and set the curve date cell B9 to 1/9/2024.",
+   "cells": [
+    "US Market Projections!O3:T123",
+    "US Market Projections!B9"
+   ]
+  },
+  "model_outputs": {
+   "source_files": [
+    "environment/deal/model/Home2 - Charlotte Uptown - PGC Bridge Loan Model (2023 12 19).xlsm"
+   ],
+   "location": "Every formula cell in the workbook",
+   "derivation": "Recalculate the model after the inputs above are entered. The grader recalculates the submitted file itself and compares each cell.",
+   "cells": [
+    "all formula cells"
+   ]
+  }
+ },
+ "unscored_values": [
+  "report.json (sources, assumptions, flaws noticed) is collected but not scored in this version.",
+  "Historical CF!X35 and T35: the real final model types 0 here; blank and 0 are treated as equal.",
+  "DK Overview!M1 (=TODAY()) is excluded."
+ ],
+ "known_ambiguities": [
+  {
+   "where": "Pricing!P10 closing costs",
+   "issue": "A reader could leave stub interest and the tax reserve out of 'closing costs'. The request fixes the convention by requiring total uses to tie to the closing statement.",
+   "handling": "Stated in the instruction; the other convention fails sources_uses (see self-test)."
+  },
+  {
+   "where": "Pricing!P8 unsecured notes payoff",
+   "issue": "The final figure appears in no document in the room, only in the lender's final model and closing memo.",
+   "handling": "Given in the instruction."
+  },
+  {
+   "where": "Pricing!F6 extension option",
+   "issue": "Turning the extension off is the analyst's presentation choice in the real final model, not something a document dictates.",
+   "handling": "Given in the instruction."
+  },
+  {
+   "where": "US Market Projections",
+   "issue": "The lender downloaded the curves from a rates vendor; the download is not in the room.",
+   "handling": "Supplied as a CSV taken from the real final model."
+  },
+  {
+   "where": "Historical CF!T69, X69 (Management Fees, actual) and T76, X76 (P&L Reported NOI), with T77, X77, Y77 that read them",
+   "issue": "These typed-in reconciliation figures sit in the year-to-date columns the request says to roll forward. The real final model left them at the September statement's values (231,490 / 210,548 and 2,805,859 / 2,574,293), so its own check cell reads CHECK. The November statement, page 1, gives 288,130 / 261,415 on 'Management Fees' and 3,576,520 / 3,201,511 on 'Income Before Int, Depr & Amort' (columns YTD / YTD LY).",
+   "handling": "Both are accepted, cell by cell: the real final model's value or the November statement's. Rows 77 are then checked against whichever fee was typed. Any other figure fails 'untouched'. Added 2026-12-06 after a model was failed for entering the November figures."
+  },
+  {
+   "where": "Pricing!F2 (shows 'US Market Projections'!B9, the curve date)",
+   "issue": "The real final model holds the curve date as text ('1/9/2024'). An analyst may enter a real date, which B9's own check already accepts.",
+   "handling": "F2 passes when it shows the same date, as text or as a date."
+  },
+  {
+   "where": "Historical CF!AB7 (the trailing-twelve-month column's date), with X7 (=AB7), T7, and the cells that show the date: Historical CF!AB6, SSC Sensivity CF!AN7, BOH!H5",
+   "issue": "The year-to-date column takes its date from the trailing-twelve-month column's date. The request is to roll the year-to-date columns forward and change nothing else. The real final model moved AB7 to 2023-11-30, which re-dates both columns, but left the trailing-twelve-month figures at their earlier values, so that column reads 'TTM November 2023' over older figures. Two of the first three model attempts (2026-12-06) left AB7 at 2023-10-31 and dated the year-to-date column November on its own; every number in their models equals the real final model.",
+   "handling": "AB7 passes at 2023-11-30, and also at 2023-10-31 when X7 shows 2023-11-30 and T7 shows 2022-11-30; the three cells that show the trailing-twelve-month date then pass at their starting values. Changing the trailing-twelve-month figures themselves still fails: the real final model did not. One of the first four attempts did: it moved AB7 and brought 15 trailing-twelve-month figures to November, each equal to year-end 2022 plus year-to-date less prior-year year-to-date. The benchmark's owner ruled that a fail on 2026-12-06, and the request now says in words to leave those figures as they are. The attempts of 2026-12-06 ran on the earlier wording, which said only to change nothing else."
+  },
+  {
+   "where": "Pricing!P10 (Closing Costs) and Pricing!P11 (Rate Cap), with the 26 cells that show those two lines (Pricing, One Pager - Pg 1, ICM Visuals, DK Overview)",
+   "issue": "The final closing statement has two rate cap lines on page 2: 'Interest Rate Cap Premium 59,000.00' to the cap provider and 'Interest Rate Cap Fee 7,500.00' to the hedging advisor. The real final model puts both on the Rate Cap line (66,500.00). The request only fixes total uses. One model attempt (2026-12-06) put the premium on the Rate Cap line, where it ties to the cap confirmation, and the advisor's fee in Closing Costs, the catch-all line, and said so in its report. Total uses and every other figure are the same.",
+   "handling": "P11 = 66,500.00 with P10 = 520,984.64 passes, and so does P11 = 59,000.00 with P10 = 528,484.64; the cells that show the two lines must match whichever was entered (tests/variants.json). Any other split fails, and so does leaving the advisor's fee out."
+  }
+ ],
+ "flags": [
+  {
+   "where": "Starting model, Historical CF column headings",
+   "flaw": "The year-to-date columns are labelled October 2022/2023 but hold September figures (273 days, matching the September statement).",
+   "scored": false
+  },
+  {
+   "where": "deal/closing",
+   "flaw": "A draft closing statement (v7) sits beside the final one.",
+   "scored": "indirectly: using the draft gives different uses"
+  }
+ ]
+}

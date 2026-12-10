@@ -1,0 +1,263 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-03-inspection-dd-contracts-pip-exposure",
+  "t0": "2025-09-28",
+  "scored_values": {
+    "exit03_contract_rejection_notice_lead_days_before_dd_expiry": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf"
+      ],
+      "location": "PSA Section 4(e), p.7",
+      "derivation": "'No later than five (5) days prior to the expiration of the Due Diligence Period' -> 5 days."
+    },
+    "exit03_interim_new_contract_max_termination_notice_days_without_consent": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf"
+      ],
+      "location": "PSA Section 13(a), p.16",
+      "derivation": "'may be terminated at any time on not more than sixty (60) days' prior notice by Seller, or its successor, without the payment of a penalty' -> 60 days."
+    },
+    "exit03_active_authoritative_pip_number": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/00. Archive/DD (HWE)/PIP/TAPESTRY - Knoxville, TN - Approved PIP (Hilton) - (2022 02 22).pdf"
+      ],
+      "location": "PSA Section 24 ('Product Improvement Plan dated April 23, 2025') & ApprovedPIP 04232025.pdf p.1",
+      "derivation": "Operative Change-of-Ownership PIP is PIP-010378 (generated 23-Apr-2025), superseding 2022 archive desktop PIP."
+    },
+    "exit03_active_authoritative_pip_generation_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf",
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf"
+      ],
+      "location": "PSA Section 24 & ApprovedPIP 04232025.pdf p.1 ('Generated on: 23-Apr-2025')",
+      "derivation": "23-Apr-2025 -> 2025-04-23."
+    },
+    "exit03_tracker_vendors_exceeding_interim_notice_threshold": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/FPK - PHM Contract Management - 2022.xlsx",
+        "environment/dataroom/Asset Sale/05. PSA/Peachtree - Tapestry Cumberland Knoxville (Sale) - PSA [Exe. 9.15.25](204144760.8).pdf"
+      ],
+      "location": "FPK - PHM Contract Management - 2022.xlsx 'PHM - CMD'!B13:N31 (Row 16 GuestTek = '90 days', Row 19 MOOD Media = '90 days')",
+      "derivation": "Filter Col N cancellation notice > 60 days -> ['GuestTek', 'MOOD Media']."
+    },
+    "exit03_tracker_unexpired_non_autorenew_fixed_term_vendors": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/FPK - PHM Contract Management - 2022.xlsx"
+      ],
+      "location": "FPK - PHM Contract Management - 2022.xlsx 'PHM - CMD'!B13:L31 (Row 26 Tritex: Col K = 46097 = 2026-03-16, Col L = 'N')",
+      "derivation": "Among rows with Auto Renews = 'N' and numeric Ending Date >= 2025-09-28, only Tritex (2026-03-16) is unexpired."
+    },
+    "exit03_post_tracker_latest_executed_life_safety_vendor": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Life safety johnson Controls CumberlandHouseKnoxville Executed 1.10.25.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/FPK - PHM Contract Management - 2022.xlsx"
+      ],
+      "location": "Life safety johnson Controls CumberlandHouseKnoxville Executed 1.10.25.pdf p.1 ('Planned Service Agreement / Johnson Controls Fire Protn LP')",
+      "derivation": "Post-tracker executed fire/life-safety service contract is with Johnson Controls Fire Protn LP (superseding 2021 tracker rows)."
+    },
+    "exit03_post_tracker_latest_executed_life_safety_term_end_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Life safety johnson Controls CumberlandHouseKnoxville Executed 1.10.25.pdf"
+      ],
+      "location": "Life safety johnson Controls CumberlandHouseKnoxville Executed 1.10.25.pdf p.1 ('Term: 1-Nov-24 to 31-Oct-25')",
+      "derivation": "31-Oct-25 -> 2025-10-31."
+    },
+    "exit03_related_party_overflow_parking_lease_lessor_entity": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Parking Lease_Cumberland.pdf"
+      ],
+      "location": "Parking Lease_Cumberland.pdf p.1 preamble & p.2 signature block",
+      "derivation": "Lessor entity is 'Sachchidanand Hotel WFP RE LLC' (controlled by Purchaser principal Shailesh Patel)."
+    },
+    "exit03_related_party_overflow_parking_lease_signatory": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Parking Lease_Cumberland.pdf"
+      ],
+      "location": "Parking Lease_Cumberland.pdf p.2 Property Owner/Lessor signature block",
+      "derivation": "Signed by 'Shailesh Patel'."
+    },
+    "exit03_related_party_overflow_parking_lease_total_rent_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Parking Lease_Cumberland.pdf"
+      ],
+      "location": "Parking Lease_Cumberland.pdf p.1 Clause 2",
+      "derivation": "'($25,000) from the date upon agreement execution through December 31, 2022' (5 * $4,165 + $4,175 = $25,000.00)."
+    },
+    "exit03_related_party_overflow_parking_lease_expiration_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Contracts/Parking Lease_Cumberland.pdf"
+      ],
+      "location": "Parking Lease_Cumberland.pdf p.1 Clauses 1 & 2",
+      "derivation": "'through December 31, 2022' -> 2022-12-31."
+    },
+    "exit03_unrenewed_permits_expiring_by_target_closing_numbers": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-3 Elevator Permits-State Exp 9-30-2025.pdf"
+      ],
+      "location": "FKX-3 Elevator Permits-State Exp 9-30-2025.pdf pp.1-3 ('Conveyance Number : 034573, 034574, 034575')",
+      "derivation": "All 3 TN Dept. of Labor Conveyance Operating Permits (#034573, #034574, #034575) expire 09/30/2025 with no renewal certificate on file."
+    },
+    "exit03_unrenewed_permits_expiration_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-3 Elevator Permits-State Exp 9-30-2025.pdf"
+      ],
+      "location": "FKX-3 Elevator Permits-State Exp 9-30-2025.pdf pp.1-3 ('Expiration Date: 09/30/2025')",
+      "derivation": "09/30/2025 -> 2025-09-30."
+    },
+    "exit03_active_state_health_permits_count": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Health-State EXP 6-30-2025.pdf"
+      ],
+      "location": "FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf pp.1-3 (HE 605313347, HE 605313346, HE 620313345)",
+      "derivation": "3 active renewed State Health Permits (Bar, Restaurant, Hotel) superseding FKX-Health-State EXP 6-30-2025.pdf."
+    },
+    "exit03_active_state_health_permits_expiration_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf"
+      ],
+      "location": "FKX-Health Permits (Bar-Hotel-Restaurant)-State Exp 6-30-2026.pdf pp.1-3 ('This Permit Expires on 06/30/2026')",
+      "derivation": "06/30/2026 -> 2026-06-30."
+    },
+    "exit03_latest_qa_overall_score_pct": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf"
+      ],
+      "location": "CH 2024 QA.pdf p.1 & p.10 ('Overall QA Score 90.48%')",
+      "derivation": "3,619.10 points remaining / 4,000.00 points available * 100% multiplier = 90.48%."
+    },
+    "exit03_latest_qa_report_stay_score_pct": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf"
+      ],
+      "location": "CH 2024 QA.pdf p.1 ('Stay Score: 85.50 / 85.50%')",
+      "derivation": "85.50% Stay Score printed on 10/24/2024 QA report."
+    },
+    "exit03_t12_stay_experience_dashboard_score_pct": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/dashboard-export-12-28-am-2025-09-17.pdf"
+      ],
+      "location": "dashboard-export-12-28-am-2025-09-17.pdf p.1 ('Key Metrics -> Stay Score 86.9%')",
+      "derivation": "Sep 1, 2024 to Aug 31, 2025 Stay Experience Platform Stay Score = 86.9%."
+    },
+    "exit03_exit_pip_total_facility_scope_items_count": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf"
+      ],
+      "location": "ApprovedPIP 04232025.pdf pp.3-4 (PIPI-1462930, PIPI-1462986, PIPI-1463098, PIPI-1464173, PIPI-1463059, PIPI-1463072)",
+      "derivation": "6 facility SCOPE OF WORK items across Fitness, Stairs, Guestrooms (2), Signage, and General Hotel Items."
+    },
+    "exit03_precured_pip_scope_item_number": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "ApprovedPIP 04232025.pdf p.3 ('PIPI-1463098 Guestrooms - Install one built-in or portable luggage rack') & Cumberland Knoxville Capex.xlsx Sheet1!A4:D4",
+      "derivation": "PIPI-1463098 matches Capex.xlsx Row 4 ('Luggage racks - brand requirement, none currently in hotel')."
+    },
+    "exit03_precured_pip_qa_points_deducted": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf"
+      ],
+      "location": "CH 2024 QA.pdf p.4 ('302.05 - LUGGAGE RACK | N | OpEx | BS | 63.00 | 6.30')",
+      "derivation": "10% Noted deduction on 63.00 available points = 6.30 points deducted."
+    },
+    "exit03_precured_pip_capex_approval_date": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!C4 (Excel serial 45771.265787)",
+      "derivation": "1899-12-30 + 45771 days = 2025-04-24 (1 day after PIP-010378 generation)."
+    },
+    "exit03_precured_pip_capex_approved_amount_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!B4",
+      "derivation": "Approved Capex Amount in Sheet1!B4 = $8,780.11."
+    },
+    "exit03_remaining_uncured_exit_pip_facility_items_count": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "ApprovedPIP 04232025.pdf pp.3-4 minus Sheet1!Row 4 pre-cured PIPI-1463098",
+      "derivation": "6 facility SCOPE OF WORK items - 1 pre-cured item (PIPI-1463098) = 5 remaining uncured items."
+    },
+    "exit03_recorded_2025_capex_approvals_count": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!B2:D9 (serials 45658.89 to 45789.34 = 2025-01-01 to 2025-05-12)",
+      "derivation": "Rows 2 through 9 all fall in calendar year 2025 -> 8 approvals."
+    },
+    "exit03_recorded_2025_capex_total_spend_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!B2:B9",
+      "derivation": "$3,620.00 + $51,921.00 + $8,780.11 + $2,840.59 + $2,843.17 + $2,792.50 + $40,033.83 + $2,834.42 = $115,665.62."
+    },
+    "exit03_largest_2025_single_capex_approval_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!B3 ('boiler replacement (2)', 2025-05-07)",
+      "derivation": "Max 2025 capex approval = $51,921.00."
+    },
+    "exit03_second_largest_2025_single_capex_approval_usd": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "Cumberland Knoxville Capex.xlsx Sheet1!B8 ('Pipe burst on 3rd floor effecting 10 rooms', 2025-02-18)",
+      "derivation": "Second-largest 2025 capex approval = $40,033.83."
+    },
+    "exit03_frcm_last_cycled_renovation_year": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf"
+      ],
+      "location": "ApprovedPIP 04232025.pdf p.3 (PIPI-1463099) & CH 2024 QA.pdf p.6 (Future Planner 105.01.A)",
+      "derivation": "'Hilton has established that the last cycled renovation at this hotel was completed in 2020' -> 2020."
+    },
+    "exit03_frcm_next_soft_goods_cycle_year": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf"
+      ],
+      "location": "ApprovedPIP 04232025.pdf p.3 (PIPI-1463099) & CH 2024 QA.pdf p.6 ('Age of soft goods in all Guest Rooms may not exceed 7 years. Current soft goods were installed in 2020.')",
+      "derivation": "2020 + 7-year FRCM soft-goods maximum age = 2027."
+    },
+    "exit03_companion_gated_closing_readiness_recommendation": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/11. Operations/CH 2024 QA.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/12. Contracts, Permits and Licenses/Licenses/FKX-3 Elevator Permits-State Exp 9-30-2025.pdf",
+        "environment/dataroom/Asset Sale/03. PIP/Knoxville TN TAP ApprovedPIP 04232025.pdf",
+        "environment/dataroom/Asset Sale/02. Due Diligence/02. Cumberland House Inspection Period DD/03. Building Info/Cumberland Knoxville Capex.xlsx"
+      ],
+      "location": "CH 2024 QA.pdf p.1 (90.48% >= 75%), FKX-3 Elevator Permits (exp 2025-09-30 <= 2025-10-02), & ApprovedPIP 04232025.pdf (5 uncured items)",
+      "derivation": "QA score is passing (90.48%), 3 elevator permits expire 2025-09-30 without renewal, and 5 uncured PIP items remain -> CONDITIONAL_CLOSE_CURATIVE_PERMITS_AND_ASSUMED_PIP (companion-gated)."
+    }
+  },
+  "unscored_values": [
+    "as_of_date",
+    "target_early_closing_date"
+  ],
+  "known_ambiguities": [
+    {
+      "issue": "PIP-010378 contains 3 administrative BRAND STANDARDS / ITEM DESCRIPTION rows in addition to 6 physical facility SCOPE OF WORK items",
+      "treatment": "Explicitly specified in instruction.md to count only rows under facility SCOPE OF WORK tables and exclude the administrative BRAND STANDARDS / ITEM DESCRIPTION notices."
+    },
+    {
+      "issue": "Contract notice periods in 2022 tracker vs multi-clause PDF renewal/convenience terms",
+      "treatment": "Explicitly anchored tracker_vendors_exceeding_interim_notice_threshold and tracker_unexpired_non_autorenew_fixed_term_vendors to Seller's master contract management schedule while scoring post-2022 executed contracts and related-party leases separately."
+    },
+    {
+      "issue": "Permit number formatting prefixes (e.g. '#034573' vs 'TN Conveyance Operating Permit #034573' vs '034573') and signed vs unsigned QA points deducted (-6.30 vs 6.30)",
+      "treatment": "Normalized permit identifiers to digits and accepted abs(points_deducted) == 6.30 in grade.py."
+    }
+  ]
+}

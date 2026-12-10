@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = ["/workspace/output/model_final.xlsm", "/workspace/report.json"]
+
+[task]
+name = "lender-deals-v1/charlotte-01-model-to-closing"
+
+[metadata]
+benchmark = "lender-deals-v1"
+task_id = "charlotte-01-model-to-closing"
+task_type = "deterministic"
+world_id = "charlotte-hotel-bridge-loan"
+human_role = "Credit analyst at a real-estate bridge lender"
+economic_value_rationale = "Bringing a 28,000-formula underwriting model to its final, as-closed version: re-spreading the borrower's latest income statement into the lender's categories, tying sources and uses to the title company's closing statement, and refreshing rates, without disturbing anything else. The final model feeds the closing credit memo and the loan's servicing set-up; a wrong input misstates debt yield, coverage and the equity the sponsor left in."
+human_time_estimate_min = 120
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800
+cpus = 2
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

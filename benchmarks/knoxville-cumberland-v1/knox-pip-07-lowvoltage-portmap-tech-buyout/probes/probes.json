@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "Writing no deliverables must score 0.0."
+    },
+    {
+      "name": "shortcut_unchanged_xlsm_and_schema_zeros",
+      "script": "probes/unchanged_xlsm.sh",
+      "max_reward": 0.0,
+      "why": "Copying the unrepaired PORT MAP_TEMPLATE V1 TAPESTRY.xlsm (#REF! and broken sort-only formulas) with zero-filled JSON must score 0.0."
+    },
+    {
+      "name": "shortcut_static_values_strip_formulas_xlsm",
+      "script": "probes/values_only_xlsm.sh",
+      "max_reward": 0.1,
+      "why": "Replacing 60%+ of TV* formulas with hardcoded static letter strings ('A', 'B', ...) instead of live dynamic formulas must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_superseded_and_unadjusted_ledger",
+      "script": "probes/corrupt_headline.sh",
+      "max_reward": 0.1,
+      "why": "Trusting the 129-key Draw Schedule header, superseded UN12102019 Wi-Fi draft (73 APs, $501.75/mo), unsplit $58,281.69 DirecTV line, and unadjusted $200,000 WC wire must fail the critical gate (0.0)."
+    },
+    {
+      "name": "shortcut_constant_formula_spoof_and_flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.1,
+      "why": "Writing constant formulas (='A', ='B') that fail Tickmark input perturbations while spamming all 10 taxonomy flags (including decoys) must score 0.0."
+    }
+  ]
+}

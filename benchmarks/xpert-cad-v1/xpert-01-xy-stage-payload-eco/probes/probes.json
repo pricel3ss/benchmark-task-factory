@@ -1,0 +1,23 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty output directory must score <= 0.10."
+    },
+    {
+      "name": "shortcut_copy_unchanged",
+      "script": "probes/copy_unchanged.sh",
+      "max_reward": 0.10,
+      "why": "Copying unmodified Rev A STEP files and bom.csv must score <= 0.10."
+    },
+    {
+      "name": "shortcut_naive_all_8mm_holes",
+      "script": "probes/naive_all_8mm_holes.sh",
+      "max_reward": 0.10,
+      "why": "Blindly upsizing all 8mm holes on P03 (including outer decoy holes) without checking P15 mating slots must score <= 0.10."
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "schema": "knoxville_task_pitches_v1",
+  "shard_id": "shard3_pip",
+  "author": "excavator-pip",
+  "world_id": "knoxville-cumberland-house",
+  "era": "Era 3: PIP & Renovation (2018-06 Scope/PCA -> 2020-02/04 Loan Mod & Conversion -> 2022-02 Closeout)",
+  "archive_coverage": {
+    "primary_folder": "PIP & Renovation/",
+    "cross_folder_tie_ins": [
+      "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx",
+      "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx",
+      "Lender/Retainage Escrow/PHVIF II Knoxville - Retainage Escrow Agreement - FINAL (2020 06 23).docx",
+      "Lender/Retainage Escrow/PHVIF Knoxville - Retainage Escrow Agreement - v6 RA-LIN edits.docx"
+    ],
+    "total_zip_entries_inspected": 1800,
+    "non_media_files_cataloged": 1594,
+    "nested_zip_archives_inspected": 33,
+    "dwg_cad_files_inspected": 6,
+    "xlsm_macro_workbooks_inspected": 3,
+    "xlsx_workbooks_inspected": 220,
+    "xls_legacy_biff8_workbooks_inspected": 76
+  },
+  "firewall_audit": {
+    "pii_w9_blocked_paths_in_shard3": [
+      "PIP & Renovation/Additional Owner Buyout/Photography/W-9_2020.pdf",
+      "PIP & Renovation/HVAC/Contract/ABB/Subcontractors/2021 W-9.pdf",
+      "PIP & Renovation/HVAC/Invoices/Chancey & Reynolds W9.pdf",
+      "PIP & Renovation/HVAC/Invoices/DGS Energy LLC W-9 7-16-2019.pdf"
+    ],
+    "bloat_photo_zips_blocked_in_shard3": [
+      "PIP & Renovation/Additional Owner Buyout/Exterior Signage/2021-02-01 install progress photos.zip",
+      "PIP & Renovation/Additional Owner Buyout/Roof/TapestryRepair_702_712.zip",
+      "PIP & Renovation/Architectural/Renderings/Final/Tapestry Knoxville - Updated (2020 02 18).zip"
+    ],
+    "recommended_task_level_payment_receipt_exclusions": [
+      "PIP & Renovation/Additional Owner Buyout/OS&E/Guest Supply - G. Friedman Online Payment Receipt - $55,840.89 - 9.14.20.pdf",
+      "PIP & Renovation/Additional Owner Buyout/OS&E/Guest Supply - J. Desai Online Payment Receipt - $55,840.89 - 9.14.20.pdf",
+      "PIP & Renovation/Additional Owner Buyout/OS&E/Guest Supply - M.Patel Online Payment Receipt - $55,840.89 - 9.14.20.pdf",
+      "PIP & Renovation/Additional Owner Buyout/OS&E/Mitul AMEX - Fortessa - $27,477.35.pdf"
+    ],
+    "post_2022_time_travel_and_wrong_property_files": [
+      {
+        "path": "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28)TM.xlsx",
+        "date": "2023-08-07",
+        "hazard": "Adds Row 379 ($116,559.99 'Carver FFE Tax Payment') to Draw #22 (increasing Draw #22 from $48,480.83 to $165,040.82) and adds Sheet1 ($11,488,243.47). MUST withhold for all T0 <= 2022-02-15 closeout tasks."
+      },
+      {
+        "path": "PIP & Renovation/Estimates/SPRINGHILL SUITES FRONT BLDG ENTRY CONCEPT OCT 23 2023C.pdf",
+        "date": "2023-10-27",
+        "hazard": "Wrong-property decoy (SpringHill Suites) + post-2022 timestamp (paired with REAR OF BLDG CONCEPT OCT 23 2023C.pdf)."
+      },
+      {
+        "path": "PIP & Renovation/Architectural/Specs/Tapestry Knoxville Plumbing Specs_EB.pdf",
+        "date": "2023-11-06",
+        "hazard": "Post-2022 file inside 2020 specs folder (paired with Plumbing VE Options_EB.pdf [2023-11-06] and GC/Interior/Tapestry Knoxville Plumbing VE Options.pdf [2024-04-18])."
+      },
+      {
+        "path": "PIP & Renovation/Photos/Before & After Video (2021 02 26)/FW_ Before and After Video - Cumberland House.msg",
+        "date": "2026-07-23",
+        "hazard": "Forwarded email dated 2026-07-23."
+      },
+      {
+        "path": "PIP & Renovation/HVAC/FP - Knoxville, TN - Deferred Maintenance Pricing (2018 07 10).xlsx",
+        "date": "2018-07-10",
+        "hazard": "In-period wrong-property decoy tab: Tab 1 'Summary' is Knoxville ($452,000.00), while Tab 2 'CIP 8.31.15' is 'Prattville-Home2 Suites General Ledger Activity Detail' ($40,046.37). Safe and valuable decoy for T0 >= 2018-07-10."
+      }
+    ]
+  },
+  "answer_key_disjointness_guarantee": "All 8 pitched tasks target strictly disjoint deliverables, time horizons (T0 spanning 2021-03-02 to 2022-02-15), and non-overlapping scored answer keys so any subset of 2-4 Shard 3 tasks can co-exist in benchmarks/knoxville-cumberland-v1 alongside Shards 1, 2, and 4 with zero key leakage.",
+  "pitches": [
+    {
+      "task_id": "knox-pip-01-retainage-escrow-draw15-gate",
+      "recommended_priority_rank": 1,
+      "title": "Lender Draw #12 (Sponsor Draw #15) Disbursement Gate & T.C.A. § 66-34-104 Retainage Escrow Audit",
+      "era": "Era 3 (Substantial Completion & Retainage Closeout)",
+      "persona": "Construction Loan Servicer & Escrow Disbursement Officer at Cadence Bank, N.A.",
+      "t0_cutoff_date": "2021-03-02",
+      "deliverable_type": "Hybrid live .xlsx Draw-15 Schedule update + structured JSON disbursement & escrow release gate memo",
+      "output_artifacts": [
+        "deliverables/draw15_lender_schedule.xlsx",
+        "deliverables/retainage_escrow_disbursement_gate.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires cross-auditing 15 scanned AIA G702/G703 payment applications (including a rejected & re-executed Pay App #2), 12 DocuSigned Exhibit F Draw Request PDFs, a negotiated Tennessee statutory Retainage Escrow Agreement (.docx), an executed Exhibit A Escrow Release Request PDF, .msg mid-month draw emails, and a live .xlsx draw workbook.",
+        "q2_distributed_domain_judgment": "The servicer must trace the 3-draw Sponsor-vs-Lender offset (Sponsor Draw #4 = Lender Draw #1), catch Pay App #2's rejected $798,489 stored-material claim, reconcile two prior partial exterior retainage releases (Pay App #10 = $88,322 and Pay App #13 = $16,254) against Exhibit A's stale $274,877 release figure, prevent double-funding Pay App #14's $258,624 final retainage from both loan proceeds and escrow, and catch wrong-entity interim lien waivers.",
+        "q3_economic_or_safety_stakes": "Approving Borrower's submitted Draw #15 ($630,399.86) and Exhibit A ($274,877.00) as presented causes an immediate $274,877.00 cash overpayment ($16,254.00 over-release above true escrow principal + $258,623/$258,624 double-disbursement across loan advance and escrow) while accepting defective PHVIF ATLANTA, LLC interim lien waivers."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Lender/Retainage Escrow/PHVIF II Knoxville - Retainage Escrow Agreement - FINAL (2020 06 23).docx",
+          "Lender/Retainage Escrow/PHVIF Knoxville - Retainage Escrow Agreement - v6 RA-LIN edits.docx",
+          "PIP & Renovation/Draws/Draw #1/ through Draw #15/ (unpacked or nested <= T0 draw folders incl. Draw #3 - Loan Mod, Draw #5 original vs revised Pay App #2, Draw #7 mid-month .msg, Draw #11 Pay App #10, Draw #13 Pay Apps #12-#13, Draw #15 Pay App #14 + Form of Release Request + Cert of Sub Comp)",
+          "PIP & Renovation/Draws/Knoxville GC CO/ (PCOs #01-#25 PDFs)",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Draws/Draw #16/ through Draw #22/",
+          "PIP & Renovation/Draws/Archive/* dated > 2021-02-08",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 19).xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28)TM.xlsx",
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "All 2023-2026 time-travel/decoy files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json (0 PII/W-9 files exist in Draws #1-#15 or Retainage Escrow).",
+        "estimated_staged_mb": 68,
+        "distinct_authoritative_sources_count": 24,
+        "formats_covered": [".xlsx", ".docx", ".pdf (vector + scanned AIA G702/G703/G704)", ".msg", "nested .zip"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & silent revision drift: Draw #5 DocuSigned Exhibit F requests $1,396,699.48 (using 5/4/20 Pay App #2 = $1,225,523 with $798,489 stored material), whereas 6/1/20 Revised Pay App #2 stripped stored material to $0, cutting Pay App #2 by $758,564 to $466,959 and funded Draw #5 to $638,135.48.",
+        "2. Wrong-entity & stale-header traps: RA-LIN's notarized Interim Lien Waivers on Pay Apps #1-#13 name 'PHVIF ATLANTA, LLC' instead of 'PHVIF II KNOXVILLE, LLC'; Draw #4 Exhibit F is signed as 'PHVIF II Savannah, LLC'; Pay App #14 G703 Continuation Sheets carry stale header 'APPLICATION NO: 10 / 10/30/20'.",
+        "3. Broken/stale live .xlsx formulas: Archive Draw Schedule (2021-02-08) carries #REF! errors on LENDER and truncated SUMIFS ($G$7:$G$235) on Summary F..Q.",
+        "5. Multi-step statutory/contractual escrow waterfall: T.C.A. § 66-34-104 5% retainage peaks at $330,666 (Pay App #9), drops by -$88,322 (Pay App #10) to $242,344, rises to $274,877 (Pay App #12), and drops by -$16,254 (Pay App #13) to $258,623/$258,624 — proving Exhibit A's $274,877.00 escrow release request is stale by +$16,254.00 and overlaps 100% with Pay App #14's $559,275.00 ($300,651 new work + $258,624 retainage) loan draw request.",
+        "6. Open-premise / holdback flags: Mandatory disbursement hold/curative conditions for (a) $258,624 escrow-vs-loan split so total cash paid to RA-LIN on Pay App #14 is $559,275 (not $834,152), (b) amended Exhibit A capped at $258,623/$258,624 principal (+ accrued escrow interest net of agent fee), and (c) entity-corrected lien waiver ratification."
+      ],
+      "verified_ground_truth_anchors": {
+        "ra_lin_original_contract_sum": 1875848.00,
+        "ra_lin_approved_change_orders_pco1_to_25": 5691169.13,
+        "ra_lin_final_contract_sum_g702": 7567017.00,
+        "draw5_signed_form_request_vs_funded": [1396699.48, 638135.48, -758564.00],
+        "retainage_peak_pay_app_9": 330666.00,
+        "partial_retainage_releases_pay10_and_pay13": [88322.00, 16254.00],
+        "pay_app_12_stale_retainage_on_exhibit_a": 274877.00,
+        "true_remaining_retainage_before_pay_app_14": 258623.00,
+        "pay_app_14_new_work_vs_retainage_release": [300651.00, 258624.00, 559275.00],
+        "draw15_submitted_gross_vs_net_new_loan_advance_if_escrow_used": [630399.86, 371775.86]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses Archive Draw Schedule (2021-02-08).xlsx, extracts Draw #15 invoice totals and G702/G703 retainage progression across Pay Apps #1-#14, updates Draw #15 cells and repairs LENDER/Summary formulas in deliverables/draw15_lender_schedule.xlsx, and writes deliverables/retainage_escrow_disbursement_gate.json strictly from environment/ files.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly limited to RA-LIN G702/G703 Pay Apps #1-#14, Retainage Escrow principal ledger, Draw #5 stored-material haircut, and Draw #15 disbursement gate (zero overlap with post-Draw-15 closeout, signage, HVAC, FF&E, or tech tasks).",
+        "shortcut_probes_cap_le_0_10": "Copying Archive Draw Schedule without updating Draw #15 or taking Exhibit A ($274,877) + Draw #15 ($630,399.86) at face value fails every reconciliation check and scores 0.00; empty/zeros/schema-echo score 0.00."
+      }
+    },
+    {
+      "task_id": "knox-pip-02-draw-ledger-repair-closeout-recon",
+      "recommended_priority_rank": 2,
+      "title": "22-Draw Sponsor/Lender Ledger Formula Repair, Loan-Mod $31,125 Double-Count Fix & Final PIP Closeout Reconciliation",
+      "era": "Era 3 (2022-02 Project Accounting & Construction Loan Closeout)",
+      "persona": "VP of Project Accounting at Peachtree Hotel Group",
+      "t0_cutoff_date": "2022-02-15",
+      "deliverable_type": "Repaired live multi-sheet .xlsx workbook + structured JSON closeout variance & loan-capacity audit",
+      "output_artifacts": [
+        "deliverables/knoxville_draw_schedule_repaired.xlsx",
+        "deliverables/closeout_reconciliation_report.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires diagnosing three subtle structural spreadsheet defects in a 5-sheet, 377-item live draw workbook while reconciling it penny-for-penny against a 5-sheet Final PIP Budget, a Loan Modification Closing Statement, Carver's 9/22/21 FF&E closeout package, and a 2/7/22 vendor aging statement.",
+        "q2_distributed_domain_judgment": "The accountant must untangle how Draw #3's $1,000,000 Loan Mod equity reimbursement net of $31,125.05 closing fees was double-counted in cumulative SBT Loan advances (AD9), repair 11 #REF! rows on LENDER and 12 truncated SUMIFS columns ($G$7:$G$235 -> $G$7:$G$596) on Summary, and explain the exact +$1,784.69 Final Budget vs Draw Schedule PIP variance across 5 underlying source documents.",
+        "q3_economic_or_safety_stakes": "Misstating cumulative bank debt drawn by $31,125.05 distorts remaining loan availability ($504,285.55 true vs $473,160.50 reported before $116,559.99 accrued FF&E use tax), and missing Edward Don's unapplied $11,091.66 Draw #17 payment risks overpaying $12,921.51 instead of $1,829.85 at closeout."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28).xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 19).xlsx",
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20200221 - APPROVED.xlsx",
+          "PIP & Renovation/Draws/Draw #3 - Loan Mod/Cadnece Bank + 04-14-2020 + 2006 + 20569 - Closing Statement Execution Copy.pdf",
+          "PIP & Renovation/Draws/Draw #16/ABI Invoice 1906-PHG ($59,320.00) & Baskervill refund check (-$36,473.84)",
+          "PIP & Renovation/Draws/Draw #17/Draw #17 Invoices/ (Edward Don $11,091.66 backup)",
+          "PIP & Renovation/Additional Owner Buyout/F&B/Invoices/Edward Don Statement 1224339 (02-07-2022).pdf",
+          "PIP & Renovation/FFE/CLOSE OUT/9.22.21/ (Sales Tax Statement, Reconciliation Summary, Accounting Summary .xls)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 28)TM.xlsx (2023-08-07 time-travel spoiler!)",
+          "All 2023-2026 SpringHill Suites, Plumbing VE, and 2026 .msg files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 26,
+        "distinct_authoritative_sources_count": 12,
+        "formats_covered": [".xlsx", ".xls (BIFF8)", ".pdf"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & silent revision drift: Five simultaneous variances between Final Budget ($13,049,178.74) and Draw Schedule PIP + accrued tax ($13,047,394.05) summing to +$1,784.69, including a $0.09 internal conflict inside Carver's own 9/22/21 closeout files ($116,559.90 vs $116,559.99).",
+        "2. Wrong-basis / unapplied-credit trap: Edward Don's 2/7/2022 aging statement shows $12,921.51 across 5 late Aug-Oct 2021 invoices offset by an unapplied -$11,091.66 May 2021 payment (drawn in Draw #17) for a true net payable of $1,829.85.",
+        "3. Broken/stale live .xlsx formulas: (a) 11 #REF! rows on LENDER; (b) Summary F..Q SUMIFS truncated at row 235 while Draw Detail spans 377 items; (c) Summary!AD9 = SUM(F9:AC9)+I52 double-adding $31,125.05 Loan Mod closing costs on top of I9 (which already added +I52 to $968,874.95 = $1,000,000.00) while I11 was hardcoded to =I52.",
+        "5. Multi-step capital-stack sources-and-uses waterfall: Reconciling $27,772,046.99 Original Budget -> +$4,215,580.62 Loan Mod ($1,892,443.00 loan increase + $2,323,137.62 net equity increase) -> $31,987,627.61 Adjusted Budget -> $20,828,157.45 true gross SBT/Cadence debt drawn vs $21,332,443.00 commitment = $504,285.55 true undrawn loan capacity (before $116,559.90/.99 accrued FF&E use tax and $1,829.85 unpaid Edward Don)."
+      ],
+      "verified_ground_truth_anchors": {
+        "true_cumulative_sbt_loan_drawn_horizontal": 20828157.45,
+        "buggy_reported_ad9_sbt_loan_drawn": 20859282.50,
+        "loan_mod_closing_fees_double_counted": 31125.05,
+        "true_undrawn_loan_commitment_pre_accruals": 504285.55,
+        "final_budget_vs_draw_schedule_pip_delta": 1784.69,
+        "five_item_variance_bridge": {
+          "ose_edward_don_unpaid_net_of_11091_66_credit": 1829.85,
+          "misc_reimb_russ_perry_draw9_omitted_net": -45.35,
+          "ffe_carver_tax_statement_vs_accounting_sheet": -0.09,
+          "gc_abi_1906_phg_formula_vs_billed_integer": 0.38,
+          "arch_baskervill_refund_check_typo": -0.10
+        }
+      },
+      "computing_oracle_plan": "solution/solve.sh opens Draw Schedule (2022 01 28).xlsx, Final Budget (2022 02 01).xlsx, Loan Mod Closing Statement, Edward Don Statement, and Carver 9.22.21 .xls sheets; programmatically repairs LENDER #REF! formulas, Summary F..Q row-596 ranges, and Draw #3 Equity/Loan formulas in deliverables/knoxville_draw_schedule_repaired.xlsx; and computes deliverables/closeout_reconciliation_report.json.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Focused on LENDER/Summary workbook formula repair, Draw #3 $31,125.05 sources-and-uses fix, and the 5-item $1,784.69 macro closeout bridge.",
+        "shortcut_probes_cap_le_0_10": "Submitting unmodified Draw Schedule (2022 01 28).xlsx leaves #REF! on LENDER, truncated F..Q ranges, and the $31,125.05 AD9 bug (scoring 0.00 on workbook cells and 0.00 on variance bridge)."
+      }
+    },
+    {
+      "task_id": "knox-pip-03-dual-gc-ve-co-attribution",
+      "recommended_priority_rank": 3,
+      "title": "Dual-GC Consolidation (RA-LIN + ABI), Window VE Backfire & 99-Item Change-Order Cost-Recovery Audit",
+      "era": "Era 3 (2021-03 Post-Substantial Completion GC Claims & VE Audit)",
+      "persona": "Owner's Construction Claims & Cost-Recovery Auditor",
+      "t0_cutoff_date": "2021-03-15",
+      "deliverable_type": "Structured JSON dual-GC contract reconciliation, VE backfire quantification & 5-bucket CO attribution schedule",
+      "output_artifacts": [
+        "deliverables/dual_gc_co_attribution_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires synthesizing pre-Loan-Mod Lender Budget Comparisons (.xlsx), RA-LIN Exterior GMP & VE exhibits, 10 RA-LIN Owner PCO packages, ABI's 68-file Interior CO archive + CO Log (.xlsx), post-closeout ABI Direct Invoice 1906-PHG, and 7 2020 Project Status Reports (.docx/.pdf).",
+        "q2_distributed_domain_judgment": "The auditor must trace ABI's mid-project consolidation under RA-LIN (PCO #03 = $5,172,465.72 incl. $77,587.27 1.5% fee; PCO #25 = $294,607.69 rollup of 67 ABI COs; plus $59,320.00 direct post-closeout billing incl. $2,946 1% RA-LIN CO fee and $40,000 bi-monthly payment VE clawback), catch a $270 transposition on ABI CO #6 ($110,143 vs $110,413), and prove how deleting 189 windows (-$239,980 VE) backfired across interior/exterior COs.",
+        "q3_economic_or_safety_stakes": "Determines recoverable Architect Error/Omission backcharges against Baskervill, separates AHJ/Fire Marshal life-safety mandates and cut post-tension slab tendon repairs from Owner scope additions, and quantifies net realized VE after $117,000 lender VE reduction, $40,000 payment-term clawback, and >$154K window damage/replacement COs."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03).xlsx",
+          "Lender/FP - Knoxville, TN - Budget Comparison (2019 12 03)v2.xlsx",
+          "PIP & Renovation/Estimates/FP - Knoxville TN - Budget Comparison (2020 02 06)LS.xlsx",
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20200221 - APPROVED.xlsx",
+          "PIP & Renovation/Draws/Knoxville GC CO/ (RA-LIN PCOs #01-#25 PDFs + Prelim CO #3)",
+          "PIP & Renovation/GC/Exterior/Contract/ (RA-LIN executed contract & VE schedule)",
+          "PIP & Renovation/GC/Interior/Change Orders/ (Knoxville CO Log 2020.12.21.xlsx + PCO #25 package + 68 ABI CO PDFs)",
+          "PIP & Renovation/Draws/Draw #16/ (ABI Direct Invoice 1906-PHG = $59,320.00)",
+          "PIP & Renovation/Reports/ (7 dated 2020 Project Status Reports .docx/.pdf)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx (WITHHELD so agent cannot copy pre-tabulated ABI COC / Ra-Lin COC sheets!)",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 *).xlsx",
+          "PIP & Renovation/Draws/Draw #17/ through Draw #22/",
+          "All 2023-2026 Plumbing VE & SpringHill Suites files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 54,
+        "distinct_authoritative_sources_count": 28,
+        "formats_covered": [".xlsx", ".pdf", ".docx"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & silent revision drift: ABI CO #6 (Emergency Guestroom Window Replacements) is logged as $110,143.00 in Knoxville CO Log 2020.12.21.xlsx vs $110,413.00 on executed CO #6 PDF ($270.00 transposition), while PCO #25 rounds $294,607.69 to $294,608.00 and ABI Direct Invoice 1906-PHG rounds $59,320.38 to $59,320.00.",
+        "2. Scope-boundary / VE-reversal traps: Three stacked VE reversals — (a) RA-LIN deleted 189 ETR windows @ $1,270 (-$239,980 VE) only to incur ABI CO #6 (+$110,413) + ABI CO #42 sills (+$14,779) + RA-LIN PCO #02/#09/#16 window testing/lintels/caulking (+$29,638.16); (b) ABI's -$216,559 VE package was cut by $117,000 lender adjustment to -$99,577 (CO #15); (c) ABI clawed back +$40,000 bi-monthly payment VE discount on Invoice 1906-PHG (#74).",
+        "4. Cross-modal engineering/field-report -> financial propagation: Linking 2020 Project Status Report narratives (cut post-tension slab tendon during core drill -> PCO #18 $8,176.64; collapsed sanitary line -> PCO #05 $16,249.45; Fire Marshal/Electrical Inspector mandates; Baskervill drawing omissions) to exact PCO/CO dollars.",
+        "5. Multi-tier GC markup waterfall: Extracting RA-LIN's embedded 1.5% consolidation fee ($77,587.27 inside PCO #03) plus ABI's 1% RA-LIN CO pass-through reimbursement ($2,946.00 on Invoice 1906-PHG #76)."
+      ],
+      "verified_ground_truth_anchors": {
+        "ra_lin_pre_ve_base_vs_ve_vs_contract": [2279755.00, -403907.00, 1875848.00],
+        "ra_lin_window_ve_credit_189_at_1270": -239980.00,
+        "abi_pco03_consolidated_base_and_embedded_1_5pct_fee": [5172465.72, 77587.27],
+        "abi_pco25_67_co_rollup_net": 294607.69,
+        "abi_co6_window_log_vs_pdf_transposition_delta": [110143.00, 110413.00, 270.00],
+        "abi_co15_realized_ve_and_item74_payment_clawback": [-99577.00, 40000.00],
+        "abi_direct_invoice_1906_phg_billed": 59320.00,
+        "combined_gc_final_spend_g702_plus_direct": 7626338.00
+      },
+      "computing_oracle_plan": "solution/solve.sh parses Budget Comparison workbooks, Approved 20200221 Budget, Knoxville CO Log 2020.12.21.xlsx, individual ABI CO & RA-LIN PCO PDFs, and ABI Invoice 1906-PHG to compute every VE reversal, transposition flag, markup fee, and 5-bucket attribution total.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to RA-LIN & ABI base/VE/PCO/CO decomposition and cost-recovery attribution (with Final Budget 20220201 withheld).",
+        "shortcut_probes_cap_le_0_10": "Reading only Knoxville Tapestry Budget 20200221 - APPROVED.xlsx misses PCO #25, Invoice 1906-PHG, the $40,000 VE clawback, and all post-Feb-2020 PCOs (scoring 0.00)."
+      }
+    },
+    {
+      "task_id": "knox-pip-04-signage-cad-zoning-buyout-audit",
+      "recommended_priority_rank": 4,
+      "title": "Exterior & Interior Signage CAD (.dwg), Knoxville O-1 Zoning Variance & $5,582.83 Phantom Deposit Audit",
+      "era": "Era 3 (2021-07 Municipal Zoning, Structural Hoist & Multi-Vendor Signage Closeout)",
+      "persona": "Hospitality Development Manager & Municipal Zoning / Buyout Auditor",
+      "t0_cutoff_date": "2021-07-15",
+      "deliverable_type": "Structured JSON cross-modal CAD/zoning/structural/financial buyout audit",
+      "output_artifacts": [
+        "deliverables/signage_zoning_and_buyout_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Couples AutoCAD .dwg drawings (A322-E.dwg, CP100.dwg) and architectural elevations with a City of Knoxville O-1 zoning code calculator (.xlsx), 4 BZA variance filings (.docx), an architectural structural hoist addendum (ASC#04), scanned vendor change orders, and multi-draw payment ledgers across 7 vendors.",
+        "q2_distributed_domain_judgment": "Requires extracting exact blade-sign dimensions (25'-3\" x 4'-8\" = 117.8333 SF), catching a 10x percentage math error (.087% vs 0.874%) in the BZA variance narrative, proving why Persona's original $40,473.84 contract violated two independent O-1 monument sign rules, and discovering that Persona over-credited Peachtree's deposit by +$5,582.83 ($18,434.62 credited vs $12,851.79 paid) on Order 250254 while Neon Service's -$253.37 credit went uncollected.",
+        "q3_economic_or_safety_stakes": "Prevents illegal fabrication/installation of non-conforming internally lit dual monument signs, verifies roof framing capacity for a 3,500 lb hoist+blade load over a public sidewalk/lane closure, and reconciles a $5,582.83 vendor billing discrepancy that could trigger a late mechanics' lien or clawback invoice."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/Architectural/Drawings/CAD/A322-E.dwg",
+          "PIP & Renovation/Architectural/Drawings/CAD/CP100 - SIGN LOCATION PLAN.dwg",
+          "PIP & Renovation/Architectural/Drawings/PDF/A322.E.pdf",
+          "PIP & Renovation/Architectural/Contracts/ (Baskervill ASC#04 hoist structural check)",
+          "PIP & Renovation/Additional Owner Buyout/Exterior Signage/ (Variances/S-164236_PO-273767.xlsx, 4 BZA variance .docx letters, Quotes 100401 OUTDATED & 105693, Executed COs 12-17-20 & 5-6-21, Persona/Bandit/Neon/Pattison invoices — excluding 2021-02-01 install progress photos.zip)",
+          "PIP & Renovation/Additional Owner Buyout/Interior Signage/ (Identity Group quotes/orders/invoices)",
+          "PIP & Renovation/Brand VERVE/ (CO #2 $1,200 exterior signage design)",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 06 16).xlsx (plus Draw #16 ABI 1906-PHG #73 $6,863 front desk sign & Draw #19/#20 signage invoices)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx (withheld so agent must derive contracted-vs-paid gap from raw COs and invoices rather than L48 formula notes)",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 *).xlsx",
+          "PIP & Renovation/Draws/Draw #21/ and Draw #22/",
+          "All 2023-2026 files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json (explicitly blocks 2021-02-01 install progress photos.zip).",
+        "estimated_staged_mb": 42,
+        "distinct_authoritative_sources_count": 22,
+        "formats_covered": [".dwg", ".xlsx", ".docx", ".pdf (vector + scanned COs)"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & math error: Blade sign area 25'-3\" x 4'-8\" = 117.8333 SF is cited as 118 SF in 20200602.docx and 117 SF in 20201112.docx, where 117 / 13,386 SF West facade is miscalculated as '.087%' instead of 0.8740% (10x decimal error).",
+        "2. Outdated-contract & deposit-reallocation trap: Quote 100401 ($40,473.84, 50% deposit $20,236.92 paid in Draw #9) was split into Order 244223 ($20,279.09 less $42.17 waiver = $20,236.92, consuming 100% of the Draw #9 deposit) and Order 250254 ($25,703.58 -> $41,868.40 CO); Persona paid $12,851.79 deposit in Draw #14, yet Persona's 5/6/21 CO credited $18,434.62 (+$5,582.83 phantom deposit credit) and billed only $23,433.78 ($10,608.44 + $12,825.34).",
+        "4. Cross-modal CAD + municipal zoning + structural hoist -> financial propagation: O-1 rules (24 SF per-sign wall cap despite 5% = 669.30 SF facade cap; max 1 monument sign <= 36 SF & <= 6' OAH; zero internal illumination on freestanding signs) forced deletion of 2nd monument sign, conversion to external uplighting (+$5,625.00 electrician + $1,929.48 primary power pull), Bandit Lites temporary GoBo projector ($4,352.84), crane/lane closure ($6,825.34), and Baskervill ASC#04 structural check (2,000 lb hoist + 1,500 lb sign = 3,500 lb).",
+        "6. Open-premise / unbilled-exposure flags: Flagging Persona's $5,582.83 unbilled contract exposure vs Neon Service's -$253.37 uncollected banner credit and classifying cross-budget signage costs ($6,863.00 ABI front-desk sign in GC + $1,200.00 Brand Verve CO #2 in Branding)."
+      ],
+      "verified_ground_truth_anchors": {
+        "blade_sign_exact_area_sf": 117.8333,
+        "west_facade_area_sf_and_o1_5pct_cap_sf": [13386.0, 669.30],
+        "o1_per_wall_sign_cap_sf_and_variance_excess_sf": [24.0, 93.8333],
+        "bza_letter_stated_pct_vs_true_pct": [0.087, 0.874],
+        "asc04_hoist_plus_sign_design_load_lbs": [2000, 1500, 3500],
+        "persona_order_244223_co_and_waived_balance": [20279.09, 42.17, 20236.92],
+        "persona_order_250254_final_co_vs_credited_deposit_vs_true_deposit": [41868.40, 18434.62, 12851.79],
+        "persona_phantom_deposit_credit_underbilling": 5582.83,
+        "exterior_signage_budget_line_paid_total": 69871.80,
+        "interior_signage_budget_line_paid_total": 51041.32
+      },
+      "computing_oracle_plan": "solution/solve.sh parses A322-E.dwg / A322.E.pdf text entities, S-164236_PO-273767.xlsx zoning formulas, BZA .docx letters, Persona quotes/COs/invoices, Identity Group invoices, and Archive Draw Schedule to compute all geometric, zoning, structural, and vendor reconciliation outputs.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to Signage geometry, O-1 zoning parameters, hoist load, and 7-vendor signage buyout/deposit audit.",
+        "shortcut_probes_cap_le_0_10": "Reading only Draw Schedule totals misses CAD dimensions, O-1 caps, the 10x BZA error, and the $5,582.83 Persona deposit over-credit (scoring <= 0.08)."
+      }
+    },
+    {
+      "task_id": "knox-pip-05-hvac-pca-capex-tb-closeout",
+      "recommended_priority_rank": 5,
+      "title": "2018 Mechanical PCA to 2021 HVAC Closeout, Prattville Decoy Filtering & T&B Airflow Compliance Audit",
+      "era": "Era 3 (2018-06 Mechanical Assessment -> 2021-08 Commissioning & Deferred Maintenance Closeout)",
+      "persona": "Hospitality Technical Services Director & MEP Commissioning Auditor",
+      "t0_cutoff_date": "2021-08-15",
+      "deliverable_type": "Structured JSON engineering-to-capex reconciliation, ABB closeout defect audit & T&B compliance report",
+      "output_artifacts": [
+        "deliverables/hvac_pca_to_closeout_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Spans a 2018-06-22 MEP engineering assessment PDF, a 2018-07-10 pricing workbook containing a hidden wrong-property ledger tab, a 140-unit room-by-room PTAC survey (.xlsx), 29 HVAC contracts/subcontracts, 29 vendor invoices, ABB's 2021-07-12 Closeout Package, and a 2021-06-30 Test & Balance (T&B) engineering report.",
+        "q2_distributed_domain_judgment": "The engineer-auditor must reject the 'Prattville-Home2 Suites' GL decoy tab ($40,046.37), trace unbudgeted 140-PTAC replacements ($112,047.26), catch ABB's $1,562.50 Installing Contractors subtotal omission bug ($60,350 printed vs $61,912.50 actual items inside the $161,635.35 total) and 20210331 RTU/Split column swap, reconcile non-HVAC items charged to Deferred Maintenance, and flag negative kitchen pressure (-428 CFM on MAU-K1) and missing balancing dampers.",
+        "q3_economic_or_safety_stakes": "Kitchen makeup air running at 80.09% of design (1,722 vs 2,150 CFM) starves commercial exhaust hoods and creates combustion/odor backdraft hazards; missing balancing dampers violate mechanical specs; and $40,046.37 wrong-property decoy + $1,562.50 subtotal errors corrupt capex capitalization."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/HVAC/ (20180622 ABB Mechanical Assessment, FP - Knoxville, TN - Deferred Maintenance Pricing (2018 07 10).xlsx, Cumberland Hotel-Cleaning Spreadsheet.xlsx, 29 Contracts incl. ABB/Volunteer/PPI/DGS/Koontz [excluding 2021 W-9.pdf], 29 Invoices [excluding Chancey & Reynolds W9.pdf and DGS Energy W-9], 20210331 Knoxville HVAC Summary.xlsx, 2021-07-12 Closeout Package & 2021-06-30 T&B Report)",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 08 05).xlsx (or latest <= 2021-08-15 Archive schedule + Draw #18-#21 HVAC invoices)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 *).xlsx",
+          "PIP & Renovation/Draws/Draw #22/",
+          "All 2023-2026 files"
+        ],
+        "blocked_pii_and_bloat_paths": "Explicitly blocks the 3 HVAC W-9 PDFs (HVAC/Contract/ABB/Subcontractors/2021 W-9.pdf, HVAC/Invoices/Chancey & Reynolds W9.pdf, HVAC/Invoices/DGS Energy LLC W-9 7-16-2019.pdf) and Roof/TapestryRepair_702_712.zip.",
+        "estimated_staged_mb": 49,
+        "distinct_authoritative_sources_count": 25,
+        "formats_covered": [".xlsx", ".pdf", ".docx"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & silent revision drift: ABB's 20210331 HVAC Summary swaps RTU ($5,889.60) and Mini-Split ($9,878.75) columns relative to vendor invoices and the 2021-06-30 Final Cost Summary; Volunteer Mechanical INV 70207 ($750.00) is classified as Garage CO Monitor by ABB vs Kitchen MUA T&B by Owner; Volunteer's contract specifies non-existent date 'April 31st, 2021'.",
+        "2. Wrong-property decoy & cross-category scope traps: Deferred Maintenance Pricing (2018 07 10).xlsx Tab 2 'CIP 8.31.15' is Prattville-Home2 Suites ($40,046.37); meanwhile Knoxville's Deferred Maintenance budget ($384,500 approved -> $354,606.06 spent) absorbed non-HVAC Fesco walk-in cooler ($8,639.76 net), Manning ice machine ($3,804.15), and Rooms 702/712 roof leaks ($2,500.00), while transferring -$42,454.82 out to BOH Laundry washers.",
+        "3. Broken subtotal arithmetic in closeout table: ABB Final Cost Summary prints $60,350.00 for Installing Contractors ($59,600 Volunteer + $750 INV 70207), omitting $1,562.50 (Chancey & Reynolds INV 126500 $812.50 + Aire Serv INV 65257282 $750.00) from the section subtotal (true = $61,912.50) while including $1,562.50 in the $161,635.35 grand total.",
+        "4. Cross-modal T&B airflow engineering -> commissioning holdback flags: MAU-N1 delivering 3,241 vs 3,000 CFM (108.03%), missing manual balancing dampers on MAU-N1/MAU-S1, and MAU-K1 kitchen hood makeup air at 1,722 vs 2,150 CFM (80.09%, -428 CFM deficiency)."
+      ],
+      "verified_ground_truth_anchors": {
+        "pca_2018_deferred_maint_estimate_knoxville_only": 452000.00,
+        "prattville_home2_decoy_tab_total_excluded": 40046.37,
+        "surveyed_amana_ptac_count": 140,
+        "unbudgeted_ptac_replacement_ppi_plus_dgs": [102947.26, 9100.00, 112047.26],
+        "koontz_dhw_quoted_vs_dm_paid": [94004.00, 35364.00],
+        "abb_installing_contractors_printed_vs_true_vs_omitted": [60350.00, 61912.50, 1562.50],
+        "abb_managed_program_grand_total": 161635.35,
+        "final_deferred_maintenance_ledger_total": 354606.06,
+        "tb_mau_k1_actual_vs_design_cfm_and_pct": [1722, 2150, 80.09]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses 2018 Deferred Maintenance Pricing (filtering out Prattville tab by header check), PTAC survey .xlsx, ABB 20210331 & 20210630 summaries, HVAC vendor invoices, T&B PDF tables, and Archive Draw Schedule to compute every audit metric.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to 2018 Mechanical PCA, PTAC/DHW/ABB HVAC execution, T&B airflow measurements, and Deferred Maintenance reallocations.",
+        "shortcut_probes_cap_le_0_10": "Summing both tabs of 2018 Pricing (+40,046.37 Prattville error) or copying ABB's printed $60,350.00 subtotal fails key checks and scores <= 0.05."
+      }
+    },
+    {
+      "task_id": "knox-pip-06-ffe-carver-tax-bankruptcy-sofa-audit",
+      "recommended_priority_rank": 6,
+      "title": "Carver FF&E Legacy .xls Closeout, 9.25% TN Use-Tax Accrual, Vendor Bankruptcy & Architect Sofa-Error Backcharge Audit",
+      "era": "Era 3 (2021-12 FF&E Purchasing, Warehouse & Tax Self-Assessment Closeout)",
+      "persona": "Hospitality FF&E Cost Controller & State Use-Tax Auditor",
+      "t0_cutoff_date": "2021-12-05",
+      "deliverable_type": "Structured JSON FF&E purchasing reconciliation, TN use-tax self-assessment schedule & vendor casualty/backcharge audit",
+      "output_artifacts": [
+        "deliverables/ffe_closeout_and_tax_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires parsing 33+ legacy BIFF8 .xls Carver purchasing budgets and closeout reconciliations alongside a 9/22/21 check-register PDF, Running Damage & Loss (.docx), Receiving & Outstanding FF&E trackers (.xlsx), AJ Logistics 3PL warehouse invoices, Shaw carpet/LVT .xlsm estimating sheets, and Draw #16 architect reimbursement records.",
+        "q2_distributed_domain_judgment": "The controller must reconcile Carver Project #40330 cash draws (Draws 1-10 = $2,518,763.77) against paid vendor checks ($2,518,109.17 -> $654.60 Serta credit refund check) + $75,000 fee, catch the $0.09 internal discrepancy in Carver's 9.25% Tennessee accrued use-tax calculation ($116,559.90 vs $116,559.99), quantify net unrecovered Owner losses on Baskervill's 15-sofa sizing error ($45,991.00 gross vs -$36,473.84 refund = $9,517.16 net hit) and Hallmark Lighting's bankruptcy (+$3,087.75 net), and flag 19 unreported warped wardrobes and 3 undelivered banquet chairs.",
+        "q3_economic_or_safety_stakes": "Failing to self-assess and remit $116,559.90/.99 of untaxed out-of-state FF&E vendor shipments exposes PHVIF II Knoxville, LLC to Tennessee Dept. of Revenue audit penalties and interest; unrecovered D&L/architect errors directly erode sponsor equity."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/FFE/Budget/ (Carver .xls budgets 2.17.20 -> 11.23.20 -> 2021)",
+          "PIP & Renovation/FFE/CLOSE OUT/4.13.21/ and 9.22.21/ (.xls reconciliations, Sales Tax Statements, Accounting Summary Sheets, FFE WITH CHECKS 9.22.21.pdf)",
+          "PIP & Renovation/FFE/Running Damage and Loss Report.docx",
+          "PIP & Renovation/FFE/Knoxville Tapestry Receiving Sheet (2020 11 19).xlsx",
+          "PIP & Renovation/FFE/Outstanding FFE/ (2020-2021 trackers through 11.30.21)",
+          "PIP & Renovation/FFE/Specs/Carpet/email-736999 Tapestry, Knoxville-EQ (1).xlsm",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 10 26).xlsx (or latest <= 2021-12-05 schedule + AJ Logistics warehouse & Draw #16 Baskervill -$36,473.84 refund backup + ABI CO #51 $825 sofa swap)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 19 / 01 28 / 01 28TM).xlsx (withholds both 2022 Draw #22 Carver entries and 2023-08-07 TM $116,559.99 tax payment!)",
+          "All 2023-2026 files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 38,
+        "distinct_authoritative_sources_count": 20,
+        "formats_covered": [".xls (BIFF8)", ".xlsx", ".xlsm", ".docx", ".pdf"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & silent revision drift: Freight & TN tax assumptions drift from 9% freight ($198,807.97) + 9.5% tax ($228,739.62) on 2.17.20 to 6% freight ($138,459.08) + 9.25% tax ($226,265.21) on 11.23.20 to $95,063.78 actual freight + $106,512.68 vendor-paid tax + $116,559.90 (Sales Tax Statement) vs $116,559.99 (Accounting Summary Sheet) accrued TN use tax on 9.22.21.",
+        "2. Scope-split & multi-ledger cost hiding: Baskervill's UPH-105 15-sofa sizing error spans three separate ledgers — Carver FF&E reorder (+$44,767.00) + Klem dumpster (+$399.00), ABI Interior GC CO #51 sofa removal/swap (+$825.00), and Architecture Draw #16 refund check (-$36,473.84) — leaving $9,517.16 unrecovered.",
+        "3. External-link cached .xlsm & legacy BIFF8 .xls parsing: Shaw Carpet/LVT .xlsm relies on external '[1]Layouts' / '[1]Info Tab' workbook formulas (3,654.00 SY field carpet; 9,923.00 SF LVT incl. 5% overage), while all Carver closeout ledgers are binary OLE2 BIFF8 .xls files.",
+        "6. Open-premise / closeout holdback flags: 19 warped Klem CSG-103 wardrobes explicitly marked 'Not reported as D&L', 3 undelivered Seating Shoppe UPH-603 banquet chairs as of 11/30/21, Hallmark Lighting 50% lost bankruptcy deposit (-$3,807.25 credit vs +$6,895.00 Scott Lamp replacement), and +$29,933.24 AJ Logistics warehouse overrun ($117,738.24 vs $87,805.00)."
+      ],
+      "verified_ground_truth_anchors": {
+        "carver_merchandise_guestroom_plus_public_total": [1902881.43, 413651.28, 2316532.71],
+        "carver_actual_taxable_freight_9_22_21": 95063.78,
+        "carver_vendor_paid_sales_tax_9_22_21": 106512.68,
+        "carver_accrued_tn_use_tax_statement_vs_summary": [116559.90, 116559.99],
+        "carver_total_paid_vs_draws_1_to_10_vs_refund": [2518109.17, 2518763.77, 654.60],
+        "carver_procurement_fee_8_installments": 75000.00,
+        "uph105_15_sofa_gross_cost_vs_baskervill_refund_vs_net_loss": [45991.00, -36473.84, 9517.16],
+        "hallmark_bankruptcy_credit_vs_scott_lamp_replacement_net": [-3807.25, 6895.00, 3087.75],
+        "aj_logistics_warehouse_budget_vs_actual_overrun": [87805.00, 117738.24, 29933.24]
+      },
+      "computing_oracle_plan": "solution/solve.sh parses Carver BIFF8 .xls closeout & budget files, Outstanding FFE .xlsx, Running D&L .docx, Carpet .xlsm, and Archive Draw Schedule to compute every closeout, use-tax, casualty, and backcharge figure.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to Carver #40330 FF&E closeout, TN 9.25% use-tax accrual, sofa/bankruptcy/D&L casualties, Shaw yardage, and AJ Logistics warehouse overrun.",
+        "shortcut_probes_cap_le_0_10": "Agents that cannot parse BIFF8 .xls or only read early .xlsx estimates miss the 9.22.21 closeout figures, $654.60 refund, $116,559.90/.99 tax split, and cross-ledger sofa net loss (scoring <= 0.05)."
+      }
+    },
+    {
+      "task_id": "knox-pip-07-lowvoltage-portmap-tech-buyout",
+      "recommended_priority_rank": 7,
+      "title": "Connected-Room .xlsm Port-Map Formula Repair & Multi-Vendor Hotel Technology Stack Buyout Audit",
+      "era": "Era 3 (2021-04 Low-Voltage Commissioning & IT/BLE/PMS/Connected-Room Closeout)",
+      "persona": "Hospitality IT & Low-Voltage Systems Commissioning Lead",
+      "t0_cutoff_date": "2021-04-15",
+      "deliverable_type": "Repaired live Port-Map workbook + structured JSON IT/Connected-Room/BLE/PMS technical & financial audit",
+      "output_artifacts": [
+        "deliverables/connected_room_port_map_repaired.xlsx",
+        "deliverables/hotel_tech_stack_audit.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Combines a 4,759-row macro-enabled MDF patch-panel Port Map (.xlsm) containing live #REF! and unsorted-port formula bugs with a Kaba Saflok BLE key-plan workbook (.xlsx), a GuestTek Meraki Wi-Fi proposal (.xlsx), coax conduit engineering records, Dormakaba BLE lockset change orders/credit memos, Allbridge Connected Room invoices, and Hilton OnQ PMS credit offsets.",
+        "q2_distributed_domain_judgment": "Requires discovering why the Port Map's adjacent-row EXACT(D_i, D_{i-1}) TV-label formula ('A'/'B'/'C') fails on patch-panel-ordered jacks (e.g., Suite 513 split across MDF 02-21 and MDF 03-23) in addition to fixing 4 #REF! cells and 4,520 frozen D4/D77 row references; reconciling the 129->130 guestroom key count across Saflok (5 Fl-2 + 5x25 Fl-3..7 = 130) vs legacy 129-room summaries; and tracing Dormakaba restocking fees ($203.21) and Hilton's -$31,937.25 PMS credit offset against Draw #13's $200,000 Working Capital wire.",
+        "q3_economic_or_safety_stakes": "Mislabeled MDF edge-controller ports break Hilton Connected Room TV pairing across multi-TV suites and fitness zones; missing replaced invoice SI598061 REV or Dormakaba/Hilton credit memos causes direct vendor overpayment."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/Additional Owner Buyout/Low Voltage/ (PORT MAP_TEMPLATE V1 TAPESTRY.xlsm, Interconnect cabling & 3/4\" coax tap scope/invoices)",
+          "PIP & Renovation/Additional Owner Buyout/Internet Service/ (TYSCH-GTK_Exhibit9 (UN204102020).xlsx, GuestTek 168-TV & Wi-Fi invoices, Allbridge Connected Room $33,727.48 invoice)",
+          "PIP & Renovation/Additional Owner Buyout/Locksets/ (KNOX Kaba Saflok Database Design 9-1.xlsx, Dormakaba SO-853466, COs #1-#3, SI598061 vs SI598061 REV, CM081558 & CM081738)",
+          "PIP & Renovation/Additional Owner Buyout/Hotel PMS - Micros/ (Hilton OnQ & Agilysys contracts/invoices + Credit Memo 11155-1132253 -$31,937.25)",
+          "PIP & Renovation/Additional Owner Buyout/AV Sound System/ (NTI quotes/invoices)",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 04 06).xlsx (plus Draw #13/#14/#15/#16 tech backup)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 *).xlsx",
+          "PIP & Renovation/Draws/Draw #18/ through Draw #22/",
+          "All 2023-2026 files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json.",
+        "estimated_staged_mb": 34,
+        "distinct_authoritative_sources_count": 19,
+        "formats_covered": [".xlsm", ".xlsx", ".pdf", ".docx"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & superseded-invoice trap: Guestroom count is 129 on legacy Four Points / Draw Summary headers vs 130 programmed in Saflok Database Design 9-1.xlsx and GuestTek Exhibit 9 (160 guestroom TVs + 8 public/fitness = 168 LG TVs); Dormakaba Invoice SI598061 is superseded by SI598061 REV and reduced by CM081558 + CM081738 (-$677.36 net of $203.21 restocking fee).",
+        "3. Broken/stale & algorithmically flawed live .xlsm formulas: PORT MAP_TEMPLATE V1 TAPESTRY.xlsm has 4 #REF! cells (rows 75, 76, 189, 190), 4,520 rows with frozen relative references (D4/D77), AND an adjacent-row EXACT() formula that fails whenever multi-drop rooms/suites are patched onto non-adjacent MDF ports (requiring COUNTIF($D$3:D_i, D_i) logic).",
+        "4. Cross-modal physical-infrastructure -> tech-budget propagation: Existing 3/4\" slab conduit prevented home-run RG6 drops, forcing 1GHz loop-through coax taps and an unbudgeted $33,727.48 Allbridge Connected Room buyout that pushed DirecTV from $21,870.00 approved budget to $58,281.69.",
+        "5. Cross-draw credit-offset waterfall: Hilton PMS Credit Memo 11155-1132253 (-$31,937.25 booked in Draw #14) was deducted by Lender against Draw #13's $200,000.00 Working Capital advance for a net cash wire of $168,062.75."
+      ],
+      "verified_ground_truth_anchors": {
+        "port_map_total_mdf_jacks_and_distinct_locations": [216, 136],
+        "port_map_ref_error_rows": [75, 76, 189, 190],
+        "port_map_stale_formula_row_count": 4520,
+        "saflok_programmed_guestroom_count": 130,
+        "gtk_meraki_ap_counts_mr30h_mr42_mr52": [83, 4, 2],
+        "gtk_monthly_support_charge_48mo": 427.20,
+        "allbridge_connected_room_invoice_20119837": 33727.48,
+        "directv_final_category_spend": 58281.69,
+        "dormakaba_credit_memos_net_and_restocking_fee": [-677.36, 203.21],
+        "hilton_pms_credit_memo_and_net_draw13_wc_wire": [-31937.25, 168062.75]
+      },
+      "computing_oracle_plan": "solution/solve.sh repairs all formulas and COUNTIF-based TV A/B/C designations across PORT MAP_TEMPLATE V1 TAPESTRY.xlsm, cross-checks room coverage against Saflok Database Design 9-1.xlsx and TYSCH-GTK_Exhibit9.xlsx, and reconciles all 6 technology categories.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to Connected-Room Port Map repair, Saflok 130-room key matrix, Meraki/TV counts, and IT/DirecTV/Locks/PMS buyout & credit offsets.",
+        "shortcut_probes_cap_le_0_10": "Leaving adjacent-row EXACT() or frozen D4/D77 formulas in the Port Map mislabels multi-TV suites and Fitness drops (scoring 0.00 on repaired Port Map checks)."
+      }
+    },
+    {
+      "task_id": "knox-pip-08-ose-nested-invoices-preopening-audit",
+      "recommended_priority_rank": 8,
+      "title": "Nested-Zip 78-Invoice Draw #14 OS&E Audit, Ops-vs-Capex Filtering & Multi-Card Reimbursement Reconciliation",
+      "era": "Era 3 (2021-02 Pre-Opening OS&E & Working-Capital Cutover Audit)",
+      "persona": "Hotel Pre-Opening Controller & Construction Loan Draw Auditor",
+      "t0_cutoff_date": "2021-02-10",
+      "deliverable_type": "Structured JSON 189-invoice pre-opening capex eligibility, duplicate/revised invoice & reimbursement routing audit",
+      "output_artifacts": [
+        "deliverables/ose_preopening_reconciliation.json"
+      ],
+      "economic_value_gate": {
+        "q1_not_deterministic_software": "Requires unpacking nested Draw #14 invoice archives (68+ individual vendor PDFs + Concur expense reports inside Draws/Draw #14/Draw #14 Invoices.zip) and reconciling them line-by-line against three evolving pre-opening trackers (12.10.20, 12.14.20, REV 01.12.21), OS&E Invoice Tracking (9.29.20), and the 78-item OS&E BreakDown (D14) tab.",
+        "q2_distributed_domain_judgment": "The auditor must filter case-inconsistent non-capex operating expenses ('OPS' $1,448.59 + 'Ops' $376.04 = $1,824.63) and 6 non-OS&E capital categories ($24,287.42 across Deferred Maint., Laundry, Misc. Construction, FF&E, Exterior Signage, Misc. Reimbursable) out of the 189-row $249,802.23 pre-opening list, catch revised/duplicate Guest Supply Invoice 11731121 ($2,337.58 booked vs $2,204.73 revised note = $132.85 overstatement + duplicate #11731121 for $59.05), and route disbursements across 10 payment channels (direct vendor check, Partner AMEX, DP Visa net of -$87.16 Heritage refund, CNB Visa, and Hotel Ops check).",
+        "q3_economic_or_safety_stakes": "Prevents improper capitalization and construction-loan funding of hotel operating consumables (K-cups, whistles, e-waste pickup), eliminates duplicate/overstated vendor remittances, and prevents reimbursing sponsor corporate cards for unpaid vendor-payable invoices."
+      },
+      "staged_environment_spec": {
+        "included_paths": [
+          "PIP & Renovation/Additional Owner Buyout/OS&E/Cumberland House Knoxville - OS&E Invoice Tracking.xlsx",
+          "PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.10.20.xlsx",
+          "PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20.xlsx",
+          "PIP & Renovation/Additional Owner Buyout/OS&E/TYSCH-Preopening invoice list - 12.14.20 REV 01.12.21.xlsx",
+          "PIP & Renovation/Draws/Draw #10/ through Draw #14/ (incl. nested Draw #14 Invoices.zip -> OS&E Invoices (OSE Tab)/ 68+ vendor PDFs)",
+          "PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 02 08).xlsx (incl. OS&E BreakDown (D14) tab)"
+        ],
+        "withheld_post_t0_and_spoiler_paths": [
+          "PIP & Renovation/Draws/Draw #15/ through Draw #22/",
+          "PIP & Renovation/Estimates/Knoxville Tapestry Budget 20220201 FINAL.xlsx",
+          "PIP & Renovation/Draws/Four Points - Knoxville, TN - Draw Schedule (2022 01 *).xlsx",
+          "All 2023-2026 files"
+        ],
+        "blocked_pii_and_bloat_paths": "All 93 paths in knoxville_pii_blocklist.json PLUS task-level exclusion of the 4 individual partner card payment receipt PDFs in Additional Owner Buyout/OS&E/ (Guest Supply - {G. Friedman, J. Desai, M.Patel} Online Payment Receipt and Mitul AMEX - Fortessa).",
+        "estimated_staged_mb": 31,
+        "distinct_authoritative_sources_count": 26,
+        "formats_covered": [".xlsx", "nested .zip", ".pdf"]
+      },
+      "cognitive_failure_mechanics": [
+        "1. Cross-document contradiction & inline revision note trap: Row 60 of TYSCH-Preopening invoice list (Guest Supply Invoice 11731121, Linen truck) carries $2,337.58 in the Total column while Column I notes 'Revised invoice amount is $2,204.73' (-$132.85 delta), and Row 61 repeats identical Invoice # 11731121 for $59.05 ('Ear buds', Paid - Partner AMEX).",
+        "2. Case-sensitive category & capex-eligibility traps: Project Code uses inconsistent strings ('OPS' = $1,448.59 vs 'Ops' = $376.04; 'Misc. Construction' = $775.45 vs 'Project - Misc. Construction' = $872.36) and mixes hotel operating consumables ($1,824.63) and 6 other PIP budget categories ($23,287.42) into the OS&E tracker.",
+        "5. Multi-channel reimbursement waterfall: Separating the 189 rows ($249,802.23) across direct vendor payables ('Needs to be paid' = $38,817.32), prior/scheduled draw batches ('In Dec. Draw' = $19,178.21, 'In Jan. Draw' = $1,830.50, 'Already Paid' = $1,655.69), and 6 distinct card/check reimbursement buckets (Partner AMEX $166,679.15, Paid Via Check $8,102.12, DP Visa $7,586.22 net of -$87.16 Heritage credit, CNB Visa-TeDra $4,970.70, CNB Visa $376.04, Hotel check $693.44) and reconciling to Draw #14's $40,757.70 OS&E BreakDown.",
+        "6. Open-premise / missing-invoice flags: Row 62 Guest Supply #11730946 ($64.51, '*from statement, no invoice') and unapproved eCycle #293 ($30.00, Approval = 'NO')."
+      ],
+      "verified_ground_truth_anchors": {
+        "preopening_rev_011221_row_count_and_gross_sum": [189, 249802.23],
+        "ose_coded_gross_sum": 224690.18,
+        "non_capex_ops_total_upper_plus_mixed_case": [1448.59, 376.04, 1824.63],
+        "reclassified_other_pip_categories_total": 23287.42,
+        "guest_supply_11731121_booked_vs_revised_delta": [2337.58, 2204.73, -132.85],
+        "heritage_dp_visa_credit_refund": -87.16,
+        "draw14_ose_breakdown_tab_total": 40757.70
+      },
+      "computing_oracle_plan": "solution/solve.sh unpacks Draw #14 Invoices.zip in memory, parses OS&E Invoice Tracking.xlsx, TYSCH-Preopening REV 01.12.21.xlsx, and Archive Draw Schedule (2021 02 08).xlsx :: OS&E BreakDown (D14), normalizes Project Codes, applies the $2,204.73 PDF/note revision and missing-invoice/NO-approval exclusions, and outputs deliverables/ose_preopening_reconciliation.json.",
+      "verifier_and_shortcut_defense": {
+        "answer_key_scope": "Strictly scoped to pre-opening OS&E invoice-level eligibility, case-insensitive Project Code reclassification, 10-channel payment routing, and Draw #14 78-invoice reconciliation.",
+        "shortcut_probes_cap_le_0_10": "Case-sensitive filtering on 'OPS' misses 'Ops' ($376.04), summing Column E misses the $132.85 Invoice 11731121 revision and unapproved/un-invoiced exclusions, and copying OS&E BreakDown (D14) alone fails the 189-row audit (all shortcuts <= 0.08)."
+      }
+    }
+  ]
+}

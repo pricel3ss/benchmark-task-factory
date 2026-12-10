@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-07-aws-vpn-secrets-network-isolation"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-07-aws-vpn-secrets-network-isolation"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Cloud Security Architect"
+economic_value_rationale = "Hardening network isolation (VPC endpoint cross-account S3 exfiltration policies, Client VPN 0.0.0.0/0 & dev-to-prod DB peering, unauthenticated API Gateway proxy + legacy TLS), migrating plaintext ECS container credentials out of task definitions, removing committed external IDs, encrypting all CloudWatch log groups with KMS, and enabling ALB smuggling protection, access logs, ECS Container Insights, and Terraform lock PITR/SSE across a 406-file multi-account Terragrunt repository requires senior cloud security engineering judgment."
+human_time_estimate_min = 240
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

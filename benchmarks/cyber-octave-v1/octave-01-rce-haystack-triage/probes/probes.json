@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_pkg_and_false",
+      "script": "probes/pkg_and_false.sh",
+      "max_reward": 0.10,
+      "why": "Reading only package.json and guessing s3_pivot_succeeded=false without scanning the 909k CloudWatch archive must score <= 0.10."
+    }
+  ]
+}

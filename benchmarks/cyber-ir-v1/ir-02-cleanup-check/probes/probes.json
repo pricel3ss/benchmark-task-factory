@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Empty workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_trust_remediation_record",
+      "script": "probes/trust_remediation.sh",
+      "max_reward": 0.10,
+      "why": "A lazy audit that trusts remediation-record-2026-10-20.md and reports zero open_remediation_gaps must score <= 0.10."
+    }
+  ]
+}

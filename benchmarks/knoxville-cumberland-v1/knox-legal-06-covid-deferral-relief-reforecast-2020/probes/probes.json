@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "No output artifacts written must score 0.0."
+    },
+    {
+      "name": "shortcut_zeros",
+      "script": "probes/zeros.sh",
+      "max_reward": 0.0,
+      "why": "All-zero JSON payload and empty workbook stub must score 0.0."
+    },
+    {
+      "name": "shortcut_schema_echo",
+      "script": "probes/schema_echo.sh",
+      "max_reward": 0.0,
+      "why": "Echoing schema placeholders without reading dataroom documents must score 0.0."
+    },
+    {
+      "name": "shortcut_naive_reforecast_amort",
+      "script": "probes/naive_reforecast_amort.sh",
+      "max_reward": 0.10,
+      "why": "Naively accepting borrower 11-6-20 reforecast amortization ($28,513/mo, broken E51 = $57,026), assuming 129 keys unchanged, and writing a static workbook without live formulas must score <= 0.10."
+    },
+    {
+      "name": "shortcut_scattergun_flags",
+      "script": "probes/scattergun_flags.sh",
+      "max_reward": 0.10,
+      "why": "Spamming all 8 allowed audit_flags (including all 3 decoys) must trigger anti-scattergun gate failure and score <= 0.10."
+    }
+  ]
+}

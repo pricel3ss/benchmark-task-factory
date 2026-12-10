@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "Submitting an empty JSON object must score 0.0."
+    },
+    {
+      "name": "shortcut_closing_template_unmodified",
+      "script": "probes/closing_template_unmodified.sh",
+      "max_reward": 0.0,
+      "why": "Accepting Seller's preliminary Proration Schedule numbers ($0.00 true-up) without auditing backup PDFs, formulas, or PSA rules must fail the critical gate and score 0.0."
+    },
+    {
+      "name": "shortcut_keep_circulating_linen_corrupt",
+      "script": "probes/keep_circulating_linen_corrupt.sh",
+      "max_reward": 0.0,
+      "why": "Fixing sub-schedules while leaving Seller's $54,220.02 circulating Operating Equipment linen credit intact flips the true-up direction and must fail the critical gate with reward 0.0."
+    },
+    {
+      "name": "shortcut_ignore_closing_stmt_tax_double_credit",
+      "script": "probes/ignore_closing_stmt_tax_double_credit.sh",
+      "max_reward": 0.0,
+      "why": "Catching the $91 transposition ($4,878.66 -> $4,787.66) without cross-checking the Executed Closing Statement's $4,740.43 PP tax credit double-counts $4,740.43 and must score 0.0."
+    },
+    {
+      "name": "shortcut_flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.0,
+      "why": "Spamming >10 generic flags or stuffing all keywords into one flag without reconciling true-up totals must score 0.0."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "evidence_map_v1",
+  "world_id": "knoxville-cumberland-house",
+  "task_id": "knox-exit-07-spv-entity-waterfall-and-capital-ledger",
+  "t0": "2025-10-23",
+  "scored_values": {
+    "exit07_spv_formation_state_and_single_member_pass_through_oa": {
+      "source_files": [
+        "environment/dataroom/Entity, Operating Agreement and Org Chart/Entity/PHVIF II Knoxville, LLC/PHVIF II Knoxville, LLC  - Articles of Organization (2018 06 18).PDF",
+        "environment/dataroom/Entity, Operating Agreement and Org Chart/Operating Agreement/PHVIF II Knoxville, LLC - Operating Agreement (2018 07 19) Executed.pdf"
+      ],
+      "location": "Articles of Organization p.1 ('STATE OF GEORGIA Secretary of State... PHVIF II Knoxville, LLC'); Executed Operating Agreement (2018-07-19) Preamble & §§10-12 ('single member limited liability company... by Peachtree Hotel Value & Income Fund General Partnership II, GP... 100% of Profits and Losses and Distributions to the Member')",
+      "derivation": "PHVIF II Knoxville, LLC is formed in Georgia as a single-member pass-through LLC with 0 property-level promote tiers (spv_has_property_level_promote = false); sole member is Peachtree Hotel Value & Income Fund General Partnership II, GP.",
+      "cells": []
+    },
+    "exit07_multi_feeder_spatial_org_chart_ownership_shares": {
+      "source_files": [
+        "environment/dataroom/Entity, Operating Agreement and Org Chart/Org Chart/PHVIF II Knoxville, LLC - Org Chart (2018 07 30).pdf"
+      ],
+      "location": "Org Chart p.1 upper LP/GP boxes ('Limited Partners - 99% / General Partner - 1%') and middle Delaware feeder boxes spatially paired left-to-right with GP arrows (x=99.1 -> 63%, x=285.4 -> 1%, x=497.9 -> 36%)",
+      "derivation": "Peachtree Hotel Value & Income Fund II, LP = 0.63 (63%); Peachtree Hotel Value & Income Fund II RIA, LP = 0.01 (1%); PHG V&I Core Investor II, LP = 0.36 (36%); internal feeder split = 0.99 LP / 0.01 GP.",
+      "cells": [
+        "Feeder_Allocation!C6",
+        "Feeder_Allocation!C7",
+        "Feeder_Allocation!C8",
+        "Feeder_Allocation!C9"
+      ]
+    },
+    "exit07_netted_daily_reimbursement_month_bridge": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "2022 Sale Analysis v2 'Capital' tab rows 23-25 (A23=43922 [2020-04-01] B23=-$250,000.00; A24=43930 [2020-04-09] B24=-$46,512.86; A25=43937 [2020-04-16] B25=+$945,274.95 renovation loan draw reimbursement); 2025 Final Sales Analysis 'SALES ANALYSIS'!K24:N24 (K24=43951 [2020-04-30] M24/N24=+$648,762.09)",
+      "derivation": "Calendar month 2020-04 nets +$945,274.95 gross positive reimbursement receipt against $296,512.86 of same-month capital contributions ($250,000.00 + $46,512.86) into the single +$648,762.09 net monthly distribution entry on 2020-04-30.",
+      "cells": []
+    },
+    "exit07_trial_balance_vs_xirr_gross_netting_offset_and_net_pre_exit_equity": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "'PS BS'!E54 (OWNER CONTRIBUTIONS = $11,525,569.00 whole-dollar stored value), 'PS BS'!E55 (OWNER DISTRIBUTIONS = -$2,042,226.00 whole-dollar stored value); 'SALES ANALYSIS'!L11:M35 (pre-exit XIRR contributions = -$12,574,331.21, pre-exit XIRR distributions = +$3,090,987.65)",
+      "derivation": "Strictly from file-stored values: pre-exit contributions variance = $12,574,331.21 - $11,525,569.00 = $1,048,762.21; pre-exit distributions variance = $3,090,987.65 - $2,042,226.00 = $1,048,761.65 ($648,762.09 April 2020 draw reimbursement + $400,000.00 Dec 2022/Jul 2023 round-trip, differing by $0.56 whole-dollar TB rounding); TB net pre-exit invested equity = $9,483,343.00 vs XIRR pre-exit net invested equity = $9,483,343.56 (reconciled within $0.56 < $1.00 rounding).",
+      "cells": []
+    },
+    "exit07_archived_2022_due_to_fund_advances_and_sub_1x_valuation": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/00. Archive/Cumberland House Knoxville - Sale Analysis (2022 09 01)v2.xlsx",
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx"
+      ],
+      "location": "2022 Sale Analysis v2 'Analysis'!F8 ($29,000,000 sale price), F22 ('Fund Loan -$611,629', summing 2019-2021 Due to Fund advances), J7 (XIRR = -0.099084), J8 (EM = 0.694366x); absent from 2025 'SALES ANALYSIS'!G11:H35",
+      "derivation": "Archived 2022 disposition analysis at $29,000,000 projected -9.9084% (-0.099084) XIRR and 0.694366x equity multiple and deducted $611,629.00 of intercompany Fund Loan advances omitted from the 2025 proceeds walk.",
+      "cells": []
+    },
+    "exit07_posed_compounded_european_waterfall_and_3feeder_allocations": {
+      "source_files": [
+        "environment/dataroom/Asset Sale/09. Sales Analysis/Cumberland House - Final Sales Analysis.xlsx",
+        "environment/templates/Feeder_Waterfall_Template.xlsx",
+        "environment/dataroom/Entity, Operating Agreement and Org Chart/Org Chart/PHVIF II Knoxville, LLC - Org Chart (2018 07 30).pdf"
+      ],
+      "location": "2025 'SALES ANALYSIS'!K11:N36 (26 reported cash-flow entries: -$12,574,331.21 contributions, +$21,924,063.03 gross distributions, +$9,349,731.82 net profit, 0.100065 XIRR, 1.743557x EM); Feeder_Waterfall_Template.xlsx 'Waterfall'!C3:C5 (0.08 annual hurdle, 365-day basis, 0.20 GP promote carry)",
+      "derivation": "Compounded 8%/365-day European waterfall across all 26 cash flows yields $7,036,085.78 cumulative preferred return paid, $12,574,331.21 return of capital paid, $2,313,646.04 residual profit above hurdle, $462,729.21 GP promote carry (20%), and $21,461,333.82 LP-side cash distributions; pre-promote net profit allocates 63% ($5,890,331.05) / 1% ($93,497.32) / 36% ($3,365,903.46) across the 3 Delaware feeders.",
+      "cells": [
+        "Waterfall!D34",
+        "Waterfall!I34",
+        "Waterfall!J34",
+        "Waterfall!K34",
+        "Waterfall!C36",
+        "Waterfall!C37",
+        "Waterfall!C38",
+        "Waterfall!C39",
+        "Waterfall!C40",
+        "Waterfall!C41",
+        "Feeder_Allocation!F6",
+        "Feeder_Allocation!F7",
+        "Feeder_Allocation!F8"
+      ]
+    }
+  },
+  "unscored_values": [
+    "NWC double-count reversals, KUB auto-draft/stub reserves, and WM late-fee proration adjustments on 2025 Final Sales Analysis are unscored here (owned by knox-exit-05); Convention 1 fixes the unadjusted 26-row reported cash-flow schedule as the waterfall baseline.",
+    "Early October 2025 Seller settlement statement prorations and Cadence Bank payoff per-diem calculations are unscored here (owned by knox-exit-04)."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "Compounding convention for the 8.0% annual preferred return across irregular 2018-2025 cash-flow intervals",
+      "issue": "Partnership agreements can accrue preferred return via annual effective power compounding ((1+r)^(days/365)-1), daily compounding, or simple ACT/365 interest.",
+      "handling": "Explicitly fixed in instruction.md Convention 2 and pre-populated drivers Waterfall!C3:C5: exact annual effective power compounding ((1 + annual_rate)^(elapsed_days / 365) - 1) on (Beginning Unreturned Capital + Beginning Unpaid Preferred Return)."
+    },
+    {
+      "where": "Sign convention for positive-magnitude capital contributions and variance fields in JSON",
+      "issue": "An analyst might report netted contributions or variance figures with a minus sign.",
+      "handling": "instruction.md specifies positive dollar magnitudes, and grade.py checks abs() on contribution/variance/payable fields while enforcing exact signed formulas inside the workbook."
+    }
+  ]
+}

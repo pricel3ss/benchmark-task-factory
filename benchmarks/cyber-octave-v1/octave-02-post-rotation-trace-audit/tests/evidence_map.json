@@ -1,0 +1,69 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "slack_hai_cutover": {
+      "source_files": ["environment/evidence/slack/feb13-rotation-messages.jsonl"],
+      "location": "ts=1771020372.777149 in thread 1771018290.734879",
+      "derivation": "Message 'Ok rotated' converts to 2026-02-13T22:06:12Z."
+    },
+    "slack_gogo_cutover": {
+      "source_files": ["environment/evidence/slack/feb13-rotation-messages.jsonl"],
+      "location": "ts=1771021772.126909 in thread 1771000477.432049",
+      "derivation": "Message 'Done.' in GoGoMeds rotation thread converts to 2026-02-13T22:29:32Z."
+    },
+    "post_cutover_patient_summary_join": {
+      "source_files": [
+        "environment/evidence/logs/api-patient-summary.ndjson.gz",
+        "environment/evidence/logs/api-auth-success.ndjson.gz",
+        "environment/evidence/slack/feb13-rotation-messages.jsonl"
+      ],
+      "location": "Events >= 1771020372777ms joined by exact traceId",
+      "derivation": "2,129 post-cutover HTTP 200 patient-summary requests all join by traceId to api-auth-success; earliest at 2026-02-13T22:17:58Z."
+    },
+    "post_cutover_gogo_verification": {
+      "source_files": [
+        "environment/evidence/logs/api-gogo-login.ndjson.gz",
+        "environment/evidence/logs/api-gogo.ndjson.gz",
+        "environment/evidence/slack/feb13-rotation-messages.jsonl"
+      ],
+      "location": "Events >= 1771021772126ms",
+      "derivation": "493 post-cutover GoGo login successes (first at 2026-02-13T22:29:42Z) and 3 warning/error-level records in api-gogo."
+    },
+    "post_cutover_hai_errors": {
+      "source_files": [
+        "environment/evidence/logs/hai-all.ndjson.gz",
+        "environment/evidence/logs/api-hai-errors.ndjson.gz"
+      ],
+      "location": "Events >= 1771020372777ms",
+      "derivation": "32 KeyError exceptions in _processStream in hai-all.ndjson.gz and 30 error records in api-hai-errors.ndjson.gz."
+    },
+    "caveat_log_before_db_write": {
+      "source_files": ["environment/evidence/code/healthspan-ai/src/modelInvoke/model_openai.py"],
+      "location": "model_openai.py lines 225-231 (_uploadMessage)",
+      "derivation": "logInfo('Completed message uploaded to db') executes before validateOutput and updateMessageContent."
+    },
+    "caveat_reverse_key_deferred": {
+      "source_files": ["environment/evidence/slack/feb13-rotation-messages.jsonl"],
+      "location": "ts=1771026585.369429 in thread 1771018290.734879",
+      "derivation": "Engineer states 'I plan to rotate the apikey collection next week', so the reverse patient-summary key was not rotated on Feb 13."
+    },
+    "caveat_cred_version_unproven": {
+      "source_files": [
+        "environment/evidence/logs/api-patient-summary.ndjson.gz",
+        "environment/evidence/logs/api-auth-success.ndjson.gz"
+      ],
+      "location": "api-patient-summary.ndjson.gz / api-auth-success.ndjson.gz",
+      "derivation": "Logs record Basic auth success without credential version IDs or old-key rejection tests."
+    },
+    "caveat_runtime_errors_present": {
+      "source_files": [
+        "environment/evidence/logs/hai-all.ndjson.gz",
+        "environment/evidence/logs/api-gogo.ndjson.gz"
+      ],
+      "location": "hai-all.ndjson.gz / api-gogo.ndjson.gz",
+      "derivation": "32 post-cutover KeyErrors and 3 GoGo warn/error records demonstrate operation was not error-free."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

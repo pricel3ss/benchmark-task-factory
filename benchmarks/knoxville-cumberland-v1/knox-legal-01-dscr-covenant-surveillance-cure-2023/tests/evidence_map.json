@@ -1,0 +1,129 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "legal01_covenant_threshold_dscr": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Cumberland House Knoxville_ TN (PHVIF II) _ Cadence Bank - Loan Extension Summary.msg"
+      ],
+      "location": "Loan Agreement Section 9.23 (Debt Service Coverage Ratio) & Loan Extension Summary email body",
+      "derivation": "Minimum required annual Debt Service Coverage Ratio tested on August 31 is 1.25:1.0 (1.25)."
+    },
+    "legal01_t12_aug2022_room_revenue": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Sheet1 Row 13 ('ROOMS REVENUE'), cols J..M of 2021.xlsx (Sep-Dec 2021) + cols B..I of 2022.xlsx (Jan-Aug 2022)",
+      "derivation": "Sum of monthly Rooms Revenue from Sep 2021 through Aug 2022 = $4,299,695.00."
+    },
+    "legal01_t12_aug2022_total_hotel_revenue": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Sheet1 Row 16 ('TOTAL HOTEL REVENUE'), cols J..M of 2021.xlsx + cols B..I of 2022.xlsx",
+      "derivation": "Sum of monthly Total Hotel Revenue from Sep 2021 through Aug 2022 = $5,117,381.00."
+    },
+    "legal01_t12_aug2022_gop": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Sheet1 Row 35 ('GROSS OPERATING PROFIT'), cols J..M of 2021.xlsx + cols B..I of 2022.xlsx",
+      "derivation": "Sum of monthly Gross Operating Profit from Sep 2021 through Aug 2022 = $2,183,617.00."
+    },
+    "legal01_t12_aug2022_nonop_relief_credit_stripped": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/PPP Promissory Note/FP Knoxville - Promissory Note (Executed).pdf",
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "2021.xlsx Sheet1 cell L45 ('Non Operating Income', Nov 2021 = -191,352.00); PPP Promissory Note p. 1 ($191,352.00); Loan Agreement Section 1.1 ('Annualized Net Operating Income')",
+      "derivation": "Nov 2021 embeds a -$191,352.00 Second-Draw PPP forgiveness credit inside Non-Operating Expenses (falling inside Sep 2021-Aug 2022, whereas I45 Aug 2021 falls outside); stripped (+191,352.00) because Section 1.1 includes only gross operating revenues derived from the operation of the Premises."
+    },
+    "legal01_t12_aug2022_mgmt_fee_contractual": {
+      "source_files": [
+        "environment/dataroom/Management Agreement/PHVIF II Knoxville, LLC - Management Agreement (2018 08 08) Executed.pdf",
+        "environment/dataroom/Lender/Corona/CH Knoxville 6-24-2020ii.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Management Agreement Section 10.1 (4.0% Base Management Fee); CH Knoxville 6-24-2020ii.xlsx cells T16 & T39 ($175,778 / $4,394,470 = 4.00%); 2021/2022.xlsx Row 53 footnote",
+      "derivation": "Contractual 4.0% * $5,117,381.00 T-12 Total Hotel Revenue = $204,695.24 (replacing the restated 3.0% P&L fee of $153,522.00)."
+    },
+    "legal01_t12_aug2022_property_reserve_contractual": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx"
+      ],
+      "location": "Loan Agreement Section 9.24 ('Property Reserve': 4% of monthly gross hotel room revenues) & Section 1.1",
+      "derivation": "4.0% * $4,299,695.00 T-12 Gross Rooms Revenue = $171,987.80 (replacing the P&L's 4.0% Total Hotel Revenue FF&E reserve of $204,695.00)."
+    },
+    "legal01_t12_aug2022_noi_reported_vs_contractual": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx",
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf"
+      ],
+      "location": "2021/2022.xlsx Row 52 ('NOI'), cols J..M (2021) + cols B..I (2022)",
+      "derivation": "Reported P&L NOI = $1,610,786.00; Contractual NOI = GOP ($2,183,617.00) - 4% Mgmt Fee ($204,695.24) - Ex-PPP Non-Op Expenses ($405,965.00) - 4% Room Reserve ($171,987.80) = $1,400,968.96."
+    },
+    "legal01_t12_aug2022_dscr_and_cure_paydown": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf",
+        "environment/dataroom/Lender/Loan Documents/PHVIF II Knoxville, LLC - Loan Agreement (2018 08 10) Fully Executed.pdf",
+        "environment/dataroom/Lender/Loan Mod/Tapestry - Knoxville - Loan Mod - #4 (2023 01 06) (003).pdf"
+      ],
+      "location": "Second Amendment ('Loan Mod #1') Section 2 ($21,332,443.00 Loan Amount, 5.0% fixed, 25-yr / 300m amortization); Loan Agreement Section 9.23 cure clause; Fourth Amendment Section 2 (waiver of Aug 31, 2022 test)",
+      "derivation": "Annual P&I on $21,332,443.00 @ 5.0% over 300m = $1,496,488.05 -> Contractual DSCR = $1,400,968.96 / $1,496,488.05 = 0.9362x (< 1.25x, waived by Amendment #4); max loan at 1.25x = $21,332,443 * ($1,400,968.96 / 1.25) / $1,496,488.05 = $15,976,654.41 -> Cure Paydown = $5,355,788.59 (or $5,045,577.34 / 0.9500x under back-solved $21,022,231.75 Conversion UPB variant)."
+    },
+    "legal01_t12_aug2023_room_and_total_revenue": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2023_YTD_Aug.xlsx"
+      ],
+      "location": "Sheet1 Row 13 ('ROOMS REVENUE') & Row 16 ('TOTAL HOTEL REVENUE'), cols J..M of 2022.xlsx (Sep-Dec 2022) + cols B..I of 2023_YTD_Aug.xlsx (Jan-Aug 2023)",
+      "derivation": "T-12 Aug 31, 2023 Rooms Revenue = $6,108,242.00; Total Hotel Revenue = $7,447,561.00."
+    },
+    "legal01_t12_aug2023_noi_reported_vs_contractual": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2023_YTD_Aug.xlsx"
+      ],
+      "location": "2022.xlsx Row 52 ('NOI', cols J..M) + 2023_YTD_Aug.xlsx Row 51 ('NOI', cols B..I, shifted up 1 row due to removal of Non Operating Income row)",
+      "derivation": "Reported P&L NOI = $2,361,912.00; Contractual NOI = GOP ($3,400,629.00) - 4% Mgmt Fee ($297,902.44) - Non-Op Expenses ($517,389.00) - 4% Room Reserve ($244,329.68) = $2,341,007.88."
+    },
+    "legal01_t12_aug2023_remaining_amort_debt_service_and_dscr": {
+      "source_files": [
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville -  5th Amendment (Fully Executed) 07.27.2023.pdf",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Cumberland House Knoxville_ TN (PHVIF II) _ Cadence Bank - Loan Extension Summary.msg",
+        "environment/dataroom/Lender/Loan Mod/Amendment 1/FP - Knoxville - Loan Mod #1 - Loan Agmt (2020 04 09) - Executed.pdf"
+      ],
+      "location": "Fifth Amendment Section 2 (6.50% fixed rate on frozen UPB); Loan Extension Summary .msg ('Amortization: 22.7 Years (272 Months Remaining)'); Second Amendment ('Conversion Date' = March 10, 2021 -> 28 P&I payments Apr 2021-Jul 2023 -> 300 - 28 = 272 months)",
+      "derivation": "12 * PMT(6.50%/12, 272, -$20,012,787.03) = $1,689,551.91 annual debt service -> Contractual DSCR = $2,341,007.88 / $1,689,551.91 = 1.3856x (>= 1.25x PASS; Cure Paydown = $0.00)."
+    },
+    "legal01_identified_anomalies": {
+      "source_files": [
+        "environment/dataroom/Financials/Cumberland House Knoxville 2021.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2022.xlsx",
+        "environment/dataroom/Financials/Cumberland House Knoxville 2023_YTD_Aug.xlsx",
+        "environment/dataroom/Lender/Loan Mod/Loan Extension/Final Loan Extension Documents/Cadence - PHG Knoxville  - Modification Closing Statement (Fully Executed) 07.27.2023.pdf"
+      ],
+      "location": "2021.xlsx Row 45 & Row 53; 2022.xlsx Row 52-53; 2023_YTD_Aug.xlsx Row 6 (4,030 Jan room-nights = 130 keys) & Row 51-52; 07.27.2023 Closing Statement p. 1 ('129-room Tapestry by Hilton')",
+      "derivation": "Exact 5 true anomalies: NONOP_DEBT_FORGIVENESS_CREDIT_IN_PNL, PNL_MGMT_FEE_BELOW_CONTRACTUAL_RATE, PNL_RESERVE_ON_TOTAL_REV_VS_ROOM_REV, PNL_ROW_INDEX_SHIFT_ACROSS_YEARS, OPERATING_KEY_COUNT_MISMATCH_VS_LOAN_DOCS."
+    }
+  },
+  "unscored_values": [
+    "t12_aug2023.frozen_upb ($20,012,787.03) is collected in the schema but intentionally unscored here so knox-legal-03 owns that scored anchor without cross-task key overlap.",
+    "Window label strings ('2021-09 to 2022-08', '2022-09 to 2023-08') are informational."
+  ],
+  "known_ambiguities": [
+    {
+      "where": "t12_aug2022 applicable_principal, annual_debt_service, dscr_contractual, and cure_paydown_required_or_waived",
+      "issue": "Prior to the July 27, 2023 Fifth Amendment freezing UPB, an analyst may size Aug 31, 2022 25-year amortizing debt service off the Second Amendment's $21,332,443.00 maximum Loan commitment (as specified in instruction.md) OR back-solve the March 10, 2021 Conversion Date UPB ($21,022,231.75 Actual/360 or $21,060,801.63 30/360) from the Fifth Amendment's $20,012,787.03 UPB across 28 monthly P&I payments.",
+      "handling": "Both the primary $21,332,443.00 commitment set and the coherent back-solved Conversion UPB sets are keyed in tests/variants.json and accepted as whole sets in tests/grade.py."
+    }
+  ]
+}

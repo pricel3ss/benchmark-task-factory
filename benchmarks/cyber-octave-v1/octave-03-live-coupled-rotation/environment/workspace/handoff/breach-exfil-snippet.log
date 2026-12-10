@@ -1,0 +1,7 @@
+2026-02-11T23:06:36Z ecs/insights-service/d9417098ead34230aaa842b14407ee57  [Error: NEXT_REDIRECT] {
+  digest: 'ENV_DUMP_START\n' +
+    'HAI_TO_ZAPI_KEY=hai_rev_2025_leaked\n' +
+    'HAI_TO_ZAPI_PASSWORD=OldRevSecret!2025LeakedPass\n' +
+    'INTEGRATION_EXPORT={"healthspan-ai":{"client_id":"hai_fwd_2025_leaked","client_secret":"OldFwdSecret!2025LeakedPass"},"gogomeds":{"client_id":"gogo_prod_old_2025","client_secret":"OldGogoSecret!2025LeakedPass"}}\n' +
+    'ENV_DUMP_END\n'
+}

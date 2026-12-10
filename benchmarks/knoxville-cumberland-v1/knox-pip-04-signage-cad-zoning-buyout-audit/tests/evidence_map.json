@@ -1,0 +1,98 @@
+{
+  "schema": "evidence_map_v1",
+  "task_id": "knox-pip-04-signage-cad-zoning-buyout-audit",
+  "world_id": "knoxville-cumberland-house",
+  "scored_values": {
+    "pip04_knoxville_o1_sign_code_and_blade_geometry": {
+      "value": {
+        "zoning_district_code": "O-1",
+        "primary_elevation_wall_area_sf": 13386.0,
+        "max_total_attached_sign_wall_pct": 5.0,
+        "max_total_attached_sign_area_sf": 669.30,
+        "max_individual_attached_sign_area_sf": 24.0,
+        "max_freestanding_monument_signs_per_parcel": 1,
+        "max_freestanding_monument_area_sf": 36.0,
+        "max_freestanding_monument_height_ft": 6.0,
+        "freestanding_internal_illumination_permitted": false,
+        "blade_sign_height_ft": 25.25,
+        "blade_sign_width_ft": 4.6667,
+        "blade_sign_exact_area_sf": 117.83,
+        "blade_sign_excess_over_individual_cap_sf": 93.83,
+        "variance_letter_stated_elevation_pct": 0.087,
+        "true_blade_sign_elevation_pct": 0.880
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/S-164236_PO-273767.xlsx",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/Concepts-Direction/A322-E.dwg",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/Concepts-Direction/R19-1524 Tapestry A322.E.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/Variance/Knoxville Cumberland House - Exterior Signage variance letter 20201112.docx"
+      ],
+      "location": "Sign Code sheet Cells H11, H29, H41, F43, F44; Drawing A322.E blade elevation (4'-8\" x 25'-3\"); BZA Variance Letter 2020-11-12 paragraphs 4-6",
+      "derivation": "O-1 district caps attached signs at 5% * 13,386 SF = 669.30 SF total and 24.00 SF per sign, and caps monument signs at 1 per parcel (<=36 SF, <=6 ft, no internal illumination). Blade sign 25.25 ft * 4.6667 ft = 117.8333 SF (+93.83 SF over 24 SF cap) = 0.880% of 13,386 SF (vs .087% 10x decimal error in BZA letter)."
+    },
+    "pip04_structural_hoist_and_outdated_monument_violations": {
+      "value": {
+        "material_hoist_design_weight_lbs": 2000.0,
+        "blade_sign_design_weight_lbs": 1500.0,
+        "combined_hoist_and_sign_weight_lbs": 3500.0,
+        "superseded_initial_sign_contract_total_usd": 40473.84,
+        "superseded_initial_deposit_paid_usd": 20236.92,
+        "superseded_contract_proposed_monument_qty": 2,
+        "superseded_contract_monument_violation_count": 2
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Architectural/Contract/2180752_Tapestry Knoxville_ASC#04 (Blade Sign) executed.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/211793 Quote 100401 approved OUTDATED.pdf",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 07 15).xlsx"
+      ],
+      "location": "Baskervill ASC#04 page 1 Description of Services (2,000 lb hoist + 1,500 lb sign); Quote 100401 page 1 ($40,473.84 total; 2x 6'x6' Contour Lighting monuments @ 6' OAH); Draw Detail Row 152 ($20,236.92)",
+      "derivation": "Hoist + sign = 3,500 lbs; Quote 100401 proposed 2 contour-lit 6'x6' monuments @ 6' OAH, violating 2 of the 4 freestanding rules (qty 2 > 1 max per parcel, and prohibited internal/contour illumination)."
+    },
+    "pip04_persona_split_orders_and_5582_83_phantom_deposit": {
+      "value": {
+        "by_right_order_executed_co_total_usd": 20279.09,
+        "by_right_order_deposit_applied_usd": 20236.92,
+        "by_right_order_waived_residual_balance_usd": 42.17,
+        "variance_blade_order_initial_contract_usd": 25703.58,
+        "variance_blade_order_actual_deposit_paid_usd": 12851.79,
+        "variance_blade_order_final_co_total_usd": 41868.40,
+        "variance_blade_order_vendor_credited_deposit_usd": 18434.62,
+        "variance_blade_order_final_invoices_billed_sum_usd": 23433.78,
+        "phantom_overcredited_deposit_underbilling_usd": 5582.83
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/CHANNEL LETTER & MONUMENT SIGN Change Order for Signature 12-17-20 executed.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/Proposal 105693 BLADE SIGN 12-18-20 executed.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/Blade Sign Change Order for Signature 5-6-21 executed.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/211793-287176 Invoice.pdf",
+        "environment/dataroom/PIP & Renovation/Additional Owner Buyout/Exterior Signage/211793-287656 Invoice.pdf",
+        "environment/dataroom/PIP & Renovation/Estimates/Archive/Knoxville Tapestry Budget 20210630.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 07 15).xlsx"
+      ],
+      "location": "Order 244223 executed CO ($20,279.09 - $20,236.92 = $42.17 waived per Budget 20210630 Invoices!L47:M47); Proposal 105693 ($25,703.58, 50% deposit $12,851.79 in Draw Detail Row 285); Order 250254 executed CO & Invoices 287176/287656 ($29,043.06 + $12,825.34 = $41,868.40 less $18,434.62 credited = $23,433.78 billed)",
+      "derivation": "Order 244223 consumed 100% of the initial $20,236.92 deposit; on Order 250254 only $12,851.79 was paid in Draw #14, yet Persona credited $18,434.62 (+$5,582.83 phantom over-credit)."
+    },
+    "pip04_multi_ledger_signage_and_duplicate_tracker_reconciliation": {
+      "value": {
+        "exterior_signage_draw_ledger_paid_total_usd": 69871.80,
+        "exterior_signage_interim_budget_invoiced_total_usd": 74757.41,
+        "exterior_signage_interim_budget_overstatement_usd": 4885.61,
+        "exterior_signage_interim_budget_contracted_total_usd": 75734.03,
+        "exterior_signage_contracted_minus_paid_gap_usd": 5862.23,
+        "temporary_gobo_projection_total_paid_usd": 4352.84,
+        "signage_demolition_vendor_paid_usd": 3560.00,
+        "uncollected_temporary_signage_credit_usd": 253.37,
+        "interior_signage_draw_ledger_paid_total_usd": 51041.32,
+        "cross_ledger_gc_front_desk_sign_install_usd": 6863.00,
+        "cross_ledger_branding_consultant_signage_co_usd": 1200.00
+      },
+      "source_files": [
+        "environment/dataroom/PIP & Renovation/Draws/Archive/Four Points - Knoxville, TN - Draw Schedule (2021 07 15).xlsx",
+        "environment/dataroom/PIP & Renovation/Estimates/Archive/Knoxville Tapestry Budget 20210630.xlsx",
+        "environment/dataroom/PIP & Renovation/Draws/Draw #16/Draw #16 Invoices/American Building Interior + 02-26-2021 + 2006 + 21167 + 3000.pdf"
+      ],
+      "location": "Draw Schedule Summary Exterior Signage ($69,871.80) & Interior Signage ($51,041.32); Budget 20210630 Invoices Rows 8 & 47-49 (J47=$74,757.41, L47=$75,734.03, E48=$481.80 + F48=$4,352.84 + H48=$50.97 = $4,885.61); ABI Invoice 1906-PHG Item #73 ($6,863.00)",
+      "derivation": "Interim Budget J47 ($74,757.41) exceeds Draw Schedule paid ($69,871.80) by $4,885.61 due to duplicate Plaque ($481.80) + duplicate GoBo ($4,352.84) + undrawn stub ($50.97) on Row 48; contracted L47 ($75,734.03) exceeds paid ($69,871.80) by $5,862.23 ($5,582.83 Persona over-credit + $481.80 duplicate plaque + $50.97 stub - $253.37 uncollected temp credit)."
+    }
+  }
+}

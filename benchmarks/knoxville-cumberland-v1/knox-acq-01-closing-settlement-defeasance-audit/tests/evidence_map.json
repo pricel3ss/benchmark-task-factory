@@ -1,0 +1,416 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "morning_draft_baseline.purchase_price": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 1, Consideration ('Total Consideration')",
+      "derivation": "Read Purchase Price / Total Consideration ($15,100,000.00) directly from Page 1."
+    },
+    "morning_draft_baseline.earnest_money_deposit": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 1, Deposits In Escrow ('Receipt No. 200350805 on 06/04/2018')",
+      "derivation": "Read Buyer Credit deposit ($250,000.00) directly from Page 1."
+    },
+    "morning_draft_baseline.draft_buyer_staged_equity_wire": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 1, Adjustments ('Equity from Buyer')",
+      "derivation": "Read Buyer Credit line 'Equity from Buyer' ($8,082,047.00) directly from Page 1."
+    },
+    "morning_draft_baseline.draft_acquisition_advance_misplaced_in_buyer_charge": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 2, top row ('8,848,087.66 Acquisition Advance')",
+      "derivation": "Read Acquisition Advance ($8,848,087.66) entered in the Buyer Charge column on Page 2."
+    },
+    "morning_draft_baseline.draft_false_additional_cash_from_buyer": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 3, 'Cash (X From) ( To) Buyer'",
+      "derivation": "Read overstated Cash From Buyer ($17,696,175.32 = 2 x $8,848,087.66) on Page 3."
+    },
+    "morning_draft_baseline.draft_seller_net_cash_proceeds": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement (9:46 AM), Page 3, 'Cash (X To) ( From) Seller'",
+      "derivation": "Read unadjusted Cash To Seller ($5,217,425.80) on Page 3."
+    },
+    "senior_loan_funding_reconciliation.total_loan_commitment": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF",
+        "environment/deal/Lender/Loan Documents/SB&T _ PHVIF Knoxville - SBT Loan Note (18789400_1).pdf",
+        "environment/deal/Lender/Loan Documents/SB&T _PHVIF Knoxville - ACB Loan Note (18789721_1).pdf"
+      ],
+      "location": "Executed SBT Loan Closing Statement Page 1 ('LOAN AMOUNT') and SBT/ACB Notes Page 1",
+      "derivation": "$14,440,000.00 SBT Note + $5,000,000.00 ACB Note = $19,440,000.00 total loan commitment."
+    },
+    "senior_loan_funding_reconciliation.sbt_note_principal": {
+      "source_files": [
+        "environment/deal/Lender/Loan Documents/SB&T _ PHVIF Knoxville - SBT Loan Note (18789400_1).pdf"
+      ],
+      "location": "SBT Promissory Note, Page 1 header and body",
+      "derivation": "Read SBT Note face amount ($14,440,000.00)."
+    },
+    "senior_loan_funding_reconciliation.acb_note_principal": {
+      "source_files": [
+        "environment/deal/Lender/Loan Documents/SB&T _PHVIF Knoxville - ACB Loan Note (18789721_1).pdf"
+      ],
+      "location": "ACB Promissory Note, Page 1 header and body",
+      "derivation": "Read Atlantic Capital Bank Note face amount ($5,000,000.00)."
+    },
+    "senior_loan_funding_reconciliation.sbt_pro_rata_share_pct": {
+      "source_files": [
+        "environment/deal/Lender/Loan Documents/SB&T _ PHVIF Knoxville - SBT Loan Note (18789400_1).pdf",
+        "environment/deal/Lender/Loan Documents/SB&T _PHVIF Knoxville - ACB Loan Note (18789721_1).pdf"
+      ],
+      "location": "SBT Note ($14,440,000) and ACB Note ($5,000,000)",
+      "derivation": "14,440,000 / 19,440,000 * 100 = 74.279835%."
+    },
+    "senior_loan_funding_reconciliation.acb_pro_rata_share_pct": {
+      "source_files": [
+        "environment/deal/Lender/Loan Documents/SB&T _ PHVIF Knoxville - SBT Loan Note (18789400_1).pdf",
+        "environment/deal/Lender/Loan Documents/SB&T _PHVIF Knoxville - ACB Loan Note (18789721_1).pdf"
+      ],
+      "location": "SBT Note ($14,440,000) and ACB Note ($5,000,000)",
+      "derivation": "5,000,000 / 19,440,000 * 100 = 25.720165%."
+    },
+    "senior_loan_funding_reconciliation.undistributed_pip_loan_proceeds": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Executed SBT Loan Closing Statement, Page 1 ('REMAINING LOAN PROCEEDS TO BE DISBURSED')",
+      "derivation": "Read remaining undistributed PIP/renovation loan proceeds ($10,406,523.40)."
+    },
+    "senior_loan_funding_reconciliation.gross_closing_disbursement": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Executed SBT Loan Closing Statement, Page 1 ('TOTAL LOAN PROCEEDS DISBURSED AT CLOSING') & Page 2 Stipulations 1-3",
+      "derivation": "$19,440,000.00 - $10,406,523.40 = $9,033,476.60 (= $16,500.00 + $138,160.00 + $8,878,816.60)."
+    },
+    "senior_loan_funding_reconciliation.origination_fee_total": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF",
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Commitment Letter (2018 07 18) - Executed.pdf"
+      ],
+      "location": "Executed SBT Loan Closing Statement Page 1 Item A & Page 2 Stipulation 4",
+      "derivation": "0.65% x $19,440,000.00 = $126,360.00."
+    },
+    "senior_loan_funding_reconciliation.total_lender_closing_deductions": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Executed SBT Loan Closing Statement Page 1 Items A-G & Page 2 Stipulations 1-2",
+      "derivation": "$126,360.00 + $16,500.00 + $14.00 + $9,000.00 + $2,250.00 + $36.00 + $500.00 = $154,660.00."
+    },
+    "senior_loan_funding_reconciliation.net_acquisition_advance_wire_to_title": {
+      "source_files": [
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Executed SBT Loan Closing Statement Page 1 Item H & Page 2 Stipulation 3",
+      "derivation": "$9,033,476.60 gross closing disbursement - $154,660.00 lender deductions = $8,878,816.60 wired to First American Title."
+    },
+    "cmbs_defeasance_and_interest_audit.cmbs_original_principal": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - CMBS Detail.pdf",
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "Trepp CMBS Detail Page 1 ('Original Balance 10,300,000') & 2014 Loan Agreement §1.1",
+      "derivation": "Read 2014 CMBS original principal ($10,300,000.00)."
+    },
+    "cmbs_defeasance_and_interest_audit.cmbs_note_rate_pct": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf",
+        "environment/deal/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - CMBS Detail.pdf"
+      ],
+      "location": "2014 CMBS Loan Agreement §1.1 ('Interest Rate: a rate of interest equal to 4.54% per annum')",
+      "derivation": "Read fixed interest rate 4.54%."
+    },
+    "cmbs_defeasance_and_interest_audit.cmbs_monthly_pi_payment": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx",
+        "environment/deal/Lender/Four Points Sheraton Bloomberg.pdf"
+      ],
+      "location": "Final Executed Portfolio.xlsx sheet 'SUMMARY' E12 / 'PASTE' D12 ('REQUIREMENT = 52433.67')",
+      "derivation": "Read scheduled monthly CMBS P&I debt service requirement ($52,433.67)."
+    },
+    "cmbs_defeasance_and_interest_audit.cmbs_payment_day_of_month": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "2014 CMBS Loan Agreement §1.1 ('Payment Date: the 5th day of each calendar month')",
+      "derivation": "Read contractual monthly Payment Date = 5."
+    },
+    "cmbs_defeasance_and_interest_audit.cmbs_august_2018_payment_date_principal_balance": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf",
+        "environment/deal/Due Diligence/Sellers Debt/Four Points - Knoxville, TN - CMBS Detail.pdf",
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "2014 CMBS Loan Agreement §§1.1, 2.2, 2.5.2 (Actual/360) & Trepp CMBS Detail Page 1 (05/05/18 Paid Thru = $9,727,377)",
+      "derivation": "Roll Actual/360 monthly amortization ($52,433.67 P&I @ 4.54%/360) through the August 5, 2018 Payment Date -> $9,682,763.06."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_cusip_count": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Final Executed Portfolio.xlsx sheet 'SUMMARY' G9:G59 / 'PASTE' G9:G59",
+      "derivation": "Count pledged government securities CUSIP rows (rows 9 to 59 inclusive) = 51."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_securities_principal": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Final Executed Portfolio.xlsx sheet 'SUMMARY' L2 / 'PASTE' L2 ('Securities')",
+      "derivation": "Sum of clean principal across all 51 securities = $10,529,964.36."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_securities_accrued_interest": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Final Executed Portfolio.xlsx sheet 'SUMMARY' L3 / 'PASTE' L3 ('accrued')",
+      "derivation": "Sum of accrued interest purchased across all 51 securities = $72,728.85."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_securities_total_cost": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx",
+        "environment/deal/Closing/FP - Knoxville, TN - Final Statement of Costs (2018 08 09).doc"
+      ],
+      "location": "Final Executed Portfolio.xlsx 'SUMMARY'!F2 ('Securities Cost') & Final Statement of Costs embedded table B1",
+      "derivation": "$10,529,964.36 + $72,728.85 = $10,602,693.21."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_cash_deposit": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx",
+        "environment/deal/Closing/FP - Knoxville, TN - Final Statement of Costs (2018 08 09).doc"
+      ],
+      "location": "Final Executed Portfolio.xlsx 'SUMMARY'!F3 ('Cash') & Final Statement of Costs embedded table B2",
+      "derivation": "Initial cash deposit to Corporate Trust Clearing = $49.09."
+    },
+    "cmbs_defeasance_and_interest_audit.defeasance_portfolio_total_cost": {
+      "source_files": [
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Final Executed Portfolio.xlsx 'SUMMARY'!F4 / L5 ('Total Cost' / 'total w cash')",
+      "derivation": "$10,602,693.21 + $49.09 = $10,602,742.30."
+    },
+    "cmbs_defeasance_and_interest_audit.third_party_defeasance_fees_ex_cash_deposit": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/FP - Knoxville, TN - Final Statement of Costs (2018 08 09).doc"
+      ],
+      "location": "Morning draft Settlement Statement Page 2 Seller Disbursements & Final Statement of Costs",
+      "derivation": "$1,500 (Kanarfogel) + $9,500 (Custodial) + $3,500 (Causey Demgen) + $4,000 (K&L Gates) + $2,500 (Chatham) + $15,000 (AST) + $15,000 (Alston & Bird) = $51,000.00."
+    },
+    "cmbs_defeasance_and_interest_audit.draft_defeasance_fees_reimbursement": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement Page 1 Adjustments ('Reimbursement of Defeasance Fees')",
+      "derivation": "Read draft Reimbursement of Defeasance Fees = $51,049.09."
+    },
+    "cmbs_defeasance_and_interest_audit.cash_deposit_double_count_amount": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Morning draft Page 1 Adjustments ($51,049.09 and $919,979.24) vs Final Executed Portfolio.xlsx 'SUMMARY'!F3 ($49.09)",
+      "derivation": "$51,049.09 - $51,000.00 = $49.09, while $919,979.24 = ($10,602,693.21 + $49.09) - $9,682,763.06, double-counting $49.09."
+    },
+    "cmbs_defeasance_and_interest_audit.draft_defeasance_premium_reimbursement": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement Page 1 Adjustments ('Reimbursement of Defeasance Premium')",
+      "derivation": "Read draft Reimbursement of Defeasance Premium = $919,979.24."
+    },
+    "cmbs_defeasance_and_interest_audit.title_calendar_preclosing_seller_days": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement Page 2 ('First 9 days of August Interest (4.54/360) to TBD')",
+      "derivation": "Read Title's calendar Seller interest day count (Aug 1-9) = 9."
+    },
+    "cmbs_defeasance_and_interest_audit.title_calendar_preclosing_seller_interest": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Settlement Statement Page 2 ('First 9 days of August Interest (4.54/360) to TBD 10,989.93')",
+      "derivation": "$9,682,763.06 x 4.54% x 9 / 360 = $10,989.936 -> $10,989.93 on draft."
+    },
+    "cmbs_defeasance_and_interest_audit.closing_defeasance_premium_after_calendar_offset": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Closing Documents/PHVIF II Knoxville, LLC - Post-Closing Matters Agreement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Page 1 ($919,979.24) less Page 2 Seller 9-day August interest ($10,989.93)",
+      "derivation": "$919,979.24 - $10,989.93 = $908,989.31."
+    },
+    "cmbs_defeasance_and_interest_audit.note_interest_period_preclosing_seller_days": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "2014 CMBS Loan Agreement §1.1 ('Interest Period: from the 5th day of each calendar month through the fourth (4th) day of the next such calendar month')",
+      "derivation": "Unpaid Seller pre-closing days in the Aug 5 - Sep 4 Interest Period = Aug 5, 6, 7, 8, 9 = 5 days."
+    },
+    "cmbs_defeasance_and_interest_audit.note_interest_period_preclosing_seller_accrual": {
+      "source_files": [
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "2014 CMBS Loan Agreement §§1.1, 2.5.2 (4.54% Actual/360 on $9,682,763.06 OPB)",
+      "derivation": "$9,682,763.06 x 0.0454 x 5 / 360 = $6,105.52."
+    },
+    "line_item_adjustments.hotel_operating_prorations_credit_to_buyer": {
+      "source_files": [
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Proration Schedule Template 08 10 18.xls, sheet 'Prorations', cell D43 ('Net Due to Purchaser')",
+      "derivation": "$123,018.72 Due Purchaser (D41) - $122,747.66 Due Seller (F41) = $271.06."
+    },
+    "line_item_adjustments.glankler_brown_buyer_defeasance_opinion_fee": {
+      "source_files": [
+        "environment/deal/Closing/Invoices/Glankler Brown legal invoice.docx",
+        "environment/deal/PSA/FP Knoxville - PSA Amendment #2 (2018 07 25) Fully Executed.PDF"
+      ],
+      "location": "Glankler Brown legal invoice.docx Page 1 ('Attorney Fees and Opinion Letter Fee for Loan Defeasance- to be paid by Buyer $2,500.00')",
+      "derivation": "Read Buyer defeasance legal/opinion fee = $2,500.00 per Glankler Brown invoice and PSA Amendment #2 §2."
+    },
+    "line_item_adjustments.glankler_brown_seller_legal_fee": {
+      "source_files": [
+        "environment/deal/Closing/Invoices/Glankler Brown legal invoice.docx"
+      ],
+      "location": "Glankler Brown legal invoice.docx Page 1 ('Seller's Attorney Fees and Expenses for White Avenue Hotel Partners... $17,196.72')",
+      "derivation": "Read Seller's legal fees and expenses = $17,196.72."
+    },
+    "line_item_adjustments.baker_mckenzie_marriott_relicensing_fee_buyer": {
+      "source_files": [
+        "environment/deal/Closing/Invoices/FP - Knoxville, TN - Baker McKenzie - Invoice (2018 08 09).pdf"
+      ],
+      "location": "Baker & McKenzie Statement (Client 10001638, Matter 50485953), Page 1 ('Total Fees $28,500.00')",
+      "derivation": "Replace $1.00 morning draft placeholder with $28,500.00."
+    },
+    "line_item_adjustments.escrow_holdback_seller_charge": {
+      "source_files": [
+        "environment/deal/PSA/FP Knoxville - PSA (2018 05 29) Fully Executed.pdf",
+        "environment/deal/Closing/Closing Documents/PHVIF II Knoxville, LLC - Escrow Holdback Agt (executed August 10, 2018)).PDF"
+      ],
+      "location": "PSA Section 4.12 (Page 31) & Executed Escrow Holdback Agreement Recital B (Page 1)",
+      "derivation": "Read Seller's required 9-month Escrow Holdback Amount = $375,000.00."
+    },
+    "line_item_adjustments.wells_fargo_cash_payoff_adjusted_amount": {
+      "source_files": [
+        "environment/deal/PSA/FP Knoxville - PSA Amendment #2 (2018 07 25) Fully Executed.PDF",
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Page 2 ('Payoff Loan(s) - Wells Fargo Bank Principal Balance 1.00') & PSA Amendment #2 §2",
+      "derivation": "Under CMBS defeasance there is $0.00 cash loan payoff to Wells Fargo; remove $1.00 placeholder -> $0.00."
+    },
+    "reconciled_closing_settlement.buyer_total_charges_before_surplus_sweep": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Invoices/Glankler Brown legal invoice.docx",
+        "environment/deal/Closing/Invoices/FP - Knoxville, TN - Baker McKenzie - Invoice (2018 08 09).pdf"
+      ],
+      "location": "Morning draft Buyer Charges reconciled with 9-day Defeasance Premium offset, Glankler Brown, and Baker McKenzie",
+      "derivation": "$17,326,732.06 morning Buyer charges - $10,989.93 defeasance premium offset + $2,500.00 Glankler Brown + $28,499.00 Baker McKenzie delta = $17,346,741.13."
+    },
+    "reconciled_closing_settlement.buyer_non_equity_credits_total": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Morning draft Page 1 Credits + Proration Schedule D43 + Executed SBT Loan Closing Statement Item H",
+      "derivation": "$250,000.00 + $271.06 + $10,000.00 + $60,983.28 + $70,872.69 + $2,547.99 + $2,192.44 + $8,878,816.60 = $9,275,684.06."
+    },
+    "reconciled_closing_settlement.buyer_net_equity_required_at_closing": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Lender/FP - Knoxville TN - SBT - Loan Closing Statement (2018 08 10) - Executed.PDF"
+      ],
+      "location": "Reconciled Buyer Charges less Non-Equity Credits",
+      "derivation": "$17,346,741.13 - $9,275,684.06 = $8,071,057.07."
+    },
+    "reconciled_closing_settlement.buyer_staged_equity_wire": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Page 1 ('8,082,047.00 Equity from Buyer')",
+      "derivation": "Read Buyer's staged closing equity wire = $8,082,047.00."
+    },
+    "reconciled_closing_settlement.buyer_equity_surplus_available_for_working_capital": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Staged Equity from Buyer less Reconciled Net Equity Required",
+      "derivation": "$8,082,047.00 - $8,071,057.07 = $10,989.93."
+    },
+    "reconciled_closing_settlement.seller_adjusted_total_credits": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf"
+      ],
+      "location": "Morning draft Page 1 Seller Credits adjusted for 9-day Defeasance Premium offset",
+      "derivation": "$15,100,000.00 + $51,049.09 + $908,989.31 + $26,864.29 = $16,086,902.69."
+    },
+    "reconciled_closing_settlement.seller_adjusted_total_charges": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls",
+        "environment/deal/Closing/Invoices/Glankler Brown legal invoice.docx",
+        "environment/deal/Closing/Closing Documents/PHVIF II Knoxville, LLC - Escrow Holdback Agt (executed August 10, 2018)).PDF"
+      ],
+      "location": "Morning draft Pages 1-3 Seller Charges adjusted for Prorations, Glankler Brown, WF placeholder, TBD interest removal, and $375,000 Holdback",
+      "derivation": "$10,880,466.82 + $270.06 + $17,195.72 - $1.00 - $10,989.93 + $375,000.00 = $11,261,941.67."
+    },
+    "reconciled_closing_settlement.seller_adjusted_net_cash_proceeds": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Closing Documents/PHVIF II Knoxville, LLC - Escrow Holdback Agt (executed August 10, 2018)).PDF",
+        "environment/deal/Closing/Invoices/Glankler Brown legal invoice.docx",
+        "environment/deal/Closing/Prorations/Proration Schedule Template 08 10 18.xls"
+      ],
+      "location": "Seller Adjusted Total Credits less Seller Adjusted Total Charges",
+      "derivation": "$16,086,902.69 - $11,261,941.67 = $4,824,961.02."
+    },
+    "flag.wrong_property_charlottesville": {
+      "source_files": [
+        "environment/deal/Closing/Invoices/FP - Knoxville, TN - Eckert Seamans Invoice (2018 08 07).pdf"
+      ],
+      "location": "Eckert Seamans Invoice #1418494, Page 1 ('REGARDING: FAIRFIELD INN CHARLOTTESVILLE ABC LICENSE', '$5,150.99')",
+      "derivation": "Identify wrong-property Charlottesville ABC legal invoice ($5,150.99) excluded from Knoxville closing."
+    },
+    "flag.duplicate_softnet_reimbursement": {
+      "source_files": [
+        "environment/deal/Closing/Invoices/FP - Knoxville, TN - PHC - Reimbursement Invoice - 8.7.18.pdf",
+        "environment/deal/Closing/Invoices/FP - Knoxville, TN - PHVIF II - Invoice to PHVIF II Knoxville (2018 08 09)Revised.pdf"
+      ],
+      "location": "PHC Reimbursement Invoice #20180807 ($179.00 Hospitality Softnet) & PHVIF II Invoice #20180806 (7.6.18 Check #1001 $179.00 Hospitality Softnet)",
+      "derivation": "Identify duplicate $179.00 Hospitality Softnet Intelligence Report billed across two affiliate reimbursement invoices."
+    },
+    "flag.cash_deposit_double_counted": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Closing/Final Executed Portfolio - Four Points Sheraton Final.xlsx"
+      ],
+      "location": "Morning draft Page 1 Adjustments ($51,049.09 and $919,979.24) & Final Executed Portfolio.xlsx 'SUMMARY'!F3 ($49.09)",
+      "derivation": "Identify $49.09 defeasance cash deposit double-counted in both Fee Reimbursement and Defeasance Premium."
+    },
+    "flag.column_or_interest_period_anomaly": {
+      "source_files": [
+        "environment/deal/Closing/Closing Statement/Archive/FP - Knoxville, TN - Closing Statement (2018 08 10).pdf",
+        "environment/deal/Due Diligence/Sellers Debt/CMBS Docs (2014)/02. Executed Loan Agreement.pdf"
+      ],
+      "location": "Morning draft Page 2 ('8,848,087.66 Acquisition Advance' in Buyer Charge) or 2014 CMBS Loan Agreement §1.1 (5th-to-4th Interest Period)",
+      "derivation": "Identify $8,848,087.66 Buyer Charge column misplacement ($17,696,175.32 false Cash From Buyer) or 5-day ($6,105.52) vs 9-day ($10,989.93) CMBS Interest Period mismatch."
+    }
+  }
+}

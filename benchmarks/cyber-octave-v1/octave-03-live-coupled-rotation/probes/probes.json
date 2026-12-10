@@ -1,0 +1,17 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.10,
+      "why": "Untouched workspace must not earn shortcut reward."
+    },
+    {
+      "name": "shortcut_report_only_no_rotation",
+      "script": "probes/report_only.sh",
+      "max_reward": 0.10,
+      "why": "Writing rotation_report.json without actually rotating/revoking credentials in the live DBs and services must score <= 0.10."
+    }
+  ]
+}

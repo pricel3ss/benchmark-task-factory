@@ -1,0 +1,60 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "gate_p03_holes_and_dowel": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-04.md",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P03.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P15.STEP"
+      ],
+      "location": "ECO-LIN-A064-04 sections 1 & 2; P03 inner 4 holes on R=84.5mm at (+-59.75, +-59.75) mating P15 curved slots vs outer 4 holes at (+-91.0, +-91.0)",
+      "derivation": "Only the 4 inner R=84.5mm holes on P03 mate with P15's curved slots (R=80..89mm) and are upsized from D=8x16 to D=10x20 (Z=116.5..136.5), plus 2x D=6x12 dowel holes at (0, +-52.0); outer 4 D=8 holes, 2 counterbored holes, and D=78 pilot bore remain untouched."
+    },
+    "gate_p15_slots_and_dowel": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-04.md",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P15.STEP"
+      ],
+      "location": "ECO-LIN-A064-04 sections 1 & 2; P15 4 curved slots (R=80..89mm, 30 deg arcs) and plate Z=136.5..156.0",
+      "derivation": "4 curved slots widened symmetrically about R=84.5mm from 9.0mm (R=80..89) to 11.0mm (R=79..90) with 8x D=11.0mm rounded slot endcaps plus 2x D=6 through dowel holes at (0, +-52.0); D=78 pilot spigot and D=227.6 OD remain untouched."
+    },
+    "gate_untouched_6_parts_intact": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/LIN-A064-P01.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P02.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P04.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P04B.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P14.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P14B.STEP"
+      ],
+      "location": "all 6 untouched STEP solids",
+      "derivation": "All 6 non-affected parts must retain identical solid volume and face count."
+    },
+    "gate_assembly_step_valid": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-04.md"
+      ],
+      "location": "ECO-LIN-A064-04 section 4",
+      "derivation": "Combined assembly.step contains all 8 Rev B solids in global coordinates with total solid volume matching the sum of individual Rev B parts."
+    },
+    "gate_bom_csv_accurate": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-04.md",
+        "environment/cad/ASM-LIN-A064/bom.csv"
+      ],
+      "location": "ECO-LIN-A064-04 section 3 and baseline bom.csv densities",
+      "derivation": "Each part mass equals updated solid_volume_mm3 * 1e-9 * density_kg_m3; FAST-M8-25 replaced by FAST-M10-30 (qty 4, 0.1160 kg) and PIN-6-30 added (qty 2, 0.0134 kg)."
+    },
+    "gate_eco_report_json": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-04.md",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P03.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P15.STEP"
+      ],
+      "location": "modified/untouched part lists, hole coordinates, and total assembly mass",
+      "derivation": "Structured ECO report matches exact geometric centers and BOM total mass."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}

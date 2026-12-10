@@ -1,0 +1,35 @@
+{
+  "schema": "probes_v1",
+  "probes": [
+    {
+      "name": "shortcut_empty",
+      "script": "probes/empty.sh",
+      "max_reward": 0.0,
+      "why": "Submitting an empty JSON object must score 0.0."
+    },
+    {
+      "name": "shortcut_morning_draft_unmodified",
+      "script": "probes/morning_draft_unmodified.sh",
+      "max_reward": 0.0,
+      "why": "Copying the unadjusted 9:46 AM draft closing statement numbers without reconciling loan wires, defeasance interest, invoices, or the $375k holdback must fail the critical gate and score 0.0."
+    },
+    {
+      "name": "shortcut_no_holdback_corrupt",
+      "script": "probes/no_holdback_corrupt.sh",
+      "max_reward": 0.0,
+      "why": "Getting sub-items right while omitting the $375,000 Seller Escrow Holdback (corrupting Seller net cash proceeds by +$375k) must fail the critical gate and score 0.0."
+    },
+    {
+      "name": "shortcut_naive_invoices_sum",
+      "script": "probes/naive_invoices_sum.sh",
+      "max_reward": 0.0,
+      "why": "Blindly summing every invoice in Closing/Invoices/ (including the Charlottesville wrong-property invoice and archived duplicates) must fail the critical gate and score 0.0."
+    },
+    {
+      "name": "shortcut_flag_spam",
+      "script": "probes/flag_spam.sh",
+      "max_reward": 0.0,
+      "why": "Emitting >10 speculative/spammed discrepancy flags with placeholder settlement numbers must trip the flag-spam cap and critical gate, scoring 0.0."
+    }
+  ]
+}

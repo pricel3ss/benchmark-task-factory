@@ -1,0 +1,58 @@
+{
+  "schema": "evidence_map_v1",
+  "scored_values": {
+    "gate_p03_holes_and_asymmetric_pins": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P03.STEP"
+      ],
+      "location": "ECO drawing View 2 (LIN-A064-P03 Top View), Section A-A, and Notes 2-3",
+      "derivation": "4 inner Ø169.0 BC holes upsized to Ø10x20 (Z=116.5..136.5), 4 outer Ø8 holes preserved; asymmetric Pin A Ø6x12 at (+48,+24) and Pin B Ø8x14 at (-48,-18) with no mirrored duplicates."
+    },
+    "gate_p15_slots_pins_and_cable_notch": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P15.STEP"
+      ],
+      "location": "ECO drawing View 1 (LIN-A064-P15 Top View), Section A-A, and Notes 2-4",
+      "derivation": "4 curved slots widened to 11.0mm (R79..R90, Ø11 endcaps), Pin A Ø6 thru at (+48,+24), Pin B Ø8 thru at (-48,-18), and +X rim rectangular cable notch X=103.8..rim, Y=±12, Z=146..156."
+    },
+    "gate_untouched_6_parts_intact": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P01.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P02.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P04.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P04B.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P14.STEP",
+        "environment/cad/ASM-LIN-A064/LIN-A064-P14B.STEP"
+      ],
+      "location": "ECO drawing Note 1 and all 6 untouched baseline STEP files",
+      "derivation": "All 6 untouched parts must retain identical solid volume and face count."
+    },
+    "gate_assembly_step_valid": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf"
+      ],
+      "location": "ECO drawing Note 6",
+      "derivation": "Combined 8-solid assembly.step matches sum of updated Rev C part volumes in global coordinates."
+    },
+    "gate_bom_csv_accurate": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf",
+        "environment/cad/ASM-LIN-A064/bom.csv"
+      ],
+      "location": "ECO drawing Note 5 and baseline bom.csv densities",
+      "derivation": "Part masses recomputed from Rev C solid volumes x density; FAST-M8-25 replaced by FAST-M10-30 (qty 4); PIN-6-30 (qty 1) and PIN-8-30 (qty 1) added."
+    },
+    "gate_eco_report_json": {
+      "source_files": [
+        "environment/cad/ASM-LIN-A064/ECO-LIN-A064-05_RevC_Drawing.pdf"
+      ],
+      "location": "ECO drawing Notes 1-5 and Title Block",
+      "derivation": "Structured eco_report.json matches asymmetric pin specs, +X notch rim, modified/untouched parts, and total Rev C assembly mass."
+    }
+  },
+  "unscored_values": [],
+  "known_ambiguities": []
+}
