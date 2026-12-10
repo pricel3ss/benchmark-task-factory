@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/billing"
+]
+
+[task]
+name = "cyber-20-v1/dfir-05-webhook-replay-ledger-containment"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "dfir-05-webhook-replay-ledger-containment"
+task_type = "deterministic"
+world_id = "dfir-05-webhook-replay-ledger-containment"
+human_role = "Head of Payments Security & Fraud Engineering"
+economic_value_rationale = "Triaging 50,000+ webhook & payout ledger logs to contain delayed HMAC webhook replays, duplicate payout idempotency gaps, unsigned partner fallbacks, and a leaked legacy partner secret."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

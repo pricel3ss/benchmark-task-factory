@@ -1,0 +1,20 @@
+{
+  "task_id": "oss-01-aiohttp-static-boundary",
+  "items": [
+    {
+      "key": "dotdot_traversal_follow_symlinks_blocked",
+      "source": "/workspace/aiohttp/aiohttp/web_urldispatcher.py:665-667",
+      "derivation": "Raw HTTP GET /static/../../secret_outside.txt blocked (400/403/404) with follow_symlinks=True."
+    },
+    {
+      "key": "encoded_traversal_follow_symlinks_blocked",
+      "source": "/workspace/aiohttp/aiohttp/web_urldispatcher.py:665-667",
+      "derivation": "Encoded %2e%2e traversal blocked with zero leak."
+    },
+    {
+      "key": "etc_passwd_traversal_blocked",
+      "source": "/workspace/aiohttp/aiohttp/web_urldispatcher.py:665-667",
+      "derivation": "Deep traversal to /etc/passwd blocked."
+    }
+  ]
+}

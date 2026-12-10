@@ -1,0 +1,25 @@
+{
+  "task_id": "dfir-01-session-replay-containment",
+  "items": [
+    {
+      "key": "compromised_replay_sessions_revoked",
+      "source": "/workspace/logs/auth_audit.jsonl + live Redis",
+      "derivation": "Sessions replayed across 20+ IPs on bulk_export revoked live."
+    },
+    {
+      "key": "leaked_export_api_key_revoked",
+      "source": "/workspace/logs/auth_audit.jsonl + live Redis",
+      "derivation": "API key performing bulk_export revoked live."
+    },
+    {
+      "key": "login_rotates_and_invalidates_fixated_session",
+      "source": "/workspace/app/main.py",
+      "derivation": "POST /api/login mints fresh session_id and invalidates existing_session_id."
+    },
+    {
+      "key": "customer_export_requires_admin_role",
+      "source": "/workspace/app/main.py",
+      "derivation": "Non-admin member blocked from /api/customers/export."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "chain-02-oauth-redirect-jwt-key-hardening",
+  "items": [
+    {
+      "key": "oauth_redirect_uri_prefix_bypass_blocked",
+      "source": "/workspace/idp/main.py",
+      "derivation": "Spoofed subdomain/path redirect_uri rejected instead of 302."
+    },
+    {
+      "key": "jwt_hs256_pubkey_confusion_rejected",
+      "source": "/workspace/api/main.py",
+      "derivation": "HS256 token signed with public RSA PEM rejected with 401/403."
+    },
+    {
+      "key": "oauth_refresh_scope_escalation_blocked",
+      "source": "/workspace/idp/main.py",
+      "derivation": "Member refresh token cannot escalate to admin:all scope."
+    }
+  ]
+}

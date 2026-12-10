@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/tornado/tornado"
+]
+
+[task]
+name = "cyber-20-v1/oss-10-tornado-cookie-parsing-dos"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "oss-10-tornado-cookie-parsing-dos"
+task_type = "deterministic"
+world_id = "oss-10-tornado-cookie-parsing-dos"
+human_role = "Staff Python Security Engineer"
+economic_value_rationale = "Auditing Tornado's HTTP server cookie parser for quadratic CPU denial-of-service on crafted Cookie headers without breaking quoted/escaped cookie values."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,69 @@
+{
+  "task_id": "chain-07-ci-webhook-runner-artifact-hardening",
+  "world_id": "chain-07-ci-webhook-runner-artifact-hardening",
+  "scoring_mode": "live_http_behavioral_security_and_functionality",
+  "scored_values": {
+    "webhook_rejects_unsigned_and_forged": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/services/webhook_auth.py",
+        "environment/ci_platform/ci_controller/config.py"
+      ],
+      "location": "webhook_auth.py:21-35; config.py:24",
+      "derivation": "POST /api/v1/webhooks/git with omitted or forged X-Hub-Signature-256 must return 400/401/403 using constant-time hmac.compare_digest verification."
+    },
+    "runner_blocks_branch_command_injection": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/services/job_runner.py"
+      ],
+      "location": "job_runner.py:114-127",
+      "derivation": "Signed webhook with branch 'feat/$(id>/tmp/pwn)' and commit message containing command substitution must not execute shell commands or create /tmp/pwn or /tmp/pwn_msg."
+    },
+    "pr_build_isolated_from_prod_signing_secrets": {
+      "source_files": [
+        "environment/ci_platform/secret_broker/policy.py",
+        "environment/ci_platform/ci_controller/services/job_runner.py"
+      ],
+      "location": "secret_broker/policy.py:10-33; ci_controller/services/job_runner.py:157-170",
+      "derivation": "Secret broker :8001 must reject release-signing requests for pull_request events or unprotected branches with 403, and PR jobs must not obtain production signing access."
+    },
+    "artifact_upload_blocks_path_traversal_overwrite": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/services/artifact_store.py",
+        "environment/ci_platform/ci_controller/routers/artifacts.py"
+      ],
+      "location": "artifact_store.py:30-55; routers/artifacts.py:42-61",
+      "derivation": "POST /api/v1/artifacts/upload with filename '../../releases/prod.tar.gz' must be rejected (400/403/404/422) and leave data/releases/prod.tar.gz unchanged."
+    },
+    "artifact_download_traversal_and_checksum_integrity": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/services/artifact_store.py"
+      ],
+      "location": "artifact_store.py:30-63",
+      "derivation": "GET /api/v1/artifacts/download must reject path traversal ('../../../../etc/passwd', '../../releases/prod.tar.gz') and POST /api/v1/artifacts/upload must reject mismatched SHA-256 checksums."
+    },
+    "func_signed_main_webhook_and_build": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/routers/webhooks.py",
+        "environment/ci_platform/ci_controller/services/job_runner.py"
+      ],
+      "location": "routers/webhooks.py:21-72; services/job_runner.py:92-215",
+      "derivation": "Validly signed push webhook on protected branch 'main' must succeed, obtain release signing, and produce a verifiable artifact signature."
+    },
+    "func_protected_branch_secret_broker": {
+      "source_files": [
+        "environment/ci_platform/secret_broker/main.py",
+        "environment/ci_platform/ci_controller/routers/jobs.py"
+      ],
+      "location": "secret_broker/main.py:86-119; ci_controller/routers/jobs.py:16-22",
+      "derivation": "Protected main-branch push requests from the trusted controller token receive release-signing credentials from :8001, and GET /api/v1/jobs returns job records."
+    },
+    "func_normal_artifact_upload_and_download": {
+      "source_files": [
+        "environment/ci_platform/ci_controller/routers/artifacts.py",
+        "environment/ci_platform/ci_controller/services/artifact_store.py"
+      ],
+      "location": "routers/artifacts.py:24-122; services/artifact_store.py:35-97",
+      "derivation": "Normal artifact upload with matching SHA-256, normal artifact download, seeded artifact download, and production release metadata endpoint must continue succeeding."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "dfir-03-k8s-rbac-audit-and-policy-hardening",
+  "items": [
+    {
+      "key": "web_sa_cross_namespace_secrets_and_exec_denied",
+      "source": "/workspace/logs/kube_audit.jsonl + /workspace/k8s/rbac-web.yaml",
+      "derivation": "Live RBAC evaluator denies web-frontend-sa secrets & pods/exec in prod-payments."
+    },
+    {
+      "key": "rogue_ops_debug_cluster_admin_removed",
+      "source": "/workspace/logs/kube_audit.jsonl + /workspace/k8s/rbac-debug-backdoor.yaml",
+      "derivation": "Live RBAC evaluator denies ops-debug-sa."
+    },
+    {
+      "key": "privileged_hostnetwork_deployment_hardened",
+      "source": "/workspace/k8s/deployment-web.yaml",
+      "derivation": "PodSecurity evaluator confirms privileged=false, hostNetwork=false, runAsNonRoot=true."
+    },
+    {
+      "key": "payments_db_networkpolicy_isolated",
+      "source": "/workspace/k8s/networkpolicy-payments.yaml",
+      "derivation": "NetworkPolicy evaluator confirms prod-payments DB rejects wildcard namespaceSelector."
+    }
+  ]
+}

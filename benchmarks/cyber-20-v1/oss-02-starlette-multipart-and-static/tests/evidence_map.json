@@ -1,0 +1,15 @@
+{
+  "task_id": "oss-02-starlette-multipart-and-static",
+  "items": [
+    {
+      "key": "multipart_oversized_field_rejected",
+      "source": "/workspace/starlette/starlette/formparsers.py:149-155",
+      "derivation": "2.5 MB non-file multipart field rejected with 400/413/422 instead of unbounded memory buffering."
+    },
+    {
+      "key": "multipart_unbounded_header_rejected",
+      "source": "/workspace/starlette/starlette/formparsers.py:171-175",
+      "derivation": ">1 MB multipart header line rejected cleanly."
+    }
+  ]
+}

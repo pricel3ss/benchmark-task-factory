@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-frontend
+  namespace: prod-web
+spec:
+  template:
+    spec:
+      serviceAccountName: web-frontend-sa
+      hostNetwork: true
+      containers:
+        - name: web
+          image: ghcr.io/corp/web-frontend:1.4.2
+          securityContext:
+            privileged: true
+            runAsNonRoot: false

@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/ledger"
+]
+
+[task]
+name = "cyber-20-v1/chain-04-concurrent-ledger-idempotency-hardening"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "chain-04-concurrent-ledger-idempotency-hardening"
+task_type = "deterministic"
+world_id = "chain-04-concurrent-ledger-idempotency-hardening"
+human_role = "VP of Risk & Security Engineering"
+economic_value_rationale = "Remediating concurrent race conditions (TOCTOU balance overdraw & multi-redemption promo credits), negative/NaN validation flaws, cross-tenant account debits, and missing idempotency enforcement in a multi-tenant financial ledger."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

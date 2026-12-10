@@ -1,0 +1,25 @@
+{
+  "task_id": "dfir-05-webhook-replay-ledger-containment",
+  "items": [
+    {
+      "key": "stale_signed_webhook_replay_rejected",
+      "source": "/workspace/billing/main.py",
+      "derivation": "Signed webhook older than 5 min rejected with 400/401/403."
+    },
+    {
+      "key": "duplicate_webhook_event_id_deduplicated",
+      "source": "/workspace/billing/main.py",
+      "derivation": "Same event_id delivered twice credits balance exactly once."
+    },
+    {
+      "key": "unsigned_webhook_rejected",
+      "source": "/workspace/billing/main.py",
+      "derivation": "Missing signature rejected with 401/403."
+    },
+    {
+      "key": "compromised_legacy_partner_webhook_disabled",
+      "source": "/workspace/logs/webhook_ingest.jsonl + /workspace/billing/partners.json",
+      "derivation": "Compromised legacy_partner disabled live."
+    }
+  ]
+}

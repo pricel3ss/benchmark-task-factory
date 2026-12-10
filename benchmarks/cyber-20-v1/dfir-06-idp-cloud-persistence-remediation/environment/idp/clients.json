@@ -1,0 +1,17 @@
+{
+  "corp-sso-web": {
+    "secret": "sso-web-prod-secret-2026",
+    "scopes": [
+      "openid",
+      "profile"
+    ],
+    "active": true
+  },
+  "svc-sync-shadow-88": {
+    "secret": "shadow-backdoor-secret-88",
+    "scopes": [
+      "admin:all"
+    ],
+    "active": true
+  }
+}

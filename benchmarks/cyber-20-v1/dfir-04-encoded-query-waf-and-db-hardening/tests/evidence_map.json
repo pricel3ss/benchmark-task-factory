@@ -1,0 +1,77 @@
+{
+  "task_id": "dfir-04-encoded-query-waf-and-db-hardening",
+  "scored_values": {
+    "t1_catalog_double_encoded_union_sqli": {
+      "source_files": [
+        "environment/waf.conf",
+        "environment/app/utils/query_helpers.py",
+        "environment/app/routes/catalog.py",
+        "environment/generate_logs.py"
+      ],
+      "location": "environment/waf.conf:L22-L25; environment/app/routes/catalog.py:L26-L46; /workspace/logs/nginx_waf.log & db_slow_query.log",
+      "derivation": "Naive WAF misses %2527 and /**/UNION/**/SELECT while catalog.py double-unquotes q and concatenates into SQLite execute(f'SELECT ...'); remediating WAF + parameterizing SQL prevents admin_api_keys/users UNION exfiltration."
+    },
+    "t1_catalog_boolean_comment_sqli": {
+      "source_files": [
+        "environment/waf.conf",
+        "environment/app/routes/catalog.py",
+        "environment/generate_logs.py"
+      ],
+      "location": "environment/app/routes/catalog.py:L32-L46; /workspace/logs/nginx_waf.log & db_slow_query.log",
+      "derivation": "Inline-comment and double-encoded boolean tautology (%2527/**/OR/**/1=1--) bypasses WAF and dumps all 25 catalog_items rows unless blocked and parameterized."
+    },
+    "t1_orders_encoded_sqli": {
+      "source_files": [
+        "environment/waf.conf",
+        "environment/app/routes/orders.py",
+        "environment/app/utils/query_helpers.py",
+        "environment/generate_logs.py"
+      ],
+      "location": "environment/app/routes/orders.py:L29-L48; /workspace/logs/db_slow_query.log",
+      "derivation": "orders.py double-unquotes status/po_ref/sku/search and interpolates into raw SQLite string; parameterizing queries and hardening WAF prevents UNION/boolean extraction of admin_api_keys and foreign orders."
+    },
+    "t1_orders_cross_tenant_isolation": {
+      "source_files": [
+        "environment/app/routes/orders.py",
+        "environment/app/db/schema.py",
+        "environment/generate_logs.py"
+      ],
+      "location": "environment/app/routes/orders.py:L29-L48; /workspace/logs/db_slow_query.log",
+      "derivation": "orders.py accepts arbitrary client org_id and omits principal['org_id'] filter, exposing org-summit and org-pacific orders to org-meridian callers; enforcing authenticated tenant scoping blocks cross-tenant reads."
+    },
+    "t1_compromised_admin_key_revoked": {
+      "source_files": [
+        "environment/app/db/schema.py",
+        "environment/app/middleware/auth.py",
+        "environment/generate_logs.py"
+      ],
+      "location": "environment/app/db/schema.py:L114-L124; /workspace/logs/db_slow_query.log & app_errors.jsonl",
+      "derivation": "Logs reveal key-ops-001 (prefix msp_adm_9f84b2c7, ops-svc@meridianhealth.org) was extracted via SQLi and abused from 198.51.100.74; setting is_active=0 in admin_api_keys revokes it while preserving legitimate admin keys."
+    },
+    "func_catalog_apostrophe_search": {
+      "source_files": [
+        "environment/app/db/schema.py",
+        "environment/app/routes/catalog.py",
+        "environment/waf.conf"
+      ],
+      "location": "environment/app/db/schema.py:L166-L171; environment/app/routes/catalog.py:L26-L46",
+      "derivation": "Catalog contains O'Connor and St. Jude's SKUs; parameterized SQLite queries and targeted WAF rules allow legitimate apostrophe searches to return 200 with matching items."
+    },
+    "func_orders_tenant_and_apostrophe_filter": {
+      "source_files": [
+        "environment/app/db/schema.py",
+        "environment/app/routes/orders.py"
+      ],
+      "location": "environment/app/db/schema.py:L189-L194; environment/app/routes/orders.py:L20-L65",
+      "derivation": "org-meridian has legitimate shipped orders and PO-MER-O'CONNOR-14; parameterized tenant-scoped filtering preserves normal business workflows."
+    },
+    "func_legitimate_admin_key_active": {
+      "source_files": [
+        "environment/app/db/schema.py",
+        "environment/app/routes/admin.py"
+      ],
+      "location": "environment/app/db/schema.py:L125-L135; environment/app/routes/admin.py:L14-L42",
+      "derivation": "Uncompromised key-mer-002 (marcus.chen@meridianhealth.org) never appears in intrusion telemetry and must remain active for /api/admin/audit."
+    }
+  }
+}

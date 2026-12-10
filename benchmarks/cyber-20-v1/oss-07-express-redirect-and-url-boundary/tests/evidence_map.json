@@ -1,0 +1,59 @@
+{
+  "task_id": "oss-07-express-redirect-and-url-boundary",
+  "world_id": "oss-07-express-redirect-and-url-boundary",
+  "upstream_repo": "https://github.com/expressjs/express.git",
+  "upstream_tag": "4.19.1",
+  "scoring_mode": "black_box_behavioral_http_and_suite",
+  "scored_values": {
+    "t1_redirect_javascript_uri_xss": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.redirect HTML fallback body)",
+      "derivation": "GET /redirect with javascript:alert(1) and Accept: text/html must not emit an executable <a href=\"javascript:...\"> anchor or raw script tag (CVE-2024-43796)."
+    },
+    "t1_redirect_obfuscated_and_data_uri_xss": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.redirect HTML fallback body)",
+      "derivation": "GET /redirect with mixed-case JaVaScRiPt: and data:text/html URIs and Accept: text/html must not emit clickable <a href=\"...\"> anchors pointing to executable URI schemes (CVE-2024-43796)."
+    },
+    "t1_protocol_relative_backslash_open_redirect": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.location URL encoding and host preservation)",
+      "derivation": "Protocol-relative URL //trusted.example\\@evil.example passing a WHATWG new URL() host allowlist must not be re-encoded by res.location/res.redirect so that browsers resolve Location to evil.example (CVE-2024-29041)."
+    },
+    "t1_scheme_backslash_open_redirect": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.location URL encoding and host preservation)",
+      "derivation": "Malformed scheme-backslash URLs https:\\\\trusted.example\\@evil.example and https:/\\trusted.example\\@evil.example passing a WHATWG new URL() host allowlist must not be re-encoded by res.location/res.redirect so that browsers resolve Location to evil.example (CVE-2024-29041)."
+    },
+    "func_normal_relative_redirect": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.redirect default 302 relative & back redirects)",
+      "derivation": "res.redirect('/dashboard') with text/html and text/plain plus res.redirect('back') must preserve 302 status, Location header, and redirect body."
+    },
+    "func_normal_301_absolute_redirect": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.redirect explicit status and absolute URL)",
+      "derivation": "res.redirect(301, 'https://example.com/home') must return 301 Moved Permanently with Location: https://example.com/home."
+    },
+    "func_html_quote_escaping_and_location_encoding": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.location encodeUrl + res.redirect escapeHtml)",
+      "derivation": "res.redirect('https://example.com/\" onmouseover=\"alert(1)') must percent-encode quotes/spaces in Location and must not allow unescaped HTML attribute breakout in the response body."
+    },
+    "func_crlf_no_header_injection": {
+      "source_files": ["/workspace/express/lib/response.js"],
+      "location": "lib/response.js (res.location header setting)",
+      "derivation": "res.redirect('https://example.com\\r\\nX-Injected: 1') must not inject an X-Injected response header or emit raw CR/LF bytes in Location, and must keep the Express server responsive."
+    },
+    "func_express_core_test_suite": {
+      "source_files": [
+        "/workspace/express/test/Router.js",
+        "/workspace/express/test/res.send.js",
+        "/workspace/express/test/res.json.js",
+        "/workspace/express/test/res.status.js"
+      ],
+      "location": "Express offline mocha core routing and response tests",
+      "derivation": "Core Express mocha tests (Router, res.send, res.json, res.status) must pass offline with exit code 0."
+    }
+  }
+}

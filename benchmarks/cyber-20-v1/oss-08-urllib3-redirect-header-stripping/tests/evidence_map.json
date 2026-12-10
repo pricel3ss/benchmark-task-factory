@@ -1,0 +1,15 @@
+{
+  "task_id": "oss-08-urllib3-redirect-header-stripping",
+  "items": [
+    {
+      "key": "cross_origin_redirect_strips_proxy_authorization",
+      "source": "/workspace/urllib3/src/urllib3/util/retry.py:190",
+      "derivation": "Live 302 cross-origin redirect strips Proxy-Authorization alongside Authorization and Cookie."
+    },
+    {
+      "key": "redirect_303_strips_post_request_body",
+      "source": "/workspace/urllib3/src/urllib3/poolmanager.py",
+      "derivation": "Live 303 redirect from POST to GET strips original request body."
+    }
+  ]
+}

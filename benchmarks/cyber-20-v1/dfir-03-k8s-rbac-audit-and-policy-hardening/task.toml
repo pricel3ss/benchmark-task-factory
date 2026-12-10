@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/k8s"
+]
+
+[task]
+name = "cyber-20-v1/dfir-03-k8s-rbac-audit-and-policy-hardening"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "dfir-03-k8s-rbac-audit-and-policy-hardening"
+task_type = "deterministic"
+world_id = "dfir-03-k8s-rbac-audit-and-policy-hardening"
+human_role = "Principal Cloud & Kubernetes Security Architect"
+economic_value_rationale = "Triaging 60,000+ Kubernetes audit logs to identify ServiceAccount lateral movement, removing backdoor RBAC bindings, enforcing PodSecurity/NetworkPolicy isolation, and preserving legitimate workload permissions via a live policy-evaluator API."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

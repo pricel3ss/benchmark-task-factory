@@ -1,0 +1,15 @@
+{
+  "task_id": "oss-10-tornado-cookie-parsing-dos",
+  "items": [
+    {
+      "key": "tornado_parse_cookie_quadratic_dos_mitigated",
+      "source": "/workspace/tornado/tornado/httputil.py:1065-1138",
+      "derivation": "parse_cookie on 20k escaped chars runs in O(N) < 0.25s."
+    },
+    {
+      "key": "tornado_parse_cookie_octal_dos_mitigated",
+      "source": "/workspace/tornado/tornado/httputil.py:1065-1138",
+      "derivation": "parse_cookie on 20k octal escapes runs in O(N) < 0.25s."
+    }
+  ]
+}

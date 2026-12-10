@@ -1,0 +1,25 @@
+{
+  "task_id": "chain-05-proxy-path-normalization-cache-isolation",
+  "items": [
+    {
+      "key": "proxy_path_normalization_and_x_original_url_blocked",
+      "source": "/workspace/service/app/main.py + /etc/nginx/conf.d/app.conf",
+      "derivation": "..;/admin/export and X-Original-URL cannot access admin export."
+    },
+    {
+      "key": "unkeyed_x_forwarded_host_cache_poisoning_blocked",
+      "source": "/workspace/service/app/main.py + /etc/nginx/conf.d/app.conf",
+      "derivation": "Evil X-Forwarded-Host does not poison cached public HTML for clean victim request."
+    },
+    {
+      "key": "authenticated_profile_not_cached_for_anonymous",
+      "source": "/etc/nginx/conf.d/app.conf + /workspace/service/app/main.py",
+      "derivation": "Anonymous request to /api/profile after authed request returns 401/403 with zero PII leak."
+    },
+    {
+      "key": "spoofed_x_internal_admin_rejected",
+      "source": "/workspace/service/app/main.py",
+      "derivation": "Spoofed X-Internal-Admin: true header rejected with 401/403."
+    }
+  ]
+}

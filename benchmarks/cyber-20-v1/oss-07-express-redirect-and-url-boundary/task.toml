@@ -1,0 +1,25 @@
+schema_version = "1.3"
+artifacts = ["/workspace"]
+
+[task]
+name = "cyber-20-v1/oss-07-express-redirect-and-url-boundary"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "oss-07-express-redirect-and-url-boundary"
+task_type = "deterministic"
+world_id = "oss-07-express-redirect-and-url-boundary"
+human_role = "Principal Application Security Engineer"
+economic_value_rationale = "Auditing and remediating redirect XSS and URL-encoding host-confusion vulnerabilities in a widely deployed HTTP web framework prevents client-side script execution and open-redirect allowlist bypasses across production services."
+human_time_estimate_min = 60
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

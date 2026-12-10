@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/idp",
+  "/workspace/infra"
+]
+
+[task]
+name = "cyber-20-v1/dfir-06-idp-cloud-persistence-remediation"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "dfir-06-idp-cloud-persistence-remediation"
+task_type = "deterministic"
+world_id = "dfir-06-idp-cloud-persistence-remediation"
+human_role = "CISO / Head of Cloud Incident Response"
+economic_value_rationale = "Triaging 60,000+ CloudTrail & IdP audit logs to locate and eradicate 3 planted cloud/identity persistence artifacts (shadow OAuth client, rogue cross-account IAM trust policy, S3 cross-account exfil & disabled TLS) evaluated via live IdP API + AWS IAM policy simulator."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

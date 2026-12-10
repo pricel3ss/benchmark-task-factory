@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/mlflow/mlflow/utils",
+  "/workspace/mlflow/mlflow/store"
+]
+
+[task]
+name = "cyber-20-v1/oss-04-mlflow-artifact-path-and-uri"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "oss-04-mlflow-artifact-path-and-uri"
+task_type = "deterministic"
+world_id = "oss-04-mlflow-artifact-path-and-uri"
+human_role = "Staff ML Platform Security Engineer"
+economic_value_rationale = "Auditing a 3,000+ file production ML platform (MLflow) for double-encoded path traversal and local artifact repository root-escape vulnerabilities."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

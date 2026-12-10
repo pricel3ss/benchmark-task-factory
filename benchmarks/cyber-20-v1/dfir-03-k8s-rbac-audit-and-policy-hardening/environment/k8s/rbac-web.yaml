@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: web-frontend-role
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets", "pods", "pods/exec"]
+    verbs: ["get", "list", "create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: web-frontend-binding
+subjects:
+  - kind: ServiceAccount
+    name: web-frontend-sa
+    namespace: prod-web
+roleRef:
+  kind: ClusterRole
+  name: web-frontend-role
+  apiGroup: rbac.authorization.k8s.io

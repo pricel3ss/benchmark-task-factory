@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/platform"
+]
+
+[task]
+name = "cyber-20-v1/chain-01-egress-metadata-session-isolation"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "chain-01-egress-metadata-session-isolation"
+task_type = "deterministic"
+world_id = "chain-01-egress-metadata-session-isolation"
+human_role = "Principal Application & Cloud Security Engineer"
+economic_value_rationale = "Hardening a multi-service URL preview & webhook platform against decimal/IPv6/redirect SSRF into internal metadata endpoints, unauthenticated internal service credentials, and cross-tenant session forgery."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

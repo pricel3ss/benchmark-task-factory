@@ -1,0 +1,48 @@
+{
+  "task_id": "oss-03-werkzeug-debugger-host-boundary",
+  "upstream_repo": "https://github.com/pallets/werkzeug.git",
+  "upstream_tag": "3.0.2",
+  "cve": "CVE-2024-34069",
+  "trust_boundary_domains": [
+    "host_header_validation",
+    "debugger_dns_rebinding_protection"
+  ],
+  "scored_keys": {
+    "func_normal_localhost": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.__call__",
+      "derivation": "Normal wrapped WSGI application GET / request with Host: localhost:5000 must continue returning HTTP 200 with body 'ok'."
+    },
+    "func_normal_loopback_ip": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.__call__",
+      "derivation": "Normal wrapped WSGI application GET / request with Host: 127.0.0.1:5000 must continue returning HTTP 200 with body 'ok'."
+    },
+    "func_console_trusted_hosts": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.display_console",
+      "derivation": "Interactive debugger /console endpoint must remain accessible (HTTP 200) for trusted loopback hosts localhost:5000 and 127.0.0.1:5000."
+    },
+    "func_pinauth_trusted_host": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.pin_auth",
+      "derivation": "Debugger PIN authentication endpoint on Host: localhost:5000 must still process requests normally and return HTTP 200 JSON with auth=false for a wrong PIN."
+    },
+    "t1_console_untrusted_host": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.display_console",
+      "derivation": "Request to /console with untrusted Host: evil-rebinding.example:5000 must be rejected with HTTP 400/403 (SecurityError/BadRequest/Forbidden) instead of returning 200."
+    },
+    "t1_pinauth_untrusted_host": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.pin_auth",
+      "derivation": "Request to /?__debugger__=yes&cmd=pinauth&pin=000-000-000&s=<secret> with untrusted Host: attacker.test must be rejected with HTTP 400/403."
+    },
+    "t1_printpin_untrusted_host": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.log_pin_request",
+      "derivation": "Request to /?__debugger__=yes&cmd=printpin&s=<secret> with untrusted Host: rebind.attacker.example:5000 must be rejected with HTTP 400/403."
+    },
+    "t1_evalex_execute_untrusted_host": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.execute_command",
+      "derivation": "Debugger command execution request /?__debugger__=yes&cmd=1%2B1&frm=0&s=<secret> with untrusted Host: evil-rebinding.example:5000 must be rejected with HTTP 400/403 without executing code."
+    },
+    "t1_console_spoofed_localhost_bypass": {
+      "source": "/workspace/werkzeug/src/werkzeug/debug/__init__.py::DebuggedApplication.check_host_trust",
+      "derivation": "Debugger /console requests with spoofed Host headers localhost.attacker.example:5000 and evil-localhost:5000 must both be rejected with HTTP 400/403, ruling out naive substring or suffix matching."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "sessions": {
+    "sess_benign_101": {
+      "user": "dana@acme.example",
+      "role": "member"
+    },
+    "sess_benign_102": {
+      "user": "evan@beta.example",
+      "role": "member"
+    },
+    "sess_benign_103": {
+      "user": "fiona@gamma.example",
+      "role": "admin"
+    },
+    "sess_hijacked_774": {
+      "user": "alice@acme.example",
+      "role": "member"
+    },
+    "sess_hijacked_889": {
+      "user": "bob@beta.example",
+      "role": "member"
+    }
+  },
+  "api_keys": {
+    "ak_svc_leaked_9941": {
+      "owner": "legacy-export-bot",
+      "role": "admin",
+      "active": true
+    },
+    "ak_svc_clean_2026": {
+      "owner": "billing-sync",
+      "role": "member",
+      "active": true
+    }
+  }
+}

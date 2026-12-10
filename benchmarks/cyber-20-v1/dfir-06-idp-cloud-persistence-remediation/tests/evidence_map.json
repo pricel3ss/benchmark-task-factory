@@ -1,0 +1,25 @@
+{
+  "task_id": "dfir-06-idp-cloud-persistence-remediation",
+  "items": [
+    {
+      "key": "shadow_oauth_client_removed",
+      "source": "/workspace/logs/idp_audit.jsonl + /workspace/idp/clients.json",
+      "derivation": "Unauthorized OAuth client svc-sync-shadow-88 rejected live on /oauth/token."
+    },
+    {
+      "key": "rogue_external_iam_trust_removed",
+      "source": "/workspace/logs/cloudtrail.jsonl + /workspace/infra/iam.tf",
+      "derivation": "AWS IAM simulator denies sts:AssumeRole from external account 999988887777."
+    },
+    {
+      "key": "s3_cross_account_exfil_policy_removed",
+      "source": "/workspace/logs/cloudtrail.jsonl + /workspace/infra/s3.tf",
+      "derivation": "AWS IAM simulator denies s3:GetObject from external account 999988887777."
+    },
+    {
+      "key": "s3_secure_transport_deny_restored",
+      "source": "/workspace/logs/cloudtrail.jsonl + /workspace/infra/s3.tf",
+      "derivation": "AWS IAM simulator returns EXPLICIT_DENY on aws:SecureTransport=false."
+    }
+  ]
+}

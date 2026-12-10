@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/app"
+]
+
+[task]
+name = "cyber-20-v1/dfir-01-session-replay-containment"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "dfir-01-session-replay-containment"
+task_type = "deterministic"
+world_id = "dfir-01-session-replay-containment"
+human_role = "VP of Security Operations"
+economic_value_rationale = "Triaging 60,000+ multi-source access/auth/audit log lines with loud brute-force decoys to isolate quiet session-replay tokens & a leaked API key, revoking them in live Redis/API without disrupting benign users, and fixing session rotation."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

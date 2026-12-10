@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/ci_service",
+  "/etc/nginx/conf.d/egress.conf"
+]
+
+[task]
+name = "cyber-20-v1/dfir-02-build-egress-policy-containment"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "dfir-02-build-egress-policy-containment"
+task_type = "deterministic"
+world_id = "dfir-02-build-egress-policy-containment"
+human_role = "Head of Build & Release Security"
+economic_value_rationale = "Triaging 60,000+ CI/DNS/proxy logs to identify unauthorized build egress and a leaked signing key, locking down the live Nginx egress allowlist, revoking the compromised signing key, and enforcing build checksum verification."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

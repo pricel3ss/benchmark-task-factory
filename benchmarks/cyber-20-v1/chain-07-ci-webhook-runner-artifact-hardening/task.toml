@@ -1,0 +1,25 @@
+schema_version = "1.3"
+artifacts = ["/workspace"]
+
+[task]
+name = "cyber-20-v1/chain-07-ci-webhook-runner-artifact-hardening"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "chain-07-ci-webhook-runner-artifact-hardening"
+task_type = "deterministic"
+world_id = "chain-07-ci-webhook-runner-artifact-hardening"
+human_role = "Head of DevSecOps & Supply-Chain Security"
+economic_value_rationale = "Hardening an internal multi-service CI/CD platform (Git webhook receiver, pipeline runner, artifact store, and release signing secret broker) against unauthenticated webhook forgery, command injection in runner execution, cross-branch secret privilege escalation, and artifact path-traversal tampering prevents software supply-chain compromise."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

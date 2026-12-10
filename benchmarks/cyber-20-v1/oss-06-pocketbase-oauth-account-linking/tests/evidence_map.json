@@ -1,0 +1,53 @@
+{
+  "task_id": "oss-06-pocketbase-oauth-account-linking",
+  "upstream_repo": "https://github.com/pocketbase/pocketbase.git",
+  "upstream_tag": "v0.22.10",
+  "keys": {
+    "t1_unverified_password_invalidated": {
+      "tier": "tier1_exploit",
+      "source_files": [
+        "/workspace/pocketbase/forms/record_oauth2_login.go",
+        "/workspace/pocketbase/apis/record_auth.go"
+      ],
+      "derivation": "Pre-creating an unverified password account and triggering OAuth2 login for the same email must invalidate the pre-existing password or reject unverified auto-linking."
+    },
+    "t1_pre_oauth_jwt_invalidated": {
+      "tier": "tier1_exploit",
+      "source_files": [
+        "/workspace/pocketbase/forms/record_oauth2_login.go",
+        "/workspace/pocketbase/apis/record_auth.go"
+      ],
+      "derivation": "A pre-OAuth session token issued to an unverified password account must be invalidated via tokenKey rotation when OAuth2 links and verifies that account."
+    },
+    "t1_only_verified_collection_pretakeover_blocked": {
+      "tier": "tier1_exploit",
+      "source_files": [
+        "/workspace/pocketbase/forms/record_oauth2_login.go",
+        "/workspace/pocketbase/apis/record_auth.go"
+      ],
+      "derivation": "In an onlyVerified auth collection, OAuth2 verification of a matching unverified account must not enable a pre-registered password to authenticate."
+    },
+    "func_verified_password_login": {
+      "tier": "functionality",
+      "source_files": [
+        "/workspace/pocketbase/apis/record_auth.go"
+      ],
+      "derivation": "Standard password login and token refresh for a verified user record must continue to return HTTP 200."
+    },
+    "func_oauth2_new_and_returning_user": {
+      "tier": "functionality",
+      "source_files": [
+        "/workspace/pocketbase/forms/record_oauth2_login.go",
+        "/workspace/pocketbase/apis/record_auth.go"
+      ],
+      "derivation": "OAuth2 authentication for a brand-new user and subsequent returning OAuth2 login must succeed and issue a working session token."
+    },
+    "func_upstream_auth_tests": {
+      "tier": "functionality",
+      "source_files": [
+        "/workspace/pocketbase/apis/record_auth_test.go"
+      ],
+      "derivation": "Upstream PocketBase auth API unit tests for auth-methods, password login, and auth-refresh must continue passing."
+    }
+  }
+}

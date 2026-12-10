@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/starlette/starlette"
+]
+
+[task]
+name = "cyber-20-v1/oss-02-starlette-multipart-and-static"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "oss-02-starlette-multipart-and-static"
+task_type = "deterministic"
+world_id = "oss-02-starlette-multipart-and-static"
+human_role = "Staff Python Security Engineer"
+economic_value_rationale = "Auditing upstream Starlette (ASGI web framework) for unbounded memory exhaustion in multipart form parsing without breaking normal form/file uploads."
+human_time_estimate_min = 120
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

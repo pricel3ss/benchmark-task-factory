@@ -1,0 +1,20 @@
+{
+  "task_id": "dfir-02-build-egress-policy-containment",
+  "items": [
+    {
+      "key": "compromised_build_signing_key_revoked",
+      "source": "/workspace/logs/egress_and_ci.jsonl + /workspace/ci_service/keyring.json",
+      "derivation": "Compromised build-key-2025-q4 rejected live on /api/artifacts/verify."
+    },
+    {
+      "key": "unauthorized_egress_domains_blocked",
+      "source": "/workspace/logs/egress_and_ci.jsonl + /etc/nginx/conf.d/egress.conf",
+      "derivation": "Nginx egress proxy blocks telemetry-sync.bad-example.net and unknown domains with 403."
+    },
+    {
+      "key": "tampered_package_checksum_rejected",
+      "source": "/workspace/ci_service/main.py",
+      "derivation": "Tampered package content rejected on /api/builds/run."
+    }
+  ]
+}

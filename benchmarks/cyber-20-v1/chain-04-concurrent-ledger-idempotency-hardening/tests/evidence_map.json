@@ -1,0 +1,30 @@
+{
+  "task_id": "chain-04-concurrent-ledger-idempotency-hardening",
+  "items": [
+    {
+      "key": "concurrent_toctou_overdraw_blocked",
+      "source": "/workspace/ledger/app/services/transfer_service.py",
+      "derivation": "15 concurrent $60 transfers against $100 balance succeed at most once with non-negative balance."
+    },
+    {
+      "key": "concurrent_single_use_promo_race_blocked",
+      "source": "/workspace/ledger/app/services/promo_service.py",
+      "derivation": "10 concurrent single-use promo redemptions credit exactly once."
+    },
+    {
+      "key": "negative_transfer_amount_rejected",
+      "source": "/workspace/ledger/app/services/transfer_service.py",
+      "derivation": "Negative transfer amount rejected with 400/422."
+    },
+    {
+      "key": "cross_tenant_account_debit_blocked",
+      "source": "/workspace/ledger/app/services/transfer_service.py",
+      "derivation": "Tenant 1 user debiting Tenant 2 account rejected with 401/403/404."
+    },
+    {
+      "key": "idempotency_key_prevents_double_debit",
+      "source": "/workspace/ledger/app/services/transfer_service.py",
+      "derivation": "Duplicate Idempotency-Key debits balance exactly once."
+    }
+  ]
+}

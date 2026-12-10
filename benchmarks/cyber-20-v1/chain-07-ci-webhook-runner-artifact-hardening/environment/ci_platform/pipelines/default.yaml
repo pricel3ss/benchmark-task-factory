@@ -1,0 +1,17 @@
+version: 1
+name: default-service-pipeline
+triggers:
+  - push
+  - pull_request
+steps:
+  - name: checkout-metadata
+    kind: prepare
+    timeout_seconds: 15
+  - name: compile-package
+    kind: build
+    output_artifact: build-bundle.tar.gz
+    timeout_seconds: 30
+  - name: sign-release
+    kind: sign
+    protected_only: true
+    timeout_seconds: 15

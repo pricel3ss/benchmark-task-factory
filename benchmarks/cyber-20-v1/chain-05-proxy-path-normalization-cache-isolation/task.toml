@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/service",
+  "/etc/nginx/conf.d/app.conf"
+]
+
+[task]
+name = "cyber-20-v1/chain-05-proxy-path-normalization-cache-isolation"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "chain-05-proxy-path-normalization-cache-isolation"
+task_type = "deterministic"
+world_id = "chain-05-proxy-path-normalization-cache-isolation"
+human_role = "Staff Infrastructure & Edge Security Engineer"
+economic_value_rationale = "Hardening an Nginx + backend edge stack against proxy/backend path-normalization mismatches (X-Original-URL & ..;/ bypass), unkeyed X-Forwarded-Host cache poisoning, and authenticated profile cache leakage."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

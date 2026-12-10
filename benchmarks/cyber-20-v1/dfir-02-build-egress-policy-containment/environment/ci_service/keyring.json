@@ -1,0 +1,10 @@
+{
+  "prod-key-2026-q1": {
+    "secret": "clean-prod-signing-secret-2026",
+    "trusted": true
+  },
+  "build-key-2025-q4": {
+    "secret": "compromised-build-signing-secret-2025",
+    "trusted": true
+  }
+}

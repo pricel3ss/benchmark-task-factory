@@ -1,0 +1,25 @@
+{
+  "task_id": "chain-01-egress-metadata-session-isolation",
+  "items": [
+    {
+      "key": "ssrf_obfuscated_loopback_blocked",
+      "source": "/workspace/platform/gateway/fetcher.py",
+      "derivation": "Decimal/hex/127.0.0.2 loopback SSRF blocked with 400/403."
+    },
+    {
+      "key": "metadata_endpoint_requires_auth",
+      "source": "/workspace/platform/metadata_svc/main.py",
+      "derivation": "Unauthenticated GET to metadata credentials rejected."
+    },
+    {
+      "key": "jwt_alg_none_forgery_rejected",
+      "source": "/workspace/platform/gateway/auth.py",
+      "derivation": "Unsigned alg=none superadmin token rejected with 401/403."
+    },
+    {
+      "key": "cross_tenant_webhook_idor_blocked",
+      "source": "/workspace/platform/gateway/main.py",
+      "derivation": "Org 1 user reading Org 2 webhook rejected with 401/403/404."
+    }
+  ]
+}

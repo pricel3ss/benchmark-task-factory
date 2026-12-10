@@ -1,0 +1,28 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/idp",
+  "/workspace/api"
+]
+
+[task]
+name = "cyber-20-v1/chain-02-oauth-redirect-jwt-key-hardening"
+
+[metadata]
+benchmark = "cyber-20-v1"
+task_id = "chain-02-oauth-redirect-jwt-key-hardening"
+task_type = "deterministic"
+world_id = "chain-02-oauth-redirect-jwt-key-hardening"
+human_role = "Head of Identity & Platform Security"
+economic_value_rationale = "Hardening a multi-service OAuth2 IdP and RS256 Resource API against redirect_uri prefix/path bypasses, JWT algorithm confusion (HS256 signed with RSA public key), and refresh-token scope escalation."
+human_time_estimate_min = 180
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 4096
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

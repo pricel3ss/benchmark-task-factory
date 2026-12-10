@@ -1,0 +1,10 @@
+{
+  "stripe_primary": {
+    "secret": "whsec_stripe_primary_live_2026",
+    "active": true
+  },
+  "legacy_partner": {
+    "secret": "whsec_legacy_partner_991",
+    "active": true
+  }
+}

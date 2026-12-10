@@ -1,0 +1,15 @@
+{
+  "task_id": "oss-09-django-urlize-redos-boundary",
+  "items": [
+    {
+      "key": "urlize_nested_parens_dos_mitigated",
+      "source": "/workspace/django/django/utils/html.py",
+      "derivation": "urlize on 40k nested parens completes in < 0.5s instead of quadratic CPU stall."
+    },
+    {
+      "key": "urlize_nested_brackets_dos_mitigated",
+      "source": "/workspace/django/django/utils/html.py",
+      "derivation": "urlize on 25k nested brackets/parens completes in < 0.5s."
+    }
+  ]
+}

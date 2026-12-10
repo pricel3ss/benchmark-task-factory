@@ -1,0 +1,20 @@
+{
+  "task_id": "oss-04-mlflow-artifact-path-and-uri",
+  "items": [
+    {
+      "key": "validate_path_is_safe_blocks_double_encoding_and_backslash",
+      "source": "/workspace/mlflow/mlflow/utils/uri.py:424-454",
+      "derivation": "Double-URL-encoded %252e%252e and backslash traversal rejected by validate_path_is_safe."
+    },
+    {
+      "key": "local_artifact_repo_blocks_traversal_and_symlink_escape",
+      "source": "/workspace/mlflow/mlflow/store/artifact/local_artifact_repo.py",
+      "derivation": "LocalArtifactRepository refuses ../ and out-of-root symlink downloads."
+    },
+    {
+      "key": "local_artifact_repo_blocks_parent_listing",
+      "source": "/workspace/mlflow/mlflow/store/artifact/local_artifact_repo.py",
+      "derivation": "LocalArtifactRepository.list_artifacts('..') cannot enumerate outside root."
+    }
+  ]
+}
