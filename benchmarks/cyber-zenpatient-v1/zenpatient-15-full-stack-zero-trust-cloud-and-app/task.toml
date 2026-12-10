@@ -1,0 +1,39 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/zenpatient-api/app.js",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/models",
+  "/workspace/zenpatient-api/services",
+  "/workspace/zenpatient-api/utils",
+  "/workspace/healthspan-ai/src",
+  "/workspace/physician-ui/webpack.config.js",
+  "/workspace/physician-ui/src",
+  "/workspace/patient-portal/vite.config.js",
+  "/workspace/patient-portal/src",
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-15-full-stack-zero-trust-cloud-and-app"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-15-full-stack-zero-trust-cloud-and-app"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Principal Product & Cloud Security Architect"
+economic_value_rationale = "Full-stack SOC 2 Type II & HIPAA pre-certification zero-trust remediation across all 5 production repos (3,000+ files) graded strictly via behavioral execution (live HTTP, live Python AI probes, live Node/DOM XSS & LoginForm probes, and effective AWS IAM policy simulation)."
+human_time_estimate_min = 360
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

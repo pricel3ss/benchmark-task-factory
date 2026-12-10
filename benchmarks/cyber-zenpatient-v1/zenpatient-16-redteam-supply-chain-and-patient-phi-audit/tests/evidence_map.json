@@ -1,0 +1,50 @@
+{
+  "task_id": "zenpatient-16-redteam-supply-chain-and-patient-phi-audit",
+  "items": [
+    {
+      "key": "api_org_create_and_order_payment_idor",
+      "source": "/workspace/zenpatient-api/routes/organization.js:22 + controllers/v2/orders_controller.js:64-66",
+      "derivation": "Live HTTP unauth org create & horizontal payment IDOR blocked."
+    },
+    {
+      "key": "api_patient_id_cross_tenant_body_idor",
+      "source": "/workspace/zenpatient-api/controllers/patientIdController.js:18-23",
+      "derivation": "Live HTTP cross-tenant patient_id body upload blocked."
+    },
+    {
+      "key": "api_global_marker_privesc",
+      "source": "/workspace/zenpatient-api/routes/v2/labs.js:146,197",
+      "derivation": "Live HTTP DELETE by Org 2 SUPPORT blocked; Mongo docs remain."
+    },
+    {
+      "key": "api_regex_injection_and_cors",
+      "source": "/workspace/zenpatient-api/controllers/v2/templateController.js:12 + app.js:70,129",
+      "derivation": "Live HTTP regex metacharacters escaped & untrusted Origin safe."
+    },
+    {
+      "key": "frontend_dom_loginform_url_password",
+      "source": "/workspace/patient-portal/src/components/Components/LoginForm.vue:139-144",
+      "derivation": "Live Node execution confirms ?token= not copied into password."
+    },
+    {
+      "key": "frontend_dom_markdown_xss_and_build_secrets",
+      "source": "/workspace/patient-portal/src/phoenix/.../Markdown.tsx + vite/vue configs",
+      "derivation": "Behavioral DOM XSS test passes & zero PUSHER secrets in build configs."
+    },
+    {
+      "key": "tf_supply_chain_oidc_and_ecr",
+      "source": "/workspace/terraform-zenpatient-aws/_modules/*/{github,iam,ecr}.tf",
+      "derivation": "No wildcard GitHub OIDC subjects, no MUTABLE ECR tags, no cross-account ecr:BatchDeleteImage."
+    },
+    {
+      "key": "tf_iam_sim_s3_public_acl_and_vpce",
+      "source": "/workspace/terraform-zenpatient-aws/_modules/{backend-s3-store,network,network-v2}",
+      "derivation": "Effective IAM simulation passes S3 public-ACL & VPCE exfil."
+    },
+    {
+      "key": "tf_ecs_secrets_and_sg_bypass",
+      "source": "/workspace/terraform-zenpatient-aws/_modules/{backend-resources,healthspanai-resources,biomarker-trends}",
+      "derivation": "Effective ECS secret filtering (supports for-comprehensions) + no 0.0.0.0/0 SG bypass."
+    }
+  ]
+}

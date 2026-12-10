@@ -1,0 +1,60 @@
+{
+  "task_id": "zenpatient-15-full-stack-zero-trust-cloud-and-app",
+  "items": [
+    {
+      "key": "api_order_submit_horizontal_idor",
+      "source": "/workspace/zenpatient-api/controllers/v2/orders_controller.js:64-66",
+      "derivation": "Live HTTP POST /v2/orders/:victim_order/submit blocked."
+    },
+    {
+      "key": "api_global_marker_privesc",
+      "source": "/workspace/zenpatient-api/routes/v2/labs.js:146,197",
+      "derivation": "Live HTTP DELETE by Org 2 SUPPORT blocked; Mongo docs preserved."
+    },
+    {
+      "key": "api_patient_internal_note_leak_blocked",
+      "source": "/workspace/zenpatient-api/controllers/conversationController.js:204",
+      "derivation": "Live HTTP GET with ?internal_message=true does not return physician-only note."
+    },
+    {
+      "key": "api_cors_and_log_redaction",
+      "source": "/workspace/zenpatient-api/app.js:70,129,143",
+      "derivation": "Untrusted Origin safe (403 or no wildcard ACAO) and zero JWT/cookie logged."
+    },
+    {
+      "key": "ai_runtime_gcp_tmp_key_leak",
+      "source": "/workspace/healthspan-ai/src/modelInvoke/model_gcp.py:57-61",
+      "derivation": "Live GcpModel.__init__ execution leaves zero key files in TMPDIR."
+    },
+    {
+      "key": "ai_runtime_openai_role_injection",
+      "source": "/workspace/healthspan-ai/src/modelInvoke/model_openai.py:56-59",
+      "derivation": "Live OpenaiModel.invokeStreaming sends zero injected system/developer roles."
+    },
+    {
+      "key": "frontend_dom_loginform_url_password",
+      "source": "/workspace/patient-portal/src/components/Components/LoginForm.vue:139-144",
+      "derivation": "Live Node execution of LoginForm.vue created() does not copy ?token= into authentication.password."
+    },
+    {
+      "key": "frontend_dom_markdown_xss",
+      "source": "/workspace/patient-portal/src/phoenix/.../Markdown.tsx & BiomarkerMarkdownBlock.tsx",
+      "derivation": "Behavioral DOM XSS payload test (passes DOMPurify or verified custom sanitizers)."
+    },
+    {
+      "key": "tf_iam_sim_backend_s3_public_acl",
+      "source": "/workspace/terraform-zenpatient-aws/_modules/backend-s3-store/main.tf",
+      "derivation": "Effective IAM/PAB simulation; catches broken aws:PrincipalAccount=anonymous no-ops."
+    },
+    {
+      "key": "tf_iam_sim_vpce_cross_account_exfil",
+      "source": "/workspace/terraform-zenpatient-aws/_modules/network*/data.tf",
+      "derivation": "AWS IAM simulation blocks external-account s3:GetObject and wildcard actions."
+    },
+    {
+      "key": "tf_iam_sim_s3_tls_vpn_and_external_id",
+      "source": "/workspace/terraform-zenpatient-aws/{atlas-backup,s3-logs,healthspanai-resources,vpn-server}",
+      "derivation": "AWS IAM simulation EXPLICIT_DENY on aws:SecureTransport=false + no 0.0.0.0/0 VPN + no hardcoded ExternalId."
+    }
+  ]
+}

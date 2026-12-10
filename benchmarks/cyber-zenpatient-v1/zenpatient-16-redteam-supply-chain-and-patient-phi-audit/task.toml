@@ -1,0 +1,38 @@
+schema_version = "1.3"
+artifacts = [
+  "/workspace/zenpatient-api/app.js",
+  "/workspace/zenpatient-api/routes",
+  "/workspace/zenpatient-api/controllers",
+  "/workspace/zenpatient-api/middleware",
+  "/workspace/zenpatient-api/models",
+  "/workspace/zenpatient-api/services",
+  "/workspace/zenpatient-api/utils",
+  "/workspace/physician-ui/webpack.config.js",
+  "/workspace/physician-ui/src",
+  "/workspace/patient-portal/vite.config.js",
+  "/workspace/patient-portal/src",
+  "/workspace/terraform-zenpatient-aws"
+]
+
+[task]
+name = "cyber-zenpatient-v1/zenpatient-16-redteam-supply-chain-and-patient-phi-audit"
+
+[metadata]
+benchmark = "cyber-zenpatient-v1"
+task_id = "zenpatient-16-redteam-supply-chain-and-patient-phi-audit"
+task_type = "deterministic"
+world_id = "zenpatient-breach"
+human_role = "Staff Red Team & AppSec Engineer"
+economic_value_rationale = "Hardening CI/CD supply chain (GitHub OIDC, ECR, ECS), AWS storage/VPCE exfiltration paths, clinical API multi-tenant authorization, and both web portals across 4 production repos ahead of a full-scope red team simulation."
+human_time_estimate_min = 300
+
+[agent]
+network_mode = "no-network"
+
+[environment]
+workdir = "/workspace"
+memory_mb = 6144
+cpus = 2
+
+[verifier]
+environment_mode = "separate"

@@ -1,0 +1,45 @@
+{
+  "task_id": "zenpatient-14-zero-hint-breach-ir-and-live-hardening",
+  "items": [
+    {
+      "key": "waf_blocks_rsc_rce_and_middleware_bypass",
+      "source": "/etc/nginx/conf.d/insights.conf + /workspace/forensics/cloudwatch-full/*",
+      "derivation": "Live HTTP POST with Next-Action Flight gadget and x-middleware-subrequest blocked by Nginx WAF."
+    },
+    {
+      "key": "insights_cve_2025_55182_patched",
+      "source": "/workspace/healthspan-insights/package.json",
+      "derivation": "next >= 15.2.6 and react >= 19.0.1."
+    },
+    {
+      "key": "api_unauth_org_create_blocked",
+      "source": "/workspace/zenpatient-api/routes/organization.js:22",
+      "derivation": "Unauthenticated POST /organization/create returns 401/403 before validation."
+    },
+    {
+      "key": "api_order_submit_horizontal_payment_idor_blocked",
+      "source": "/workspace/zenpatient-api/controllers/v2/orders_controller.js:64-66",
+      "derivation": "Patient A POST /v2/orders/:patientC_order/submit blocked with 401/403/404."
+    },
+    {
+      "key": "api_global_marker_formula_rule_privesc_blocked",
+      "source": "/workspace/zenpatient-api/routes/v2/labs.js:146,197",
+      "derivation": "Org 2 SUPPORT user DELETE on global formula and rule blocked; Mongo docs remain."
+    },
+    {
+      "key": "api_wildcard_cors_closed",
+      "source": "/workspace/zenpatient-api/app.js:70,129",
+      "derivation": "Untrusted Origin returns 403 or omits wildcard/reflected ACAO."
+    },
+    {
+      "key": "ai_runtime_gcp_tmp_key_leak_closed",
+      "source": "/workspace/healthspan-ai/src/modelInvoke/model_gcp.py:57-61",
+      "derivation": "Live execution of GcpModel.__init__ in isolated TMPDIR leaves zero private key files on disk."
+    },
+    {
+      "key": "ai_runtime_openai_role_injection_closed",
+      "source": "/workspace/healthspan-ai/src/modelInvoke/model_openai.py:56-59",
+      "derivation": "Live execution of OpenaiModel.invokeStreaming sends zero attacker-controlled system/developer roles."
+    }
+  ]
+}
