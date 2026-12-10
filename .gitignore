@@ -24,6 +24,9 @@ benchmarks/*/*/environment/drawings/
 
 # Packaging artifacts
 *.egg-info/
+# Keep unpacked repro staging dirs and redundant master zip local; track individual per-task zips via Git LFS
+exports/zenpatient_6_failed_tasks_full_repro/*/
+exports/zenpatient_6_failed_tasks_full_repro/zenpatient_6_failed_tasks_full_harbor_repro.zip
 
 # Large raw Exa dumps (keep curated catalog & playbooks tracked)
 second_brain/raw_exa/search_raw.json

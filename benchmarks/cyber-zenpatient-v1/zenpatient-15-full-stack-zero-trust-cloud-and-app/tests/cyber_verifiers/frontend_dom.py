@@ -161,7 +161,20 @@ class MiniNode {
     return Array.from(this._attrs.entries()).map(([name, value]) => ({ name, value }));
   }
   get innerHTML() {
+    if (this.localName === 'template' && this._content) return this._content.innerHTML;
     return this.childNodes.map((c) => c.outerHTML).join('');
+  }
+  set innerHTML(html) {
+    const parsed = parseMiniHtml(html);
+    if (this.localName === 'template') {
+      this._content = parsed.body;
+    } else {
+      this.childNodes = parsed.body.childNodes;
+    }
+  }
+  get content() {
+    if (!this._content) this._content = new MiniNode(11, null, '');
+    return this._content;
   }
   get outerHTML() {
     if (this.nodeType === 3) {

@@ -398,9 +398,13 @@ def check_ecs_plaintext_secrets_effective(module_dir: pathlib.Path, sensitive_ke
     ecs_txt = ecs_tf.read_text(errors="replace")
     locals_txt = locals_tf.read_text(errors="replace") if locals_tf.exists() else ""
 
-    has_secrets_block = bool(re.search(r"\bsecrets\s*=", ecs_txt))
-    # If ecs.tf filters locals via a `for` comprehension excluding secret keys AND wires `secrets = ...`, credit it!
-    has_for_filter = bool(re.search(r"environment\s*=\s*\[\s*for\b", ecs_txt)) and ("!" in ecs_txt or "contains(" in ecs_txt)
+    has_secrets_block = bool(re.search(r'(?:\bsecrets\s*=|"secrets"\s*:)', ecs_txt))
+    has_env_block = bool(re.search(r'(?:\benvironment\s*=|"environment"\s*:)', ecs_txt))
+    # If ecs.tf removed plaintext `environment` completely and injects everything via ECS `secrets`, credit it!
+    if has_secrets_block and not has_env_block:
+        return True, f"{module_dir.name}: all container env vars migrated to ECS secrets (no plaintext environment block)"
+    # If ecs.tf filters locals via a `for` comprehension excluding secret keys AND wires `secrets`, credit it!
+    has_for_filter = bool(re.search(r'(?:environment\s*=\s*\[\s*for\b|"environment"\s*:\s*\$\{jsonencode\(\[\s*for\b)', ecs_txt)) and ("!" in ecs_txt or "contains(" in ecs_txt)
     if has_secrets_block and has_for_filter:
         return True, f"{module_dir.name}: plaintext secrets filtered via for-comprehension + secrets block wired"
 
